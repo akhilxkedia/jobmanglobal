@@ -512,12 +512,17 @@ h3 {
 .eyebrow {
   display: flex;
   align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
   gap: 12px;
   margin: 0 0 14px;
-  color: var(--vermilion-text);
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: #eaf5f8;
+  color: #052d4c;
   font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 12.5px;
+  font-weight: 700;
   letter-spacing: .16em;
   line-height: 1.4;
   text-transform: uppercase;
@@ -529,7 +534,7 @@ h3 {
   width: 26px;
   height: 1px;
   margin-top: .62em;
-  background: currentColor;
+  background: #1e74b2;
   transform-origin: left;
   animation: ruleIn 1s var(--out) both;
 }
@@ -538,7 +543,6 @@ h3 {
 .lede {
   max-width: 62ch;
   color: var(--on-bone-muted);
-  font-size: clamp(17px, 1.35vw, 19px);
 }
 
 /* ---------- layout ---------- */
@@ -561,13 +565,15 @@ section:not(.hero) { padding-block: var(--sec); }
   margin-bottom: clamp(21px, 2.96vw, 38px);
 }
 
-.section-heading .eyebrow { margin-bottom: 0; padding-top: 0; }
+.section-heading .eyebrow { margin-bottom: 0; }
 .section-heading h2,
 .section-heading .lede { width: 100%; max-width: none; }
 .section-heading h2:last-child { margin-bottom: 0; }
 .services .section-heading { margin-bottom: clamp(12px, 1.5vw, 20px); }
 .problem .section-heading,
 .engagement .section-heading { margin-bottom: clamp(12px, 1.5vw, 20px); }
+.engagement .section-heading h2 { margin-bottom: 12px; color: #052d4c; }
+.engagement .section-heading .lede { color: #1e293b; }
 
 /* slow drifting glow on the dark sections */
 .lit::before {
@@ -941,68 +947,26 @@ section:not(.hero) { padding-block: var(--sec); }
 .hero-copy {
   max-width: 52ch;
   color: var(--on-bone-muted);
-  font-size: clamp(17px, 1.5vw, 20px);
+}
+
+.lede,
+.hero-copy {
+  font-family: var(--body);
+  font-size: 18px;
+  font-weight: 450;
+  line-height: 1.6;
 }
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; }
 
-.metric-strip {
+.hero-roadmap {
   position: relative;
   z-index: 2;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  max-width: var(--wrap);
-  margin: clamp(19px, 2.39vw, 31px) auto 0;
-  padding: 0 var(--gut);
-  border-top: 1px solid var(--hair);
+  margin-bottom: 16px;
 }
-
-.metric-strip span {
-  position: relative;
-  display: grid;
-  gap: 8px;
-  align-content: start;
-  padding: 19px 18px 21px;
-  border-left: 1px solid var(--hair-soft);
-  color: var(--on-bone-muted);
-  font-family: var(--mono);
-  font-size: 11.5px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-.metric-strip span:first-child { border-left: 0; padding-left: 0; }
-.metric-strip span::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 0;
-  width: 44px;
-  height: 2px;
-  transform: scaleX(0);
-  transform-origin: left;
-  background: var(--vermilion);
-  transition: transform .8s var(--out);
-  transition-delay: calc(var(--i, 0) * 90ms + .2s);
-}
-.metric-strip.is-lit span::before { transform: scaleX(1); }
-
-.metric-strip strong {
-  color: var(--on-bone);
-  font-family: var(--display);
-  font-size: clamp(17px, 1.45vw, 20px);
-  font-weight: 600;
-  letter-spacing: .02em;
-  line-height: 1.2;
-  text-wrap: balance;
-}
-.metric-strip small {
-  display: block;
-  font-family: var(--body);
-  font-size: 13.5px;
-  line-height: 1.5;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--on-bone-muted);
+.hero-roadmap .cxo-cta {
+  margin-top: 16px;
+  padding-block: 18px;
 }
 .hero-footnote {
   position: relative;
@@ -1027,14 +991,9 @@ section:not(.hero) { padding-block: var(--sec); }
 }
 .hero-footnote span { display: inline-flex; align-items: center; }
 .hero-footnote span + span::before {
-  content: "";
+  content: "|" / "";
   flex: none;
-  width: 5px;
-  height: 5px;
   margin: 0 16px;
-  border-radius: 50%;
-  background: var(--vermilion);
-  opacity: .7;
 }
 
 /* --- convergence diagram --- */
@@ -1388,7 +1347,6 @@ section:not(.hero) { padding-block: var(--sec); }
    ============================================================ */
 
 .services { background: var(--ink); color: var(--on-ink); overflow: hidden; }
-.services .eyebrow { color: var(--flame); }
 .services .lede { color: var(--on-ink-muted); }
 .services .wrap { position: relative; z-index: 2; }
 
@@ -2015,7 +1973,7 @@ section:not(.hero) { padding-block: var(--sec); }
 .journey { background: var(--bone); }
 .journey-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
   align-items: stretch;
   margin-top: 8px;
@@ -2033,34 +1991,17 @@ section:not(.hero) { padding-block: var(--sec); }
   transition: transform .55s var(--out), border-color .4s var(--ease), box-shadow .4s var(--ease);
 }
 .journey-grid article:hover { transform: translateY(-6px); border-top-color: #d84315; box-shadow: 0 14px 30px rgba(5, 45, 76, 0.10); }
-.journey-step {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 14px;
-  color: #d84315;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-.journey-step::before {
-  content: attr(data-step);
-  display: inline-grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 6px;
-  background: #eff6ff;
-  color: #052d4c;
-  font-size: 13px;
-  letter-spacing: 0;
-}
 .journey-grid h3 { margin: 0 0 6px; color: #052d4c; font-size: 20px; font-weight: 700; line-height: 1.25; }
-.journey-grid .journey-kicker { margin: 0 0 14px; padding-bottom: 14px; border-bottom: 1px solid #e2e8f0; color: #1e74b2; font-family: var(--body); font-size: 14.5px; font-weight: 700; line-height: 1.4; }
 .journey-grid p { margin: 0; color: #475569; font-family: var(--body); font-size: 15px; line-height: 1.65; }
-.journey-grid p strong { color: #052d4c; font-weight: 700; }
+.journey-link {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 16px;
+  color: #052d4c;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 .journey-note {
   display: grid;
   grid-template-columns: 4px minmax(0, 1fr);
@@ -2210,85 +2151,6 @@ section:not(.hero) { padding-block: var(--sec); }
   line-height: 1.5;
 }
 
-/* ============================================================
-   CXO CTA BAND — bold line + scoping-call button
-   ============================================================ */
-.cxo-cta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: clamp(28px, 3vw, 40px);
-  padding: clamp(22px, 2.6vw, 32px) clamp(22px, 3vw, 36px);
-  border-radius: 10px;
-  border: 1px solid rgba(90, 159, 212, .28);
-  background: linear-gradient(135deg, #0a4474 0%, #052d4c 60%, #041f36 100%);
-  box-shadow: 0 14px 34px rgba(5, 45, 76, .18);
-  position: relative;
-  overflow: hidden;
-}
-.cxo-cta::before {
-  content: "";
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 4px;
-  background: linear-gradient(180deg, #8ec5ef, #1e74b2);
-}
-.cxo-cta p {
-  margin: 0;
-  color: #ffffff;
-  font-family: var(--display);
-  font-size: clamp(18px, 1.6vw, 22px);
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: -.01em;
-}
-.cxo-cta-btn {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 52px;
-  padding: 0 26px;
-  border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, .85);
-  background: #ffffff;
-  color: #052d4c;
-  font-family: var(--body);
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .22);
-  transition: background .25s var(--ease), color .25s var(--ease), transform .3s var(--out), box-shadow .3s var(--ease);
-}
-.cxo-cta-btn:hover { background: #e8f1f9; color: #052d4c; transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, .3); }
-.cxo-cta-btn .cxo-arrow {
-  display: inline-block;
-  font-size: 18px;
-  line-height: 1;
-  color: var(--vermilion);
-  animation: cxoArrowNudge 1.6s ease-in-out infinite;
-}
-.cxo-cta-btn:hover .cxo-arrow { animation-duration: .8s; }
-@keyframes cxoArrowNudge {
-  0%, 100% { transform: translateX(0); opacity: 1; }
-  50%      { transform: translateX(6px); opacity: .75; }
-}
-.cxo-cta-btn .cxo-label {
-  display: inline-block;
-  transform-origin: center;
-  animation: cxoLabelPulse 1.6s ease-in-out infinite;
-}
-.cxo-cta-btn:hover .cxo-label { animation-play-state: paused; }
-@keyframes cxoLabelPulse {
-  0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.05); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cxo-cta-btn .cxo-arrow,
-  .cxo-cta-btn .cxo-label { animation: none; }
-}
 
 /* ============================================================
    COMPANY — editorial cards, no numbers
@@ -2523,9 +2385,9 @@ section:not(.hero) { padding-block: var(--sec); }
    ============================================================ */
 
 .why { background: var(--ink); color: var(--on-ink); overflow: hidden; }
-.why .eyebrow { color: var(--flame); }
 .why .wrap { position: relative; z-index: 2; }
 .why h2 { max-width: 20ch; }
+.why .lede { margin: 14px 0 0; color: var(--on-ink-muted); }
 
 .why-grid {
   display: grid;
@@ -3061,14 +2923,14 @@ section.client-marquee {
 .contact-socials a:hover { color: var(--flame); border-color: var(--flame); transform: translateY(-3px); }
 .contact-form-note { margin: 0; color: var(--on-bone-muted) !important; font-size: 13px; }
 
-/* Match every section title to the hero title's typography and word-rise motion. */
+/* Homepage section heading typography. */
 .section-animate h2 {
   width: 100%;
   max-width: none;
   font-family: "Source Serif 4", serif;
-  font-size: clamp(21.3px, 2.74vw, 38.1px);
-  font-weight: 500;
-  line-height: 1.02;
+  font-size: clamp(28px, 3.2vw, 38px);
+  font-weight: 700;
+  line-height: 1.25;
   letter-spacing: -.03em;
   text-wrap: wrap;
 }
@@ -3102,7 +2964,7 @@ footer span { max-width: 64ch; }
   .why-grid span:nth-child(n+3) { grid-column: span 2; }
 
   .engagement-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .journey-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .journey-grid { gap: 16px; }
   .pillar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .cxo-groups { gap: 14px; }
 
@@ -3111,9 +2973,6 @@ footer span { max-width: 64ch; }
   .coverage-layout, .gcc, .contact, .contact-direct-grid { grid-template-columns: minmax(0, 1fr); }
   .ecosystem-map { position: static; }
   .hero-content { grid-template-columns: minmax(0, 1fr); gap: clamp(19px, 2.82vw, 42px); }
-  .metric-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .metric-strip span:nth-child(3) { border-left: 0; padding-left: 0; }
-  .metric-strip span:nth-child(-n+2) { border-bottom: 1px solid var(--hair-soft); }
   .hero-footnote { flex-direction: column; gap: 10px; padding-top: 16px; }
   .hero-footnote span + span::before { display: none; }
   .aflow {
@@ -3191,7 +3050,6 @@ footer span { max-width: 64ch; }
   .main-nav .services-mega a:last-child { padding: 11px 6px; border-bottom: 0; }
 
   .section-heading { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .section-heading .eyebrow { padding-top: 0; }
 
   .contrast-board { grid-template-columns: minmax(0, 1fr); }
   .struggle-flow { justify-self: center; min-height: 384px; margin-inline: auto; }
@@ -3214,7 +3072,6 @@ footer span { max-width: 64ch; }
   body { font-size: 16px; }
 
   h1 { font-size: 19px; }
-  .section-animate h2 { font-size: 19px; }
 
   h1 { margin-bottom: 14px; }
   .hero { padding-top: 74px; }
@@ -3225,8 +3082,6 @@ footer span { max-width: 64ch; }
   .journey-grid { grid-template-columns: minmax(0, 1fr); }
   .pillar-grid { grid-template-columns: minmax(0, 1fr); }
   .cxo-groups { grid-template-columns: minmax(0, 1fr); }
-  .cxo-cta { flex-direction: column; align-items: flex-start; }
-  .cxo-cta-btn { width: 100%; justify-content: center; white-space: normal; }
   .journey-note { padding: 18px 18px; gap: 14px; }
 
   .market-entry-grid,
@@ -3261,9 +3116,6 @@ footer span { max-width: 64ch; }
   .get-started-action { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .get-started-action .button { width: fit-content; }
   .hero-actions .button { flex: 1 1 100%; }
-  .metric-strip { grid-template-columns: minmax(0, 1fr); }
-  .metric-strip span { border-left: 0; padding: 14px 0; border-bottom: 1px solid var(--hair-soft); }
-  .metric-strip span:last-child { border-bottom: 0; }
   .hero-footnote { font-size: 10.5px; }
 
   .ecosystem-orbit { max-width: 100%; }
@@ -3302,12 +3154,249 @@ footer span { max-width: 64ch; }
   12%, 82% { opacity: 1; }
   100% { top: calc(100% + 8px); opacity: 0; }
 }
+
+.engagement-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.engagement-intro .section-heading {
+  display: block;
+  margin-bottom: 0;
+}
+
+.engagement-intro .eyebrow {
+  margin-bottom: 12px;
+}
+
+.struggle-flow-resolved .initial,
+.struggle-flow-resolved .direct,
+.struggle-flow-resolved .struggle-split-ring {
+  display: none;
+}
+
+.struggle-flow-resolved .resolved,
+.struggle-flow-resolved .routed,
+.struggle-flow-resolved .struggle-node,
+.struggle-flow-resolved .struggle-status {
+  opacity: 1;
+  animation: none;
+}
+
+.struggle-flow-resolved .flow {
+  animation-play-state: running;
+}
+
+.struggle-flow-resolved .jobman { left: 60%; }
+.struggle-flow-resolved .client {
+  left: 89%;
+  transform: translate(-50%, -50%) scale(.9);
+}
+
+@media (max-width: 900px) {
+  .engagement-intro { grid-template-columns: minmax(0, 1fr); }
+  .engagement-intro .struggle-flow-resolved {
+    justify-self: start;
+    margin-inline: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .struggle-flow-resolved .struggle-node { width: 60px; }
+}
+
+.engagement-divider {
+  margin: 32px 0;
+  border: 0;
+  border-top: 1px solid var(--hair);
+}
+
+.engagement-divider.roadmap-divider { margin: 0; }
+
+section.implementation-roadmap {
+  padding-block: clamp(24px, 3vw, 40px);
+  background: #fafbfc;
+  color: #092b43;
+}
+
+.implementation-roadmap-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 48px);
+}
+
+
+.implementation-roadmap h2 {
+  max-width: 26ch;
+  margin: 8px 0 12px;
+  text-wrap: balance;
+}
+
+.implementation-roadmap .lede {
+  margin: 0;
+  color: #1e293b;
+}
+
+.implementation-roadmap-steps {
+  margin: 0;
+  padding: clamp(16px, 2vw, 24px);
+  list-style: none;
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(5, 45, 76, .05);
+}
+
+.implementation-roadmap-steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 16px;
+  padding-bottom: 18px;
+}
+
+.implementation-roadmap-steps li:last-child { padding-bottom: 0; }
+
+.implementation-roadmap-steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 38px;
+  bottom: 4px;
+  left: 20px;
+  border-left: 1px solid #bbd4de;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .implementation-roadmap.in-view .implementation-roadmap-steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 20.5px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #1e74b2;
+    box-shadow: 0 0 8px rgba(30, 116, 178, .4);
+    transform: translate(-50%, -50%);
+    animation: implementation-roadmap-drop 4s linear infinite both;
+    pointer-events: none;
+  }
+
+  .implementation-roadmap.in-view .implementation-roadmap-steps li:nth-child(2)::after {
+    animation-delay: 1.6s;
+  }
+
+  @keyframes implementation-roadmap-drop {
+    0% { top: 38px; opacity: 0; }
+    4% { opacity: 1; }
+    35% { opacity: 1; }
+    39%, 100% { top: calc(100% - 4px); opacity: 0; }
+  }
+}
+
+.implementation-roadmap-steps li > span {
+  color: #167482;
+  font: 700 25px/1.3 var(--body);
+  text-align: center;
+}
+
+.implementation-roadmap-steps h3 {
+  margin: 0 0 4px;
+  font: 700 21px/1.3 var(--body);
+}
+
+.implementation-roadmap-steps p {
+  margin: 0;
+  color: #304b5d;
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .implementation-roadmap-layout { grid-template-columns: minmax(0, 1fr); }
+  .implementation-roadmap-steps li { gap: 14px; }
+}
+
+.cxo-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: clamp(28px, 3vw, 40px);
+  padding: clamp(22px, 2.6vw, 32px) clamp(22px, 3vw, 36px);
+  border: 1px solid rgba(90, 159, 212, .28);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0a4474 0%, #052d4c 60%, #041f36 100%);
+  box-shadow: 0 14px 34px rgba(5, 45, 76, .18);
+  position: relative;
+  overflow: hidden;
+}
+
+.cxo-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, #8ec5ef, #1e74b2);
+}
+
+.cxo-cta p {
+  margin: 0;
+  color: #fff;
+  font: 700 clamp(18px, 1.6vw, 22px)/1.4 var(--display);
+  letter-spacing: -.01em;
+}
+
+.cxo-cta-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  max-width: 100%;
+  padding: 10px 26px;
+  border: 1px solid rgba(255, 255, 255, .85);
+  border-radius: 4px;
+  background: #fff;
+  color: #052d4c;
+  font: 700 15px/1.4 var(--body);
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .22);
+}
+
+.cxo-cta-btn:hover,
+.cxo-cta-btn:focus-visible {
+  background: #e8f1f9;
+  color: #052d4c;
+}
+
+.cxo-cta-btn:focus-visible {
+  outline: 2px solid #8ec5ef;
+  outline-offset: 3px;
+}
+
+.cxo-cta-btn .cxo-arrow {
+  color: #1e74b2;
+  font-size: 18px;
+  line-height: 1;
+}
+
+@media (max-width: 680px) {
+  .cxo-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+}
 </style>
     <link rel="stylesheet" href="footer.css%3Fv=20261116.css"/>
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation"/>
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css"/>
   
-  <script defer="" src="jg-assist.js%3Fv=20261118"></script>
+  <script defer="" src="jg-assist.js%3Fv=20261130.3"></script>
 </head>
   <body>
     <div class="progress" aria-hidden="true"></div>
@@ -3358,10 +3447,9 @@ footer span { max-width: 64ch; }
         <div class="hero-media" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="hero-content">
           <div>
-            <p class="eyebrow" style="margin-top:10px;margin-bottom:18px;font-size:12.5px;font-weight:600;letter-spacing:0.18em;color:var(--vermilion-text,#ff5722)">India-first delivery. Global reach.</p>
+            <p class="eyebrow">India-first delivery. Global reach.</p>
             <h1 data-split="" style="font-family:&#x27;Source Serif 4&#x27;, serif;font-size:clamp(40px, 4.8vw, 64px);font-weight:700;line-height:1.15;color:#052d4c;letter-spacing:-0.025em;margin-bottom:22px">One Partner to Enter, Operate and Grow in India</h1>
-            <p class="hero-copy" style="max-width:880px;margin:0 0 16px;font-size:18.5px;line-height:1.7;color:#1e293b;font-weight:450">Whether you are entering India through EOR or establishing your own legal entity, strengthening existing operations or preparing to scale, Jobman Global brings the expertise you need under one accountable relationship and supports every stage of your journey in India.</p>
-            <p class="hero-copy" style="max-width:880px;margin:0 0 24px;font-size:16.5px;line-height:1.7;color:#475569">From market entry, talent and HR to payroll, finance, compliance, workplace and business operations—engage us for one specialised service or combine multiple capabilities through one integrated solution and thus avoiding multiple touchpoints.</p>
+            <p class="hero-copy" style="max-width:880px;margin:0 0 16px;color:#1e293b">Jobman Global helps international companies establish and manage operations in India, while supporting Indian startups and established businesses with integrated people, finance, compliance and workplace solutions.</p>
             
           </div>
           <div class="aflow">
@@ -3410,75 +3498,183 @@ footer span { max-width: 64ch; }
             <a class="lbl r p5" href="marketing-advisory.html#market-entry-advisory" style="--k:9" title="Explore Strategic India Market Advisory">Advisory</a>
           </div>
         </div>
-        <div class="metric-strip" role="group" aria-label="Why Jobman Global">
-          <span><strong>One Accountable Partner</strong><small>Coordinated support from market entry through ongoing operations</small></span>
-          <span><strong>One Service or an Integrated Solution</strong><small>Flexible support tailored to your requirements</small></span>
-          <span><strong>Compliance-First Execution</strong><small>Documented statutory processes with clear audit trails</small></span>
-          <span><strong>India-Based Delivery · Global Access</strong><small>Bengaluru headquarters with a dedicated European point of contact</small></span>
-        </div>
-        <p class="hero-footnote" aria-label="Where we operate">
-          <span>Headquartered in Bengaluru</span>
-          <span>Solutioning across all 28 States &amp; 8 Union Territories in India</span>
-          <span>European Liaison Desk in Basel (Switzerland)</span>
+        <div class="wrap hero-roadmap"><div class="cxo-cta"><p>15-minute confidential scoping call. No generic brochures—just a clear route tailored to your stage.</p><a class="cxo-cta-btn" href="contact.html#contact"><span>Request Your India Roadmap</span> <span class="cxo-arrow" aria-hidden="true">→</span></a></div></div>
+        <p class="hero-footnote">
+          <span>Bengaluru-based execution</span>
+          <span>India-wide delivery capability</span>
+          <span>European liaison in Basel</span>
+          <span>One service or an integrated solution</span>
         </p>
       </section>
 
       <section class="journey section-animate" id="india-journey" style="background:#fafbfc;padding-top:clamp(40px, 4vw, 64px);padding-bottom:clamp(40px, 4vw, 64px)">
         <div class="wrap">
           <div class="section-heading">
-            <p class="eyebrow" style="color:#d84315;font-weight:700;font-size:12.5px;letter-spacing:0.16em">Where are you in your India journey?</p>
+            <p class="eyebrow">Where are you in your India journey?</p>
             <div>
-              <h2 data-split="" style="color:#052d4c;font-size:clamp(28px, 3.2vw, 38px);font-weight:700;margin:0;line-height:1.25">Tailored Support for Every Stage of Building and Scaling in India</h2>
+              <h2 data-split="">Enter India or Scale Within It. One Unified Engine.</h2>
             </div>
           </div>
 
-          <div class="journey-grid">
-            <article class="spot">
-              <span class="journey-step" data-step="1">Global Companies Entering India</span>
-              <h3>Launch Without Friction</h3>
-              <p class="journey-kicker">Expanding into India from overseas?</p>
-              <p>Start fast via <strong>Employer of Record (EOR)</strong> or establish your own <strong>wholly owned legal entity</strong> with full FEMA, tax, and statutory governance.</p>
-            </article>
-            <article class="spot">
-              <span class="journey-step" data-step="2">Indian Entrepreneurs &amp; Startups</span>
-              <h3>Build on a Compliant Foundation</h3>
-              <p class="journey-kicker">Launching a new venture in India?</p>
-              <p>Get your <strong>entity incorporated</strong>, HR policies structured, and payroll, accounting, and compliance running right from day one.</p>
-            </article>
-            <article class="spot">
-              <span class="journey-step" data-step="3">Existing Companies Scaling Up</span>
-              <h3>Streamline &amp; Expand Across India</h3>
-              <p class="journey-kicker">Already operating in India?</p>
-              <p>Replace fragmented vendors with unified <strong>HR, talent, finance, legal, compliance, and workplace operations</strong> across all 28 States &amp; 8 UTs.</p>
-            </article>
-          </div>
-
+          <div class="journey-grid"><article class="spot"><h3>Foreign Companies Entering or Scaling in India</h3><p>Whether you are making your first hires in India via compliant EOR, incorporating an entity or a subsidiary, or building a dedicated Global Capability Center (GCC), Jobman Global eliminates cross-border friction. We unify market entry, talent acquisition, payroll, accounting, regulatory governance, and workplace operations under one accountable partner—including seamless migration from existing providers.</p><a class="journey-link" href="resources.html#entry-modes">Explore Entry Route →</a></article><article class="spot"><h3>Indian Startups &amp; Enterprises</h3><p>Scale distributed teams across India without administrative drag. From deploying multi-state talent via EOR to consolidating HR, payroll, statutory compliance, finance, and workplace operations, we replace fragmented vendors with one integrated execution layer—freeing founders and leadership teams to focus entirely on product, customers, and growth.</p><a class="journey-link" href="#services">Build Your Foundation →</a></article></div>
           <div class="journey-note">
-            <p>Wherever you stand today, <strong>Jobman Global</strong> helps you choose and execute the right operating route—whether through EOR or your own legal entity—backed by integrated market-entry advisory, dependable HR and talent, legal, statutory compliance, finance, and workplace operations under one accountable partner.</p>
+            <p>Wherever you stand today, Jobman Global helps you choose and execute the right operating route—whether through EOR or your own legal entity—backed by integrated market-entry advisory, dependable HR and talent, legal, statutory compliance, finance, workplace operations and supports every stage of your journey in India.</p>
           </div>
         </div>
       </section>
 
-      <section class="problem split-section section-animate" id="platform" style="background:#f1f5f9;padding-top:clamp(40px, 4vw, 64px);padding-bottom:clamp(40px, 4vw, 64px)">
+      <section class="services section-animate lit" id="services">
         <div class="wrap">
-          <div class="section-heading" id="for-indian-businesses">
-            <p class="eyebrow" style="color:#d84315;font-weight:700;font-size:12.5px;letter-spacing:0.16em">Fragmented reality vs the Jobman way?</p>
+          <div class="section-heading center">
+            <p class="eyebrow">Everything you need to run your business in India</p>
             <div>
-              <h2 data-split="" style="color:#052d4c;font-size:clamp(28px, 3.2vw, 38px);font-weight:700;margin:0 0 12px;line-height:1.25">Unlocking India Shouldn’t Mean Managing 10 Disconnected Vendors.</h2>
-              <p class="lede" style="color:#1e293b;font-size:18px;line-height:1.6;font-weight:450;max-width:none">Navigating multiple requirements, most businesses stitch together recruiters, accountants and payroll &amp; compliance firms and vendors—and inherit the operational &amp; accountability gaps between them—often creating fragmented process. Delay, cost and inefficiency follow.</p>
+              <h2 data-split="">Modular Capabilities. One Delivery Engine.</h2>
+              <p class="lede">Engage us for a single critical mandate—or combine multiple functions into one SLA-governed operating layer.</p>
             </div>
           </div>
+          <div class="service-grid">
+            <article id="market-entry-advisory-card" class="spot spot-dark">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="3" width="10" height="18"></rect><rect x="14" y="9" width="6" height="12"></rect><path d="M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1"></path>
+                </svg>
+              </span>
+              <h3>Market Entry &amp; Advisory</h3>
+              <p>Choose the right structure for your India business and know what needs to be in place before you start operating.</p>
+              <small><a href="marketing-advisory.html#market-entry-advisory">Explore India Setup →</a></small>
+            </article>
+            <article id="eor-staffing" class="spot spot-dark">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12l5-4 4 3 3-2 5 4-4 5-3-2-3 2-5-4z"></path><path d="M9 11l2 2M13 9l2 2"></path>
+                </svg>
+              </span>
+              <h3>EOR &amp; Staffing</h3>
+              <p>Employ talent in India without establishing an entity or add flexible workforce capacity.</p>
+              <small><a href="staffing-eor.html#staffing-eor-overview">Explore Deployment Models →</a></small>
+            </article>
+            <article id="talent-solutions" class="spot spot-dark">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="9" cy="7" r="3"></circle><circle cx="17" cy="9" r="2.4"></circle><path d="M3 21v-1.5C3 16.5 5.7 15 9 15s6 1.5 6 4.5V21"></path><path d="M15.2 15.3c2.4.2 4.3 1.6 4.3 4.2V21"></path>
+                </svg>
+              </span>
+              <h3>Talent Solutions</h3>
+              <p>Leadership hiring, niche engineering pods, and vetted operational teams calibrated to Indian tech hubs.</p>
+              <small><a href="talent-solutions.html#talent-solutions-overview">Explore Hiring models →</a></small>
+            </article>
+            <article id="finance-accounting" class="spot spot-dark">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="9" cy="7" rx="6" ry="3"></ellipse><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7"></path><path d="M3 12v5c0 1.7 2.7 3 6 3 2 0 3.8-.4 5-1.2"></path><ellipse cx="17" cy="14" rx="4.2" ry="2.2"></ellipse><path d="M12.8 14v3.3c0 1.2 1.9 2.2 4.2 2.2s4.2-1 4.2-2.2V14"></path>
+                </svg>
+              </span>
+              <h3>Finance &amp; Accounting</h3>
+              <p>Audit-ready bookkeeping, GST/TDS/transfer-pricing compliance, and board-level monthly MIS, CFO level reporting.</p>
+              <small><a href="finance-accounting.html#finance-accounting-overview">Explore Finance Support →</a></small>
+            </article>
+            <article id="workplace-solutions" class="spot spot-dark">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="8" height="17"></rect><rect x="13" y="10" width="8" height="11"></rect><path d="M6 8h2M6 12h2M6 16h2M16 14h2M16 18h2"></path>
+                </svg>
+              </span>
+              <h3>Workplace &amp; Operations</h3>
+              <p>Managed or self-leased office setups, IT hardware &amp; software provisioning, group insurance, expat onboarding, and vendor management etc.</p>
+              <small><a href="workplace-solutions.html#workplace-solutions-overview">Explore Workplace Options →</a></small>
+            </article>
+            <article id="gcc-partnerships" class="spot spot-dark">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 3.8 5.7 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.7-3.8-9S9.5 5.5 12 3z"></path>
+                </svg>
+              </span>
+              <h3>GCC &amp; Partnerships</h3>
+              <p>Design, build and operate India capability centres aligned to your long-term model.</p>
+              <small><a href="gcc.html#gcc-setup-overview">Explore GCC →</a></small>
+            </article>
+          </div>
+        </div>
+      </section>
 
-          
 
-          <div class="contrast-board" style="background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;padding:clamp(20px, 3vw, 36px);box-shadow:0 10px 30px rgba(5,45,76,0.06)">
-            <div class="pain-stack" style="border-top:none">
-              <span style="color:#0f172a;font-size:16.5px;line-height:1.6;padding:18px 12px 18px 0;border-bottom:1px solid #e2e8f0"><em class="pain-copy"><strong class="pain-key" style="color:#c2410c;font-weight:800;font-size:17.5px">Too many vendors</strong> leads to fragmented execution, missed statutory deadlines, and duplicate overhead.</em></span>
-              <span style="color:#0f172a;font-size:16.5px;line-height:1.6;padding:18px 12px 18px 0;border-bottom:1px solid #e2e8f0"><em class="pain-copy"><strong class="pain-key" style="color:#c2410c;font-weight:800;font-size:17.5px">Multiple points of contact</strong> across legal, HR, and finance cause confusion, communication delays, and ballooning costs.</em></span>
-              <span style="color:#0f172a;font-size:16.5px;line-height:1.6;padding:18px 12px 18px 0;border-bottom:1px solid #e2e8f0"><em class="pain-copy"><strong class="pain-key" style="color:#c2410c;font-weight:800;font-size:17.5px">Gaps between</strong> mandatory compliance obligations and the practical advisory you actually receive.</em></span>
-              <span style="color:#0f172a;font-size:16.5px;line-height:1.6;padding:18px 12px 18px 0;border-bottom:none"><em class="pain-copy"><strong class="pain-key" style="color:#c2410c;font-weight:800;font-size:17.5px">No single accountable owner</strong> giving transparent visibility and responsibility across the whole value chain.</em></span>
+      <section class="why section-animate lit">
+        <div class="wrap">
+          <div class="section-heading center">
+            <p class="eyebrow">The Jobman Advantage</p>
+            <h2 data-split="">Built for Speed on the Ground and Governance in the Boardroom</h2>
+            <p class="lede">
+              Practical execution across functions for the entire mandate as we turn advice into action.
+            </p>
+          </div>
+          <div class="why-grid">
+            <span class="spot spot-dark">
+              <div class="why-head">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l9 5-9 5-9-5 9-5z"></path><path d="M3 13l9 5 9-5"></path><path d="M3 17l9 5 9-5"></path>
+                </svg>
+                <h3>One Partner, integrated capabilities</h3>
+              </div>
+              <p>Replace 10–12 disconnected vendors with a single executive owner— ensuring zero finger-pointing, reduced coordination gaps and duplication enabling faster entry, hiring and operational setup.</p>
+            </span>
+            <span class="spot spot-dark">
+              <div class="why-head">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4.5"></circle><circle cx="12" cy="12" r="0.8"></circle>
+                </svg>
+                <h3>Seamless EOR-to-Entity Transition</h3>
+              </div>
+              <p>Launch fast via Employer of Record, then migrate your team into a wholly owned Indian subsidiary with zero contract or payroll disruption when you scale.</p>
+            </span>
+            <span class="spot spot-dark">
+              <div class="why-head">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="9" cy="7" r="3"></circle><circle cx="17" cy="9" r="2.4"></circle><path d="M3 21v-1.5C3 16.5 5.7 15 9 15s6 1.5 6 4.5V21"></path><path d="M15.2 15.3c2.4.2 4.3 1.6 4.3 4.2V21"></path>
+                </svg>
+                <h3>Expert Leadership Governance</h3>
+              </div>
+              <p>Your operations are directly overseen by seasoned specialists in Indian corporate law, HR, compliance and finance.</p>
+            </span>
+            <span class="spot spot-dark">
+              <div class="why-head">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 7h16M4 12h16M4 17h16"></path><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none"></circle><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"></circle><circle cx="8" cy="17" r="2" fill="currentColor" stroke="none"></circle>
+                </svg>
+                <h3>Transparent, Predictable Economics</h3>
+              </div>
+              <p>Flexible engagement models tailored to your roadmap—with clear unit-level deliverables, no hidden regulatory mark-ups, and no surprise line items. Choose one or multiple scope.</p>
+            </span>
+            <span class="spot spot-dark">
+              <div class="why-head">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v18M6 7h12"></path><path d="M6 7l-3 6a3 3 0 0 0 6 0l-3-6zM18 7l-3 6a3 3 0 0 0 6 0l-3-6z"></path>
+                </svg>
+                <h3>Compliance-First Architecture</h3>
+              </div>
+              <p>Uncompromising governance across all disciplines. Documented process, SLA driven TAT with review mechanism and complete audit trails.</p>
+            </span>
+            <span class="spot spot-dark">
+              <div class="why-head">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="4" width="16" height="11" rx="1"></rect><path d="M2 19h20"></path>
+                </svg>
+                <h3>India reach, global alignment</h3>
+              </div>
+              <p>Seamless execution across India, aligned with global time-zone via Bengaluru and Basel (Switzerland). Operating at a 15-hour daily delivery cadence that supports international working hours.</p>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="engagement section-animate" id="engagement" style="background:#fafbfc;padding-top:clamp(40px, 4vw, 64px);padding-bottom:clamp(40px, 4vw, 64px)">
+        <div class="wrap">
+          <div class="engagement-intro"><div class="section-heading">
+            <p class="eyebrow">Why Companies Choose Jobman Global</p>
+            <div>
+              <h2 data-split="">Because managing India operations should not require managing multiple providers.</h2>
+              <p class="lede">Jobman Global brings market entry, people, compliance, finance and operational support under one accountable relationship—helping clients move faster, reduce coordination gaps and build a more dependable operating model.</p>
             </div>
-            <div class="struggle-flow" role="img" aria-label="Vendor relationships transform from fragmented direct client connections into one accountable path through Jobman Global.">
+          </div><div class="struggle-flow struggle-flow-resolved" role="img" aria-label="HR, accounting, compliance, legal, IT and other vendors connect to the client through Jobman Global.">
               <div class="struggle-stage-label initial">Fragmented reality · every vendor reaches the client</div>
               <div class="struggle-stage-label resolved">The Jobman model · single accountable delivery framework</div>
               <div class="struggle-canvas">
@@ -3490,226 +3686,13 @@ footer span { max-width: 64ch; }
                 <div class="struggle-split-ring" aria-hidden="true"></div><div class="struggle-node jobman">Jobman<br/>Global</div><div class="struggle-node client">Client</div>
               </div>
               <div class="struggle-status">Unified People, Legal, Tax &amp; Operational Delivery</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="services section-animate lit" id="services">
-        <div class="wrap">
-          <div class="section-heading center">
-            <p class="eyebrow">Everything you need to run your business in India</p>
-            <div>
-              <h2 data-split="">Connected expertise. Clear accountability.</h2>
-              <p class="lede">From incorporation and EOR to recruitment, finance, compliance and workplace support — pick a single service or an integrated operating model. Our ecosystem adapts to your size, stage and pace.</p>
-            </div>
-          </div>
-          <div class="service-grid">
-            <article id="market-entry-advisory-card" class="spot spot-dark">
-              <span class="service-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="4" y="3" width="10" height="18"></rect><rect x="14" y="9" width="6" height="12"></rect><path d="M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1"></path>
-                </svg>
-              </span>
-              <h3>Market Entry and Advisory</h3>
-              <p>Incorporation, registrations, and HR, legal and compliance governance, integrated.</p>
-              <small><a href="marketing-advisory.html#market-entry-advisory">Learn more →</a></small>
-            </article>
-            <article id="eor-staffing" class="spot spot-dark">
-              <span class="service-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M2 12l5-4 4 3 3-2 5 4-4 5-3-2-3 2-5-4z"></path><path d="M9 11l2 2M13 9l2 2"></path>
-                </svg>
-              </span>
-              <h3>Staffing &amp; EOR / PEO</h3>
-              <p>Employ legally in India with full payroll and compliance — no entity required.</p>
-              <small><a href="staffing-eor.html#staffing-eor-overview">Learn more →</a></small>
-            </article>
-            <article id="finance-accounting" class="spot spot-dark">
-              <span class="service-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-                  <ellipse cx="9" cy="7" rx="6" ry="3"></ellipse><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7"></path><path d="M3 12v5c0 1.7 2.7 3 6 3 2 0 3.8-.4 5-1.2"></path><ellipse cx="17" cy="14" rx="4.2" ry="2.2"></ellipse><path d="M12.8 14v3.3c0 1.2 1.9 2.2 4.2 2.2s4.2-1 4.2-2.2V14"></path>
-                </svg>
-              </span>
-              <h3>Accounting &amp; Finance</h3>
-              <p>Bookkeeping, compliance-ready accounting and CFO-level reporting.</p>
-              <small><a href="finance-accounting.html#finance-accounting-overview">Learn more →</a></small>
-            </article>
-            <article id="talent-solutions" class="spot spot-dark">
-              <span class="service-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="9" cy="7" r="3"></circle><circle cx="17" cy="9" r="2.4"></circle><path d="M3 21v-1.5C3 16.5 5.7 15 9 15s6 1.5 6 4.5V21"></path><path d="M15.2 15.3c2.4.2 4.3 1.6 4.3 4.2V21"></path>
-                </svg>
-              </span>
-              <h3>Talent Solutions</h3>
-              <p>Executive search to volume hiring, with screened, role-ready talent.</p>
-              <small><a href="talent-solutions.html#talent-solutions-overview">Learn more →</a></small>
-            </article>
-            <article id="workplace-solutions" class="spot spot-dark">
-              <span class="service-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="4" width="8" height="17"></rect><rect x="13" y="10" width="8" height="11"></rect><path d="M6 8h2M6 12h2M6 16h2M16 14h2M16 18h2"></path>
-                </svg>
-              </span>
-              <h3>Workplace Support &amp; Solutions</h3>
-              <p>Insurance, expat management, IT and vendor management, coordinated.</p>
-              <small><a href="workplace-solutions.html#workplace-solutions-overview">Learn more →</a></small>
-            </article>
-            <article id="gcc-partnerships" class="spot spot-dark">
-              <span class="service-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 3.8 5.7 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.7-3.8-9S9.5 5.5 12 3z"></path>
-                </svg>
-              </span>
-              <h3>GCC &amp; Partnership</h3>
-              <p>End-to-end Global Capability Center setup — including tier 2–3 cities.</p>
-              <small><a href="gcc.html#gcc-setup-overview">Learn more →</a></small>
-            </article>
-          </div>
-        </div>
-      </section>
-
-
-      <section class="why section-animate lit">
-        <div class="wrap">
-          <div class="section-heading center">
-            <p class="eyebrow">The Jobman Advantage</p>
-            <h2 data-split="">One operating partner for your India business.</h2>
-            <p class="lede" style="max-width:none;margin:14px 0 0;font-size:18px;line-height:1.6;color:var(--on-ink-muted)">
-              Connecting recruitment, employment, compliance, finance and workplace operations under a single delivery framework — with measurable business outcomes.
-            </p>
-          </div>
-          <div class="why-grid">
-            <span class="spot spot-dark">
-              <div class="why-head">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 3l9 5-9 5-9-5 9-5z"></path><path d="M3 13l9 5 9-5"></path><path d="M3 17l9 5 9-5"></path>
-                </svg>
-                <h3>Integrated Capabilities – One Window</h3>
-              </div>
-              <p>One unified support layer across domains. Track services, SLAs and workflow in one place.</p>
-            </span>
-            <span class="spot spot-dark">
-              <div class="why-head">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="9" cy="7" r="3"></circle><circle cx="17" cy="9" r="2.4"></circle><path d="M3 21v-1.5C3 16.5 5.7 15 9 15s6 1.5 6 4.5V21"></path><path d="M15.2 15.3c2.4.2 4.3 1.6 4.3 4.2V21"></path>
-                </svg>
-                <h3>Expert Leadership</h3>
-              </div>
-              <p>Governance backed by leaders in law, HR and finance. One account owner, always.</p>
-            </span>
-            <span class="spot spot-dark">
-              <div class="why-head">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4.5"></circle><circle cx="12" cy="12" r="0.8"></circle>
-                </svg>
-                <h3>30–50% Tier-2/3 GCC Savings</h3>
-              </div>
-              <p>Specialized capability center setup in high-retention talent hubs with more than 50% lower attrition and cost than metros.</p>
-            </span>
-            <span class="spot spot-dark">
-              <div class="why-head">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 7h16M4 12h16M4 17h16"></path><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none"></circle><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"></circle><circle cx="8" cy="17" r="2" fill="currentColor" stroke="none"></circle>
-                </svg>
-                <h3>Flexible &amp; Transparent Engagement</h3>
-              </div>
-              <p>Built to fit your operational goals, time zones and cost structure—no hidden mark-ups, no surprise line items.</p>
-            </span>
-            <span class="spot spot-dark">
-              <div class="why-head">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="4" y="4" width="16" height="11" rx="1"></rect><path d="M2 19h20"></path>
-                </svg>
-                <h3>Dual-Hub Governance</h3>
-              </div>
-              <p>European leadership and timezone alignment in Basel directly connected to on-ground execution teams in Bengaluru, India.</p>
-            </span>
-            <span class="spot spot-dark">
-              <div class="why-head">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 3v18M6 7h12"></path><path d="M6 7l-3 6a3 3 0 0 0 6 0l-3-6zM18 7l-3 6a3 3 0 0 0 6 0l-3-6z"></path>
-                </svg>
-                <h3>Seamless EOR-to-Entity Shift</h3>
-              </div>
-              <p>Start fast with EOR, then migrate personnel into your wholly owned Indian entity with zero contract disruption when you are ready to scale.</p>
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <section class="how section-animate">
+            </div></div></div></section><div class="wrap"><hr class="engagement-divider roadmap-divider"/></div><section class="implementation-roadmap section-animate" id="implementation-roadmap" aria-labelledby="implementation-roadmap-heading"><div class="wrap implementation-roadmap-layout"><div class="implementation-roadmap-intro"><p class="eyebrow">Implementation Roadmap</p><h2 id="implementation-roadmap-heading">A clear path from requirement to reliable delivery.</h2><p class="lede">The scope may be specialised or multi-functional. The operating rhythm stays simple.</p></div><ol class="implementation-roadmap-steps" role="list"><li><span aria-hidden="true">01</span><div><h3>Assess</h3><p>Understand your objectives, operating model, location and compliance requirements.</p></div></li><li><span aria-hidden="true">02</span><div><h3>Plan</h3><p>Define the right services, responsibilities, timelines and commercial structure.</p></div></li><li><span aria-hidden="true">03</span><div><h3>Execute</h3><p>Implement the solution, track delivery and adapt it as your business evolves.</p></div></li></ol></div></section><div class="wrap"><hr class="engagement-divider roadmap-divider"/></div><section class="engagement section-animate" style="background:#fafbfc;padding-top:clamp(40px, 4vw, 64px);padding-bottom:clamp(40px, 4vw, 64px)">
         <div class="wrap">
           <div class="section-heading">
-            <p class="eyebrow" style="color:#d84315;font-weight:700;font-size:12.5px;letter-spacing:0.16em">Implementation Roadmap</p>
+            <p class="eyebrow">Flexible engagement models</p>
             <div>
-              <h2 data-split="" style="color:#052d4c;font-size:clamp(28px, 3.2vw, 38px);font-weight:700;margin:0;line-height:1.25">From initial scoping to continuous operations.</h2>
-            </div>
-          </div>
-          <div class="timeline-wrap">
-            <ol class="timeline">
-              <li><strong>Discovery &amp; Requirement Analysis</strong><span>We begin by deeply understanding client needs, challenges, and objectives to define the right problem statement.</span></li>
-              <li><strong>Solution Mapping &amp; Options Discussion</strong><span>Our experts evaluate multiple approaches and present tailored solutions that align with business goals and compliance standards.</span></li>
-              <li><strong>Client Alignment on Preferred Approach</strong><span>We collaborate closely with clients to finalize the most effective and practical workflow.</span></li>
-              <li><strong>Documentation of Scope, SLAs &amp; Deliverables</strong><span>Timelines, deliverables, and performance metrics are documented transparently.</span></li>
-              <li><strong>Implementation of Solutions</strong><span>Execution is carried out using industry-best practices and compliant frameworks.</span></li>
-              <li><strong>Ongoing Feedback, Monitoring &amp; Improvement</strong><span>We conduct periodic reviews with senior stakeholders and continuously refine our services.</span></li>
-            </ol>
-            <span class="timeline-flow-ball" aria-hidden="true"></span>
-          </div>
-        </div>
-      </section>
-
-      <section class="engagement section-animate" id="engagement" style="background:#fafbfc;padding-top:clamp(40px, 4vw, 64px);padding-bottom:clamp(40px, 4vw, 64px)">
-        <div class="wrap">
-          <div class="section-heading">
-            <p class="eyebrow" style="color:#d84315;font-weight:700;font-size:12.5px;letter-spacing:0.16em">Why clients choose Jobman</p>
-            <div>
-              <h2 data-split="" style="color:#052d4c;font-size:clamp(28px, 3.2vw, 38px);font-weight:700;margin:0 0 12px;line-height:1.25">India-based execution. One accountable relationship.</h2>
-              <p class="lede" style="color:#1e293b;font-size:18px;line-height:1.6;font-weight:450;max-width:none">Integrated specialists across legal, talent, finance and operations. Flexible engagements, transparent deliverables, and a dedicated European point of contact — without limiting our global reach.</p>
-            </div>
-          </div>
-
-          
-
-          
-          
-          <div class="pillar-grid">
-            <article class="pillar-card spot spot-dark">
-              <span class="pillar-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-              </span>
-              <h4>One Accountable Partner</h4>
-              <p>A single executive relationship managing your entire India operation with clear ownership boundaries and zero finger-pointing across functions.</p>
-            </article>
-            <article class="pillar-card spot spot-dark">
-              <span class="pillar-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M4.93 4.93l14.14 14.14"></path></svg>
-              </span>
-              <h4>Zero Fragmentation · Zero Lapse</h4>
-              <p>Eliminate the friction, duplicate overhead, and execution gaps of managing 10–12 disconnected vendors through an integrated delivery ecosystem.</p>
-            </article>
-            <article class="pillar-card spot spot-dark">
-              <span class="pillar-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
-              </span>
-              <h4>Compliance-First</h4>
-              <p>Uncompromising statutory governance across Companies Act, Indian Labor Codes, POSH, FEMA, GST, direct tax, and audit compliance.</p>
-            </article>
-            <article class="pillar-card spot spot-dark">
-              <span class="pillar-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-              </span>
-              <h4>India Delivery · Global Access</h4>
-              <p>Direct executive execution across all 28 Indian States &amp; UTs from Bengaluru HQ. Operating a 15-hour daily delivery cadence (08:00–23:00 IST) providing 100% full-day synchronous coverage with Europe and real-time morning sync with the Americas.</p>
-            </article>
-          </div>
-
-          <div class="section-heading" style="margin-top:32px">
-            <p class="eyebrow" style="color:#d84315;font-weight:700;font-size:12.5px;letter-spacing:0.16em">Flexible engagement models</p>
-            <div>
-              <h2 data-split="" style="color:#052d4c;font-size:clamp(28px, 3.2vw, 38px);font-weight:700;margin:0 0 12px;line-height:1.25">Built around how you work</h2>
-              <p class="lede" style="color:#1e293b;font-size:18px;line-height:1.6;font-weight:450;max-width:none">Every engagement adapts to your pace and priorities — whether project-based, dedicated, hybrid, on-site, or remote.</p>
+              <h2 data-split="">Built around how you work</h2>
+              <p class="lede">Every engagement adapts to your pace and priorities — whether project-based, dedicated, hybrid, on-site, or remote.</p>
             </div>
           </div>
 
@@ -3726,9 +3709,9 @@ footer span { max-width: 64ch; }
       <section class="resources section-animate" id="resources">
         <div class="wrap">
           <div class="section-heading">
-            <p class="eyebrow" style="color:#d84315;font-weight:700;font-size:12.5px;letter-spacing:0.16em">Before You Decide</p>
+            <p class="eyebrow">Before You Decide</p>
             <div>
-              <h2 data-split="" style="color:#052d4c;font-size:clamp(28px, 3.2vw, 38px);font-weight:700;margin:0;line-height:1.25">Questions every CXO should ask.</h2>
+              <h2 data-split="">Questions every CXO should ask.</h2>
             </div>
           </div>
           <div class="cxo-groups">
@@ -3779,8 +3762,8 @@ footer span { max-width: 64ch; }
           <p class="cxo-closing">Wherever you are in your India journey, asking the right questions helps create a clearer, compliant and more scalable path forward.</p>
 
           <div class="cxo-cta">
-            <p>Simply reach out to us. We conduct a requirement assessment, share a clear roadmap, and begin execution immediately.</p>
-            <a class="cxo-cta-btn" href="contact.html#contact"><span class="cxo-label">Book a 15-Minute Scoping Call</span> <span class="cxo-arrow" aria-hidden="true">→</span></a>
+            <p>Looking to migrate away from fragmented vendors or start with EOR or legal entity depends on your roadmap<br/>Tell us what you are building. We will map the exact route in 45 minutes.</p>
+            <a class="cxo-cta-btn" href="contact.html#contact"><span class="cxo-label">Request Your India Roadmap</span> <span class="cxo-arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
@@ -3913,7 +3896,7 @@ footer span { max-width: 64ch; }
             </div>
             <div class="footer-coord-body">
               <div class="footer-coord-contact">
-                <a class="footer-coord-wa" href="https://wa.me/41797925200" target="_blank" rel="noopener noreferrer" aria-label="Chat with Europe Desk on WhatsApp" title="Chat on WhatsApp" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin:0 6px 0 0;border-radius:50%;background:#25d366;color:#fff;vertical-align:middle"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" style="width:13px;height:13px;display:block"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4c.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3z"></path></svg></a><a href="tel:+41797925200">+41 79 792 52 00</a> • <a href="mailto:info.europe@jobmanglobal.com">info.europe@jobmanglobal.com</a>
+                <a href="tel:+41797925200">+41 79 792 52 00</a> • <a href="mailto:info.europe@jobmanglobal.com">info.europe@jobmanglobal.com</a>
               </div>
             </div>
           </div>

@@ -2859,12 +2859,86 @@ footer span { max-width: 64ch; }
   color: var(--vermilion-text);
   line-height: 1.4;
 }
+
+.cxo-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: clamp(28px, 3vw, 40px);
+  padding: clamp(22px, 2.6vw, 32px) clamp(22px, 3vw, 36px);
+  border: 1px solid rgba(90, 159, 212, .28);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0a4474 0%, #052d4c 60%, #041f36 100%);
+  box-shadow: 0 14px 34px rgba(5, 45, 76, .18);
+  position: relative;
+  overflow: hidden;
+}
+
+.cxo-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, #8ec5ef, #1e74b2);
+}
+
+.cxo-cta p {
+  margin: 0;
+  color: #fff;
+  font: 700 clamp(18px, 1.6vw, 22px)/1.4 var(--display);
+  letter-spacing: -.01em;
+}
+
+.cxo-cta-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  max-width: 100%;
+  padding: 10px 26px;
+  border: 1px solid rgba(255, 255, 255, .85);
+  border-radius: 4px;
+  background: #fff;
+  color: #052d4c;
+  font: 700 15px/1.4 var(--body);
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .22);
+}
+
+.cxo-cta-btn:hover,
+.cxo-cta-btn:focus-visible {
+  background: #e8f1f9;
+  color: #052d4c;
+}
+
+.cxo-cta-btn:focus-visible {
+  outline: 2px solid #8ec5ef;
+  outline-offset: 3px;
+}
+
+.cxo-cta-btn .cxo-arrow {
+  color: #1e74b2;
+  font-size: 18px;
+  line-height: 1;
+}
+
+@media (max-width: 680px) {
+  .cxo-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+}
 </style>
     <link rel="stylesheet" href="footer.css%3Fv=20261116.css"/>
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation"/>
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css"/>
   
-  <script defer="" src="jg-assist.js%3Fv=20261118"></script>
+  <script defer="" src="jg-assist.js%3Fv=20261130.3"></script>
 </head>
   <body>
     <div class="progress" aria-hidden="true"></div>
@@ -3014,14 +3088,7 @@ footer span { max-width: 64ch; }
         </div>
       </section>
     </main>
-    <footer class="site-footer" id="site-footer">
-      <div class="footer-cta-banner">
-        <div class="footer-shell" style="display:flex;justify-content:space-between;align-items:center;width:100%;flex-wrap:wrap;gap:16px">
-          <p>Planning to enter India or streamline domestic operations? Discuss your team size and get indicative commercials.</p>
-          <a class="cta-btn" href="contact.html#contact">Book a 15-Minute Scoping Call →</a>
-        </div>
-      </div>
-
+    <footer class="site-footer" id="site-footer"><div class="footer-shell"><div class="cxo-cta"><p>Planning to enter India or streamline domestic operations? Discuss your team size and get indicative commercials.</p><a class="cxo-cta-btn" href="contact.html#contact"><span>Book a 15-Minute Scoping Call</span> <span class="cxo-arrow" aria-hidden="true">→</span></a></div></div>
       <div class="footer-directory">
         <div class="footer-shell footer-directory-grid cta-directory">
           <section class="footer-cta-brand">
@@ -3121,7 +3188,7 @@ footer span { max-width: 64ch; }
             </div>
             <div class="footer-coord-body">
               <div class="footer-coord-contact">
-                <a class="footer-coord-wa" href="https://wa.me/41797925200" target="_blank" rel="noopener noreferrer" aria-label="Chat with Europe Desk on WhatsApp" title="Chat on WhatsApp" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin:0 6px 0 0;border-radius:50%;background:#25d366;color:#fff;vertical-align:middle"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" style="width:13px;height:13px;display:block"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4c.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3z"></path></svg></a><a href="tel:+41797925200">+41 79 792 52 00</a> • <a href="mailto:info.europe@jobmanglobal.com">info.europe@jobmanglobal.com</a>
+                <a href="tel:+41797925200">+41 79 792 52 00</a> • <a href="mailto:info.europe@jobmanglobal.com">info.europe@jobmanglobal.com</a>
               </div>
             </div>
           </div>

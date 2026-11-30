@@ -2836,6 +2836,7 @@ footer span { max-width: 64ch; }
 /* ============================================================
    CTA BAND — same design as homepage / company CTA
    ============================================================ */
+
 .cxo-cta {
   display: flex;
   align-items: center;
@@ -2843,86 +2844,78 @@ footer span { max-width: 64ch; }
   gap: 24px;
   margin-top: clamp(28px, 3vw, 40px);
   padding: clamp(22px, 2.6vw, 32px) clamp(22px, 3vw, 36px);
-  border-radius: 10px;
   border: 1px solid rgba(90, 159, 212, .28);
+  border-radius: 10px;
   background: linear-gradient(135deg, #0a4474 0%, #052d4c 60%, #041f36 100%);
   box-shadow: 0 14px 34px rgba(5, 45, 76, .18);
   position: relative;
   overflow: hidden;
 }
+
 .cxo-cta::before {
   content: "";
   position: absolute;
-  left: 0; top: 0; bottom: 0;
+  inset: 0 auto 0 0;
   width: 4px;
   background: linear-gradient(180deg, #8ec5ef, #1e74b2);
 }
+
 .cxo-cta p {
-  max-width: none;
   margin: 0;
-  color: #ffffff;
-  font-family: var(--display);
-  font-size: clamp(18px, 1.6vw, 22px);
-  font-weight: 700;
-  line-height: 1.4;
+  color: #fff;
+  font: 700 clamp(18px, 1.6vw, 22px)/1.4 var(--display);
   letter-spacing: -.01em;
 }
+
 .cxo-cta-btn {
   flex: none;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   min-height: 52px;
-  padding: 0 26px;
-  border-radius: 4px;
+  max-width: 100%;
+  padding: 10px 26px;
   border: 1px solid rgba(255, 255, 255, .85);
-  background: #ffffff;
+  border-radius: 4px;
+  background: #fff;
   color: #052d4c;
-  font-family: var(--body);
-  font-size: 15px;
-  font-weight: 700;
+  font: 700 15px/1.4 var(--body);
+  text-align: center;
   text-decoration: none;
-  white-space: nowrap;
   box-shadow: 0 8px 22px rgba(0, 0, 0, .22);
-  transition: background .25s var(--ease), color .25s var(--ease), transform .3s var(--out), box-shadow .3s var(--ease);
 }
-.cxo-cta-btn:hover { background: #e8f1f9; color: #052d4c; transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, .3); }
+
+.cxo-cta-btn:hover,
+.cxo-cta-btn:focus-visible {
+  background: #e8f1f9;
+  color: #052d4c;
+}
+
+.cxo-cta-btn:focus-visible {
+  outline: 2px solid #8ec5ef;
+  outline-offset: 3px;
+}
+
 .cxo-cta-btn .cxo-arrow {
-  display: inline-block;
+  color: #1e74b2;
   font-size: 18px;
   line-height: 1;
-  color: var(--vermilion);
-  animation: cxoArrowNudge 1.6s ease-in-out infinite;
 }
-.cxo-cta-btn:hover .cxo-arrow { animation-duration: .8s; }
-@keyframes cxoArrowNudge {
-  0%, 100% { transform: translateX(0); opacity: 1; }
-  50%      { transform: translateX(6px); opacity: .75; }
-}
-.cxo-cta-btn .cxo-label {
-  display: inline-block;
-  transform-origin: center;
-  animation: cxoLabelPulse 1.6s ease-in-out infinite;
-}
-.cxo-cta-btn:hover .cxo-label { animation-play-state: paused; }
-@keyframes cxoLabelPulse {
-  0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.05); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cxo-cta-btn .cxo-arrow,
-  .cxo-cta-btn .cxo-label { animation: none; }
-}
+
 @media (max-width: 680px) {
-  .cxo-cta { flex-direction: column; align-items: stretch; }
-  .cxo-cta-btn { justify-content: center; }
+  .cxo-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
 }
 </style>
     <link rel="stylesheet" href="footer.css%3Fv=20261116.css"/>
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation"/>
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css"/>
   
-  <script defer="" src="jg-assist.js%3Fv=20261118"></script>
+  <script defer="" src="jg-assist.js%3Fv=20261130.3"></script>
 </head>
   <body>
     <div class="progress" aria-hidden="true"></div>
@@ -3046,7 +3039,7 @@ footer span { max-width: 64ch; }
             <h2 data-split="">Less obligation. More flexibility.</h2>
           </div>
           <ul class="market-entry-checks">
-            <li><strong>Defined Financial Scope —</strong> Your financial obligation is clearly structured around agreed employee compensation, mandatory statutory pass-throughs at actuals, and Jobman’s management fee, with no unexpected entity compliance liabilities.</li>
+            <li><strong>Defined Financial Scope —</strong> Your financial obligation is limited to employees’ salary &amp; management fees.</li>
             <li><strong>Test &amp; De-risk the India Market -</strong> before committing to a full entity setup</li>
             <li><strong>No stress of payroll &amp; Indian compliances -</strong> All taken off your plate. The EOR carries it.</li>
             <li><strong>Ease of winding up — or transit to legal entity -</strong> no drawn-out process</li>
@@ -3105,6 +3098,7 @@ footer span { max-width: 64ch; }
             </article>
           </div>
           <div style="text-align:center;margin-top:28px"><a href="resources.html#provider-table" style="font-weight:700;font-size:15px;color:#d84315;display:inline-flex;align-items:center;gap:6px;text-decoration:none">Want to know what activities are covered in EOR →</a></div>
+          <div style="margin-top:28px;padding:20px 24px;border-radius:8px;background:rgba(255,87,34,0.06);border:1px solid rgba(255,87,34,0.24);box-shadow:0 4px 14px rgba(5,45,76,0.04)"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="font-size:18px" aria-hidden="true">⚖️</span><h4 style="margin:0;font-size:16.5px;font-weight:700;color:#052d4c">Statutory Clarity: EOR vs. Agent of Record (AOR)</h4></div><div style="font-size:14.5px;line-height:1.65;color:#334155"><p style="margin:0">It is vital to distinguish employees from independent contractors to avoid severe statutory misclassification penalties under Indian law:</p><p style="margin:8px 0 0"><strong>EOR (For Statutory Employees):</strong> Full legal employment under Indian labour law. Includes statutory benefits, PF, ESI, gratuity, paid leave, and income tax deduction at source (Section 192). Best for full-time core contributors.</p><p style="margin:8px 0 0"><strong>AOR (For Independent Contractors):</strong> Commercial service contracts under Section 194J. Jobman verifies contractor autonomy, executes vendor agreements, processes invoices, and handles tax deductions without employment relationship or co-employment liabilities.</p></div></div>
         </div>
       </section>
 
@@ -3189,163 +3183,7 @@ footer span { max-width: 64ch; }
             <article class="eor-step"><b>4</b><strong>We run payroll &amp; HR</strong><span>Salary, PF/ESIC and leave.</span></article>
           </div>
 
-          
-          <div style="margin-top:28px;padding:20px 24px;border-radius:8px;background:rgba(255,87,34,0.06);border:1px solid rgba(255,87,34,0.24);box-shadow:0 4px 14px rgba(5,45,76,0.04)">
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
-              <span style="font-size:18px" aria-hidden="true">⚖️</span>
-              <h4 style="margin:0;font-size:16.5px;font-weight:700;color:#052d4c">Statutory Clarity: Primary vs. Principal Employer</h4>
-            </div>
-            <p style="margin:0;font-size:14.5px;line-height:1.65;color:#334155">
-              Under Indian labor jurisprudence, <strong>Jobman Global acts as the Primary Employer</strong> — assuming 100% legal accountability for employment agreements, PF/ESI/PT statutory contributions, labor code compliance, and termination protocols. <strong>Your company operates as the Principal Employer</strong> — retaining complete operational command over daily tasks, sprint deliverables, performance KPIs, and intellectual property (IP) assignment.
-            </p>
-          </div>
-
-        </div>
-      </section>
-
-      <section class="staffing-section section-animate" id="eor-governance-breakdown" style="background:#fafbfc;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;padding-top:clamp(40px, 4vw, 64px);padding-bottom:clamp(40px, 4vw, 64px)">
-        <div class="wrap">
-          <div class="section-heading">
-            <p class="eyebrow" style="color:#d84315;font-weight:700;font-size:12.5px;letter-spacing:0.16em">Employment Governance &amp; Responsibility</p>
-            <div>
-              <h2 data-split="" style="color:#052d4c;font-size:clamp(26px, 3vw, 36px);font-weight:700;margin:0 0 12px;line-height:1.25">Who legally employs the worker? Clear roles, zero ambiguity.</h2>
-              <p class="lede" style="color:#1e293b;font-size:17.5px;line-height:1.6;max-width:76ch">In an Employer of Record arrangement, legal employment and operational management are cleanly divided to protect both the worker and the principal company under Indian labour jurisprudence.</p>
-            </div>
-          </div>
-
-          
-          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:24px;margin-top:28px;margin-bottom:48px">
-            <div style="background:#ffffff;border:1px solid #cbd5e1;border-top:4px solid #ff5722;border-radius:10px;padding:28px 24px;box-shadow:0 8px 24px rgba(5,45,76,0.06)">
-              <span style="display:inline-block;padding:4px 10px;border-radius:4px;background:#ffedd5;color:#c2410c;font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:12px">Legal Employer of Record</span>
-              <h3 style="color:#052d4c;font-size:20px;font-weight:700;margin:0 0 14px">Jobman Global&#x27;s Responsibilities</h3>
-              <ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:14px;line-height:1.6;color:#334155">
-                <li><strong>Compliant Employment Contracts:</strong> Issues tripartite/Co-employment or permanent or contractual employment agreements adhering strictly to applicable Indian Central and State labour regulations.</li>
-                <li><strong>Monthly Payroll &amp; Banking:</strong> Computes gross-to-net pay, processes salary disbursements on agreed schedules, and distributes digital pay slips.</li>
-                <li><strong>Statutory Compliance &amp; Filings:</strong> Manages employer/employee deductions and deposits for EPF (Provident Fund), ESIC (health insurance), Professional Tax, and Income Tax (TDS / Form 16).</li>
-                <li><strong>Statutory Benefits &amp; Insurance:</strong> Oversees statutory Gratuity provisioning, maternity benefits under the Maternity Benefit Act, and group health insurance.</li>
-                <li><strong>Compliant Offboarding:</strong> Manages notice periods, Full &amp; Final (F&amp;F) settlements, experience letters, and statutory release documentation.</li>
-              </ul>
-            </div>
-
-            <div style="background:#ffffff;border:1px solid #cbd5e1;border-top:4px solid #0369a1;border-radius:10px;padding:28px 24px;box-shadow:0 8px 24px rgba(5,45,76,0.06)">
-              <span style="display:inline-block;padding:4px 10px;border-radius:4px;background:#e0f2fe;color:#0369a1;font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:12px">Operational Principal</span>
-              <h3 style="color:#052d4c;font-size:20px;font-weight:700;margin:0 0 14px">Your Company&#x27;s Responsibilities</h3>
-              <ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:14px;line-height:1.6;color:#334155">
-                <li><strong>Candidate Selection &amp; Compensation:</strong> You interview, select, and decide candidate compensation, bonuses, and role specifications.</li>
-                <li><strong>Day-to-Day Task Direction:</strong> You assign daily tasks, manage sprint deliverables, define workflows, and set performance KPIs.</li>
-                <li><strong>Work Culture &amp; Collaboration:</strong> The employee integrates into your internal Slack, teams, daily standups, and corporate meetings.</li>
-                <li><strong>Performance &amp; Promotions:</strong> You conduct performance evaluations, decide salary revisions, role promotions, or role terminations.</li>
-                <li><strong>Full IP &amp; Work Product Ownership:</strong> All intellectual property, code, trademarks, and inventions are assigned 100% directly to your company through enforceable covenants.</li>
-              </ul>
-            </div>
-          </div>
-
-          
-          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:24px;margin-bottom:48px">
-            <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:28px 24px;box-shadow:0 8px 24px rgba(5,45,76,0.06)">
-              <p class="eyebrow" style="color:#d84315;font-weight:700;font-size:11.5px;letter-spacing:0.14em;margin-bottom:8px">Compliance Clarity</p>
-              <h3 style="color:#052d4c;font-size:20px;font-weight:700;margin:0 0 12px">EOR vs. Agent of Record (AOR)</h3>
-              <p style="font-size:14px;line-height:1.65;color:#334155;margin-bottom:14px">It is vital to distinguish employees from independent contractors to avoid severe statutory misclassification penalties under Indian law:</p>
-              <ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:13.5px;line-height:1.55;color:#334155">
-                <li><strong>EOR (For Statutory Employees):</strong> Full legal employment under Indian labour law. Includes statutory benefits, PF, ESI, gratuity, paid leave, and income tax deduction at source (Section 192). Best for full-time core contributors.</li>
-                <li><strong>AOR (For Independent Contractors):</strong> Commercial service contracts under Section 194J. Jobman verifies contractor autonomy, executes vendor agreements, processes invoices, and handles tax deductions without employment relationship or co-employment liabilities.</li>
-              </ul>
-            </div>
-
-            <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:28px 24px;box-shadow:0 8px 24px rgba(5,45,76,0.06)">
-              <p class="eyebrow" style="color:#d84315;font-weight:700;font-size:11.5px;letter-spacing:0.14em;margin-bottom:8px">Transparent Financials</p>
-              <h3 style="color:#052d4c;font-size:20px;font-weight:700;margin:0 0 12px">Practical EOR Cost Structure</h3>
-              <p style="font-size:14px;line-height:1.65;color:#334155;margin-bottom:14px">Our EOR pricing is structured with 100% transparency — no inflated statutory markups, no hidden forex conversion penalties:</p>
-              <ol style="padding-left:18px;margin:0;display:grid;gap:8px;font-size:13.5px;line-height:1.55;color:#334155">
-                <li><strong>Gross Employee Compensation:</strong> Agreed salary (Base + HRA + Allowances).</li>
-                <li><strong>Statutory Pass-Throughs (At Actuals):</strong> Employer EPF (12% of statutory wage), ESIC (3.25% if applicable), Gratuity accrual (4.81%), and state labour welfare funds.</li>
-                <li><strong>Jobman Global Service Management Fee:</strong> A predictable, transparent fixed monthly fee per employee (or agreed fixed percentage of gross payroll).</li>
-                <li><strong>Optional Direct Reimbursables:</strong> Laptop equipment provisioning, coworking desks, and health insurance policy top-ups billed at a nominal mark-up.</li>
-              </ol>
-            </div>
-          </div>
-
-          
-          <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;padding:32px 24px;box-shadow:0 8px 24px rgba(5,45,76,0.06)">
-            <div class="section-heading" style="margin-bottom:24px">
-              <p class="eyebrow" style="color:#d84315;font-weight:700;font-size:11.5px;letter-spacing:0.14em">Strategic Decision Framework</p>
-              <h3 style="color:#052d4c;font-size:22px;font-weight:700;margin:0 0 8px">Employer of Record (EOR) vs. Setting Up a Legal Entity in India</h3>
-              <p class="lede" style="color:#334155;font-size:15px;line-height:1.6;max-width:80ch">Compare speed, statutory compliance, capital commitments, and governance to decide which model best fits your current stage of India growth.</p>
-            </div>
-
-            <div style="overflow-x:auto">
-              <table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;text-align:left">
-                <thead>
-                  <tr style="background:#f1f5f9;border-bottom:2px solid #cbd5e1">
-                    <th style="padding:14px 16px;color:#052d4c;font-weight:700">Evaluation Parameter</th>
-                    <th style="padding:14px 16px;color:#052d4c;font-weight:700;width:42%">Employer of Record (EOR)</th>
-                    <th style="padding:14px 16px;color:#052d4c;font-weight:700;width:42%">Wholly Owned Subsidiary (Legal Entity)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr style="border-bottom:1px solid #e2e8f0">
-                    <td style="padding:12px 16px;font-weight:600;color:#052d4c">Time to First Hire</td>
-                    <td style="padding:12px 16px;color:#334155"><strong>5–10 Business Days:</strong> Immediate onboarding through Jobman Global&#x27;s existing infrastructure.</td>
-                    <td style="padding:12px 16px;color:#334155"><strong>1–3 Months:</strong> Requires MCA incorporation, name approval, bank account setup, and tax registrations.</td>
-                  </tr>
-                  <tr style="border-bottom:1px solid #e2e8f0;background:#f8fafc">
-                    <td style="padding:12px 16px;font-weight:600;color:#052d4c">Upfront Capital Commitment</td>
-                    <td style="padding:12px 16px;color:#334155"><strong>Minimal:</strong> Only initial payroll deposit and standard monthly service fee.</td>
-                    <td style="padding:12px 16px;color:#334155"><strong>Substantial:</strong> Legal incorporation fees, initial capital infusion (FDI/FEMA filings), and statutory deposits.</td>
-                  </tr>
-                  <tr style="border-bottom:1px solid #e2e8f0">
-                    <td style="padding:12px 16px;font-weight:600;color:#052d4c">Corporate &amp; Tax Governance</td>
-                    <td style="padding:12px 16px;color:#334155"><strong>Zero Local Entity Overhead:</strong> Handled 100% by Jobman Global. No local corporate tax returns or board meetings.</td>
-                    <td style="padding:12px 16px;color:#334155"><strong>Full Entity Governance:</strong> Requires Resident Director, statutory audits, ROC filings, and transfer pricing documentation.</td>
-                  </tr>
-                  <tr style="border-bottom:1px solid #e2e8f0;background:#f8fafc">
-                    <td style="padding:12px 16px;font-weight:600;color:#052d4c">Permanent Establishment (PE) Exposure</td>
-                    <td style="padding:12px 16px;color:#334155"><strong>Substantially Mitigated:</strong> Appropriate for R&amp;D, software engineering, and back-office support functions.</td>
-                    <td style="padding:12px 16px;color:#334155"><strong>Recognized Taxable Entity:</strong> Permanent corporate presence liable to Indian corporate tax and transfer pricing rules.</td>
-                  </tr>
-                  <tr style="border-bottom:1px solid #e2e8f0">
-                    <td style="padding:12px 16px;font-weight:600;color:#052d4c">Ideal Team Scale &amp; Purpose</td>
-                    <td style="padding:12px 16px;color:#334155"><strong>1 to 15 Professionals:</strong> Best for market testing, rapid team ramp-up, and proof of concept.</td>
-                    <td style="padding:12px 16px;color:#334155"><strong>20+ Professionals / GCC:</strong> Best for long-term operations, commercial customer invoicing, and capital asset holding.</td>
-                  </tr>
-                  <tr>
-                    <td style="padding:12px 16px;font-weight:600;color:#052d4c">Transition Path</td>
-                    <td style="padding:12px 16px;color:#334155" colSpan="2"><strong>Seamless Contract Migration:</strong> Jobman Global facilitates structured novation of employment contracts from EOR to your own legal entity once scale justifies incorporation.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="guide-link-wrap">
-            <a class="guide-link-box" href="resources.html#two-paths">
-              <span class="guide-link-box-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path><path d="M8 7h8M8 11h8M8 15h5"></path></svg>
-              </span>
-              <span class="guide-link-box-text">Check out other important decision guides</span>
-              <span class="guide-link-box-arrow" aria-hidden="true">→</span>
-            </a>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <section class="staffing-section section-animate" id="eor-process">
-        <div class="wrap">
-          <div class="section-heading">
-            <p class="eyebrow">EOR Process</p>
-            <h2 data-split="">From first call to fully operational</h2>
-          </div>
-          <div class="timeline-wrap">
-            <ol class="timeline">
-              <li><strong>Hiring &amp; On-boarding</strong><span>Compensation, employment contract, KYC and induction kit.</span></li>
-              <li><strong>Employee &amp; Financial Master Creation</strong><span>HR and client-specific manuals.</span></li>
-              <li><strong>Monthly Processing</strong><span>Payroll and statutory compliances.</span></li>
-              <li><strong>MIS</strong><span>Reconciliation reports submitted to the client.</span></li>
-              <li><strong>Invoicing</strong><span>Single invoice covering payroll details and professional service fee.</span></li>
-              <li><strong>Clearances &amp; Exit</strong><span>With relieving letter issuance.</span></li>
-            </ol>
-            <span class="timeline-ball" aria-hidden="true"></span>
-          </div>
+          <div style="margin-top:28px;padding:20px 24px;border-radius:8px;background:rgba(255,87,34,0.06);border:1px solid rgba(255,87,34,0.24);box-shadow:0 4px 14px rgba(5,45,76,0.04)"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="font-size:18px" aria-hidden="true">⚖️</span><h4 style="margin:0;font-size:16.5px;font-weight:700;color:#052d4c">Statutory Clarity: Primary vs. Principal Employer</h4></div><div style="font-size:14.5px;line-height:1.65;color:#334155"><p style="margin:0">Under Indian labor jurisprudence, <strong>Jobman Global acts as the Primary Employer</strong> — assuming 100% legal accountability for employment agreements, PF/ESI/PT statutory contributions, labor code compliance, and termination protocols. <strong>Your company operates as the Principal Employer</strong> — retaining complete operational command over daily tasks, sprint deliverables, performance KPIs, and intellectual property (IP) assignment.</p></div></div>
         </div>
       </section>
 
@@ -3473,7 +3311,7 @@ footer span { max-width: 64ch; }
             </div>
             <div class="footer-coord-body">
               <div class="footer-coord-contact">
-                <a class="footer-coord-wa" href="https://wa.me/41797925200" target="_blank" rel="noopener noreferrer" aria-label="Chat with Europe Desk on WhatsApp" title="Chat on WhatsApp" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin:0 6px 0 0;border-radius:50%;background:#25d366;color:#fff;vertical-align:middle"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" style="width:13px;height:13px;display:block"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4c.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3z"></path></svg></a><a href="tel:+41797925200">+41 79 792 52 00</a> • <a href="mailto:info.europe@jobmanglobal.com">info.europe@jobmanglobal.com</a>
+                <a href="tel:+41797925200">+41 79 792 52 00</a> • <a href="mailto:info.europe@jobmanglobal.com">info.europe@jobmanglobal.com</a>
               </div>
             </div>
           </div>
