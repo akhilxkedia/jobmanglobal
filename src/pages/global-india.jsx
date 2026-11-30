@@ -87,7 +87,7 @@ export default function GlobalIndiaPage({ css, structuredData, interaction, clou
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css" />{"\n  "}
   {"\n  "}
-  <script defer src="jg-assist.js%3Fv=20261118"></script>{"\n"}
+  <script defer src="jg-assist.js%3Fv=20261130.3"></script>{"\n"}
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
@@ -340,9 +340,9 @@ export default function GlobalIndiaPage({ css, structuredData, interaction, clou
         <div className="wrap">{"\n          "}
           <p className="eyebrow">Pilot-First · One Role · 90 Days</p>{"\n          "}
           <h2 data-split="">Test one role for a quarter.</h2>{"\n          "}
-          <p className="lede">Reach our Switzerland-based lead directly for European enquiries. We’ll scope a single pilot role with clear exit terms — the smallest possible way to find out this works.</p>{"\n          "}
-          <div className="market-entry-actions">{"\n            "}
-            <a className="button primary" href="contact.html#contact"><span>{"Reach the EU desk "}<b className="arw">→</b></span></a>{"\n          "}
+          <div className="cxo-cta">
+            <p>Reach our Switzerland-based lead directly for European enquiries. We’ll scope a single pilot role with clear exit terms — the smallest possible way to find out this works.</p>
+            <a className="cxo-cta-btn" href="contact.html#contact"><span>Reach the EU desk</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n    "}

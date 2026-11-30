@@ -2,14 +2,12 @@ import SiteHeader from "../components/SiteHeader.js";
 import SiteFooter from "../components/SiteFooter.js";
 
 const banner = (
-  <>{"\n      "}
-      <div className="footer-cta-banner">{"\n        "}
-        <div className="footer-shell" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%", flexWrap: "wrap", gap: "16px" }}>{"\n          "}
-          <p>Planning to enter India or streamline domestic operations? Discuss your team size and get indicative commercials.</p>{"\n          "}
-          <a className="cta-btn" href="contact.html#contact">Book a 15-Minute Scoping Call →</a>{"\n        "}
-        </div>{"\n      "}
-      </div>{"\n"}
-</>
+  <div className="footer-shell">
+    <div className="cxo-cta">
+      <p>Planning to enter India or streamline domestic operations? Discuss your team size and get indicative commercials.</p>
+      <a className="cxo-cta-btn" href="contact.html#contact"><span>Book a 15-Minute Scoping Call</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
 );
 
 export default function ContactPage({ css, structuredData, interaction, cloudflare }) {
@@ -98,7 +96,7 @@ export default function ContactPage({ css, structuredData, interaction, cloudfla
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css" />{"\n  "}
   {"\n  "}
-  <script defer src="jg-assist.js%3Fv=20261118"></script>{"\n"}
+  <script defer src="jg-assist.js%3Fv=20261130.3"></script>{"\n"}
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
