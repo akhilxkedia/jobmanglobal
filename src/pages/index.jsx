@@ -1,6 +1,24 @@
 import SiteHeader from "../components/SiteHeader.js";
 import SiteFooter from "../components/SiteFooter.js";
 
+function JobmanDeliveryDiagram({ resolved = false }) {
+  return (
+    <div className={resolved ? "struggle-flow struggle-flow-resolved" : "struggle-flow"} role="img" aria-label={resolved ? "HR, accounting, compliance, legal, IT and other vendors connect to the client through Jobman Global." : "Vendor relationships transform from fragmented direct client connections into one accountable path through Jobman Global."}>{"\n              "}
+      <div className="struggle-stage-label initial">Fragmented reality · every vendor reaches the client</div>{"\n              "}
+      <div className="struggle-stage-label resolved">The Jobman model · single accountable delivery framework</div>{"\n              "}
+      <div className="struggle-canvas">{"\n                "}
+        <span className="struggle-vendor v1">HR function</span><span className="struggle-vendor v2">Accounting</span><span className="struggle-vendor v3">Compliance</span><span className="struggle-vendor v4">Legal</span><span className="struggle-vendor v5">IT</span><span className="struggle-vendor v6">Other vendors</span>{"\n                "}
+        <svg className="struggle-lines" viewBox="0 0 650 400" preserveAspectRatio="none" aria-hidden="true">{"\n                  "}
+          <g className="direct"><path className="base" d="M130 15 C340 15 390 200 510 200" /><path className="base" d="M130 83 C340 83 410 200 510 200" /><path className="base" d="M130 151 C350 151 430 200 510 200" /><path className="base" d="M130 219 C350 219 430 200 510 200" /><path className="base" d="M130 287 C340 287 410 200 510 200" /><path className="base" d="M130 355 C340 355 390 200 510 200" /><path className="flow" d="M130 15 C340 15 390 200 510 200" /><path className="flow" d="M130 83 C340 83 410 200 510 200" /><path className="flow" d="M130 151 C350 151 430 200 510 200" /><path className="flow" d="M130 219 C350 219 430 200 510 200" /><path className="flow" d="M130 287 C340 287 410 200 510 200" /><path className="flow" d="M130 355 C340 355 390 200 510 200" /></g>{"\n                  "}
+          <g className="routed"><path className="base" d="M130 15 C260 15 300 200 390 200" /><path className="base" d="M130 83 C270 83 310 200 390 200" /><path className="base" d="M130 151 C280 151 320 200 390 200" /><path className="base" d="M130 219 C280 219 320 200 390 200" /><path className="base" d="M130 287 C270 287 310 200 390 200" /><path className="base" d="M130 355 C260 355 300 200 390 200" /><path className="base" d="M425 200 C485 200 530 200 578 200" /><path className="flow" d="M130 15 C260 15 300 200 390 200" /><path className="flow" d="M130 83 C270 83 310 200 390 200" /><path className="flow" d="M130 151 C280 151 320 200 390 200" /><path className="flow" d="M130 219 C280 219 320 200 390 200" /><path className="flow" d="M130 287 C270 287 310 200 390 200" /><path className="flow" d="M130 355 C260 355 300 200 390 200" /><path className="flow" d="M425 200 C485 200 530 200 578 200" /></g>{"\n                "}
+        </svg>{"\n                "}
+        <div className="struggle-split-ring" aria-hidden="true"></div><div className="struggle-node jobman">Jobman<br />Global</div><div className="struggle-node client">Client</div>{"\n              "}
+      </div>{"\n              "}
+      <div className="struggle-status">Unified People, Legal, Tax &amp; Operational Delivery</div>{"\n            "}
+    </div>
+  );
+}
+
 export default function IndexPage({ css, structuredData, interaction, cloudflare }) {
   return (
     <html lang="en">{"\n  "}
@@ -87,7 +105,7 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css" />{"\n  "}
   {"\n  "}
-  <script defer src="jg-assist.js%3Fv=20261118"></script>{"\n"}
+  <script defer src="jg-assist.js%3Fv=20261130.3"></script>{"\n"}
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
@@ -100,10 +118,9 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
         <div className="hero-media" aria-hidden="true"><i></i><i></i><i></i></div>{"\n        "}
         <div className="hero-content">{"\n          "}
           <div>{"\n            "}
-            <p className="eyebrow" style={{ marginTop: "10px", marginBottom: "18px", fontSize: "12.5px", fontWeight: "600", letterSpacing: "0.18em", color: "var(--vermilion-text,#ff5722)" }}>India-first delivery. Global reach.</p>{"\n            "}
+            <p className="eyebrow">India-first delivery. Global reach.</p>{"\n            "}
             <h1 data-split="" style={{ fontFamily: "'Source Serif 4', serif", fontSize: "clamp(40px, 4.8vw, 64px)", fontWeight: "700", lineHeight: "1.15", color: "#052d4c", letterSpacing: "-0.025em", marginBottom: "22px" }}>One Partner to Enter, Operate and Grow in India</h1>{"\n            "}
-            <p className="hero-copy" style={{ maxWidth: "880px", margin: "0 0 16px", fontSize: "18.5px", lineHeight: "1.7", color: "#1e293b", fontWeight: "450" }}>Whether you are entering India through EOR or establishing your own legal entity, strengthening existing operations or preparing to scale, Jobman Global brings the expertise you need under one accountable relationship and supports every stage of your journey in India.</p>{"\n            "}
-            <p className="hero-copy" style={{ maxWidth: "880px", margin: "0 0 24px", fontSize: "16.5px", lineHeight: "1.7", color: "#475569" }}>From market entry, talent and HR to payroll, finance, compliance, workplace and business operations—engage us for one specialised service or combine multiple capabilities through one integrated solution and thus avoiding multiple touchpoints.</p>{"\n            "}
+            <p className="hero-copy" style={{ maxWidth: "880px", margin: "0 0 16px", color: "#1e293b" }}>Jobman Global helps international companies establish and manage operations in India, while supporting Indian startups and established businesses with integrated people, finance, compliance and workplace solutions.</p>{"\n            "}
             {"\n          "}
           </div>{"\n          "}
           <div className="aflow">{"\n            "}
@@ -152,87 +169,43 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
             <a className="lbl r p5" href="marketing-advisory.html#market-entry-advisory" style={{ "--k": "9" }} title="Explore Strategic India Market Advisory">Advisory</a>{"\n          "}
           </div>{"\n        "}
         </div>{"\n        "}
-        <div className="metric-strip" role="group" aria-label="Why Jobman Global">{"\n          "}
-          <span><strong>One Accountable Partner</strong><small>Coordinated support from market entry through ongoing operations</small></span>{"\n          "}
-          <span><strong>One Service or an Integrated Solution</strong><small>Flexible support tailored to your requirements</small></span>{"\n          "}
-          <span><strong>Compliance-First Execution</strong><small>Documented statutory processes with clear audit trails</small></span>{"\n          "}
-          <span><strong>India-Based Delivery · Global Access</strong><small>Bengaluru headquarters with a dedicated European point of contact</small></span>{"\n        "}
+        <div className="wrap hero-roadmap">
+          <div className="cxo-cta">
+            <p>15-minute confidential scoping call. No generic brochures—just a clear route tailored to your stage.</p>
+            <a className="cxo-cta-btn" href="contact.html#contact"><span>Request Your India Roadmap</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
+          </div>
         </div>{"\n        "}
-        <p className="hero-footnote" aria-label="Where we operate">{"\n          "}
-          <span>Headquartered in Bengaluru</span>{"\n          "}
-          <span>Solutioning across all 28 States &amp; 8 Union Territories in India</span>{"\n          "}
-          <span>European Liaison Desk in Basel (Switzerland)</span>{"\n        "}
+        <p className="hero-footnote">{"\n          "}
+          <span>Bengaluru-based execution</span>{"\n          "}
+          <span>India-wide delivery capability</span>{"\n          "}
+          <span>European liaison in Basel</span>{"\n          "}
+          <span>One service or an integrated solution</span>{"\n        "}
         </p>{"\n      "}
       </section>{"\n"}
 {"\n      "}
       <section className="journey section-animate" id="india-journey" style={{ background: "#fafbfc", paddingTop: "clamp(40px, 4vw, 64px)", paddingBottom: "clamp(40px, 4vw, 64px)" }}>{"\n        "}
         <div className="wrap">{"\n          "}
           <div className="section-heading">{"\n            "}
-            <p className="eyebrow" style={{ color: "#d84315", fontWeight: "700", fontSize: "12.5px", letterSpacing: "0.16em" }}>Where are you in your India journey?</p>{"\n            "}
+            <p className="eyebrow">Where are you in your India journey?</p>{"\n            "}
             <div>{"\n              "}
-              <h2 data-split="" style={{ color: "#052d4c", fontSize: "clamp(28px, 3.2vw, 38px)", fontWeight: "700", margin: "0", lineHeight: "1.25" }}>Tailored Support for Every Stage of Building and Scaling in India</h2>{"\n            "}
+              <h2 data-split="">Enter India or Scale Within It. One Unified Engine.</h2>{"\n            "}
             </div>{"\n          "}
           </div>{"\n"}
 {"\n          "}
-          <div className="journey-grid">{"\n            "}
-            <article className="spot">{"\n              "}
-              <span className="journey-step" data-step="1">Global Companies Entering India</span>{"\n              "}
-              <h3>Launch Without Friction</h3>{"\n              "}
-              <p className="journey-kicker">Expanding into India from overseas?</p>{"\n              "}
-              <p>{"Start fast via "}<strong>Employer of Record (EOR)</strong>{" or establish your own "}<strong>wholly owned legal entity</strong>{" with full FEMA, tax, and statutory governance."}</p>{"\n            "}
-            </article>{"\n            "}
-            <article className="spot">{"\n              "}
-              <span className="journey-step" data-step="2">Indian Entrepreneurs &amp; Startups</span>{"\n              "}
-              <h3>Build on a Compliant Foundation</h3>{"\n              "}
-              <p className="journey-kicker">Launching a new venture in India?</p>{"\n              "}
-              <p>{"Get your "}<strong>entity incorporated</strong>, HR policies structured, and payroll, accounting, and compliance running right from day one.</p>{"\n            "}
-            </article>{"\n            "}
-            <article className="spot">{"\n              "}
-              <span className="journey-step" data-step="3">Existing Companies Scaling Up</span>{"\n              "}
-              <h3>Streamline &amp; Expand Across India</h3>{"\n              "}
-              <p className="journey-kicker">Already operating in India?</p>{"\n              "}
-              <p>{"Replace fragmented vendors with unified "}<strong>HR, talent, finance, legal, compliance, and workplace operations</strong>{" across all 28 States & 8 UTs."}</p>{"\n            "}
-            </article>{"\n          "}
-          </div>{"\n"}
-{"\n          "}
+          <div className="journey-grid">
+            <article className="spot">
+              <h3>Foreign Companies Entering or Scaling in India</h3>
+              <p>Whether you are making your first hires in India via compliant EOR, incorporating an entity or a subsidiary, or building a dedicated Global Capability Center (GCC), Jobman Global eliminates cross-border friction. We unify market entry, talent acquisition, payroll, accounting, regulatory governance, and workplace operations under one accountable partner—including seamless migration from existing providers.</p>
+              <a className="journey-link" href="resources.html#entry-modes">Explore Entry Route →</a>
+            </article>
+            <article className="spot">
+              <h3>Indian Startups &amp; Enterprises</h3>
+              <p>Scale distributed teams across India without administrative drag. From deploying multi-state talent via EOR to consolidating HR, payroll, statutory compliance, finance, and workplace operations, we replace fragmented vendors with one integrated execution layer—freeing founders and leadership teams to focus entirely on product, customers, and growth.</p>
+              <a className="journey-link" href="#services">Build Your Foundation →</a>
+            </article>
+          </div>{"\n          "}
           <div className="journey-note">{"\n            "}
-            <p>{"Wherever you stand today, "}<strong>Jobman Global</strong>{" helps you choose and execute the right operating route—whether through EOR or your own legal entity—backed by integrated market-entry advisory, dependable HR and talent, legal, statutory compliance, finance, and workplace operations under one accountable partner."}</p>{"\n          "}
-          </div>{"\n        "}
-        </div>{"\n      "}
-      </section>{"\n"}
-{"\n      "}
-      <section className="problem split-section section-animate" id="platform" style={{ background: "#f1f5f9", paddingTop: "clamp(40px, 4vw, 64px)", paddingBottom: "clamp(40px, 4vw, 64px)" }}>{"\n        "}
-        <div className="wrap">{"\n          "}
-          <div className="section-heading" id="for-indian-businesses">{"\n            "}
-            <p className="eyebrow" style={{ color: "#d84315", fontWeight: "700", fontSize: "12.5px", letterSpacing: "0.16em" }}>Fragmented reality vs the Jobman way?</p>{"\n            "}
-            <div>{"\n              "}
-              <h2 data-split="" style={{ color: "#052d4c", fontSize: "clamp(28px, 3.2vw, 38px)", fontWeight: "700", margin: "0 0 12px", lineHeight: "1.25" }}>Unlocking India Shouldn’t Mean Managing 10 Disconnected Vendors.</h2>{"\n              "}
-              <p className="lede" style={{ color: "#1e293b", fontSize: "18px", lineHeight: "1.6", fontWeight: "450", maxWidth: "none" }}>Navigating multiple requirements, most businesses stitch together recruiters, accountants and payroll &amp; compliance firms and vendors—and inherit the operational &amp; accountability gaps between them—often creating fragmented process. Delay, cost and inefficiency follow.</p>{"\n            "}
-            </div>{"\n          "}
-          </div>{"\n"}
-{"\n          "}
-          {"\n"}
-{"\n          "}
-          <div className="contrast-board" style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "12px", padding: "clamp(20px, 3vw, 36px)", boxShadow: "0 10px 30px rgba(5,45,76,0.06)" }}>{"\n            "}
-            <div className="pain-stack" style={{ borderTop: "none" }}>{"\n              "}
-              <span style={{ color: "#0f172a", fontSize: "16.5px", lineHeight: "1.6", padding: "18px 12px 18px 0", borderBottom: "1px solid #e2e8f0" }}><em className="pain-copy"><strong className="pain-key" style={{ color: "#c2410c", fontWeight: "800", fontSize: "17.5px" }}>Too many vendors</strong>{" leads to fragmented execution, missed statutory deadlines, and duplicate overhead."}</em></span>{"\n              "}
-              <span style={{ color: "#0f172a", fontSize: "16.5px", lineHeight: "1.6", padding: "18px 12px 18px 0", borderBottom: "1px solid #e2e8f0" }}><em className="pain-copy"><strong className="pain-key" style={{ color: "#c2410c", fontWeight: "800", fontSize: "17.5px" }}>Multiple points of contact</strong>{" across legal, HR, and finance cause confusion, communication delays, and ballooning costs."}</em></span>{"\n              "}
-              <span style={{ color: "#0f172a", fontSize: "16.5px", lineHeight: "1.6", padding: "18px 12px 18px 0", borderBottom: "1px solid #e2e8f0" }}><em className="pain-copy"><strong className="pain-key" style={{ color: "#c2410c", fontWeight: "800", fontSize: "17.5px" }}>Gaps between</strong>{" mandatory compliance obligations and the practical advisory you actually receive."}</em></span>{"\n              "}
-              <span style={{ color: "#0f172a", fontSize: "16.5px", lineHeight: "1.6", padding: "18px 12px 18px 0", borderBottom: "none" }}><em className="pain-copy"><strong className="pain-key" style={{ color: "#c2410c", fontWeight: "800", fontSize: "17.5px" }}>No single accountable owner</strong>{" giving transparent visibility and responsibility across the whole value chain."}</em></span>{"\n            "}
-            </div>{"\n            "}
-            <div className="struggle-flow" role="img" aria-label="Vendor relationships transform from fragmented direct client connections into one accountable path through Jobman Global.">{"\n              "}
-              <div className="struggle-stage-label initial">Fragmented reality · every vendor reaches the client</div>{"\n              "}
-              <div className="struggle-stage-label resolved">The Jobman model · single accountable delivery framework</div>{"\n              "}
-              <div className="struggle-canvas">{"\n                "}
-                <span className="struggle-vendor v1">HR function</span><span className="struggle-vendor v2">Accounting</span><span className="struggle-vendor v3">Compliance</span><span className="struggle-vendor v4">Legal</span><span className="struggle-vendor v5">IT</span><span className="struggle-vendor v6">Other vendors</span>{"\n                "}
-                <svg className="struggle-lines" viewBox="0 0 650 400" preserveAspectRatio="none" aria-hidden="true">{"\n                  "}
-                  <g className="direct"><path className="base" d="M130 15 C340 15 390 200 510 200" /><path className="base" d="M130 83 C340 83 410 200 510 200" /><path className="base" d="M130 151 C350 151 430 200 510 200" /><path className="base" d="M130 219 C350 219 430 200 510 200" /><path className="base" d="M130 287 C340 287 410 200 510 200" /><path className="base" d="M130 355 C340 355 390 200 510 200" /><path className="flow" d="M130 15 C340 15 390 200 510 200" /><path className="flow" d="M130 83 C340 83 410 200 510 200" /><path className="flow" d="M130 151 C350 151 430 200 510 200" /><path className="flow" d="M130 219 C350 219 430 200 510 200" /><path className="flow" d="M130 287 C340 287 410 200 510 200" /><path className="flow" d="M130 355 C340 355 390 200 510 200" /></g>{"\n                  "}
-                  <g className="routed"><path className="base" d="M130 15 C260 15 300 200 390 200" /><path className="base" d="M130 83 C270 83 310 200 390 200" /><path className="base" d="M130 151 C280 151 320 200 390 200" /><path className="base" d="M130 219 C280 219 320 200 390 200" /><path className="base" d="M130 287 C270 287 310 200 390 200" /><path className="base" d="M130 355 C260 355 300 200 390 200" /><path className="base" d="M425 200 C485 200 530 200 578 200" /><path className="flow" d="M130 15 C260 15 300 200 390 200" /><path className="flow" d="M130 83 C270 83 310 200 390 200" /><path className="flow" d="M130 151 C280 151 320 200 390 200" /><path className="flow" d="M130 219 C280 219 320 200 390 200" /><path className="flow" d="M130 287 C270 287 310 200 390 200" /><path className="flow" d="M130 355 C260 355 300 200 390 200" /><path className="flow" d="M425 200 C485 200 530 200 578 200" /></g>{"\n                "}
-                </svg>{"\n                "}
-                <div className="struggle-split-ring" aria-hidden="true"></div><div className="struggle-node jobman">Jobman<br />Global</div><div className="struggle-node client">Client</div>{"\n              "}
-              </div>{"\n              "}
-              <div className="struggle-status">Unified People, Legal, Tax &amp; Operational Delivery</div>{"\n            "}
-            </div>{"\n          "}
+            <p>Wherever you stand today, Jobman Global helps you choose and execute the right operating route—whether through EOR or your own legal entity—backed by integrated market-entry advisory, dependable HR and talent, legal, statutory compliance, finance, workplace operations and supports every stage of your journey in India.</p>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}
@@ -242,8 +215,8 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
           <div className="section-heading center">{"\n            "}
             <p className="eyebrow">Everything you need to run your business in India</p>{"\n            "}
             <div>{"\n              "}
-              <h2 data-split="">Connected expertise. Clear accountability.</h2>{"\n              "}
-              <p className="lede">From incorporation and EOR to recruitment, finance, compliance and workplace support — pick a single service or an integrated operating model. Our ecosystem adapts to your size, stage and pace.</p>{"\n            "}
+              <h2 data-split="">Modular Capabilities. One Delivery Engine.</h2>{"\n              "}
+              <p className="lede">Engage us for a single critical mandate—or combine multiple functions into one SLA-governed operating layer.</p>{"\n            "}
             </div>{"\n          "}
           </div>{"\n          "}
           <div className="service-grid">{"\n            "}
@@ -253,9 +226,9 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
                   <rect x="4" y="3" width="10" height="18" /><rect x="14" y="9" width="6" height="12" /><path d="M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1" />{"\n                "}
                 </svg>{"\n              "}
               </span>{"\n              "}
-              <h3>Market Entry and Advisory</h3>{"\n              "}
-              <p>Incorporation, registrations, and HR, legal and compliance governance, integrated.</p>{"\n              "}
-              <small><a href="marketing-advisory.html#market-entry-advisory">Learn more →</a></small>{"\n            "}
+              <h3>Market Entry &amp; Advisory</h3>{"\n              "}
+              <p>Choose the right structure for your India business and know what needs to be in place before you start operating.</p>{"\n              "}
+              <small><a href="marketing-advisory.html#market-entry-advisory">Explore India Setup →</a></small>{"\n            "}
             </article>{"\n            "}
             <article id="eor-staffing" className="spot spot-dark">{"\n              "}
               <span className="service-icon" aria-hidden="true">{"\n                "}
@@ -263,19 +236,9 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
                   <path d="M2 12l5-4 4 3 3-2 5 4-4 5-3-2-3 2-5-4z" /><path d="M9 11l2 2M13 9l2 2" />{"\n                "}
                 </svg>{"\n              "}
               </span>{"\n              "}
-              <h3>Staffing &amp; EOR / PEO</h3>{"\n              "}
-              <p>Employ legally in India with full payroll and compliance — no entity required.</p>{"\n              "}
-              <small><a href="staffing-eor.html#staffing-eor-overview">Learn more →</a></small>{"\n            "}
-            </article>{"\n            "}
-            <article id="finance-accounting" className="spot spot-dark">{"\n              "}
-              <span className="service-icon" aria-hidden="true">{"\n                "}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">{"\n                  "}
-                  <ellipse cx="9" cy="7" rx="6" ry="3" /><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7" /><path d="M3 12v5c0 1.7 2.7 3 6 3 2 0 3.8-.4 5-1.2" /><ellipse cx="17" cy="14" rx="4.2" ry="2.2" /><path d="M12.8 14v3.3c0 1.2 1.9 2.2 4.2 2.2s4.2-1 4.2-2.2V14" />{"\n                "}
-                </svg>{"\n              "}
-              </span>{"\n              "}
-              <h3>Accounting &amp; Finance</h3>{"\n              "}
-              <p>Bookkeeping, compliance-ready accounting and CFO-level reporting.</p>{"\n              "}
-              <small><a href="finance-accounting.html#finance-accounting-overview">Learn more →</a></small>{"\n            "}
+              <h3>EOR &amp; Staffing</h3>{"\n              "}
+              <p>Employ talent in India without establishing an entity or add flexible workforce capacity.</p>{"\n              "}
+              <small><a href="staffing-eor.html#staffing-eor-overview">Explore Deployment Models →</a></small>{"\n            "}
             </article>{"\n            "}
             <article id="talent-solutions" className="spot spot-dark">{"\n              "}
               <span className="service-icon" aria-hidden="true">{"\n                "}
@@ -284,8 +247,18 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
                 </svg>{"\n              "}
               </span>{"\n              "}
               <h3>Talent Solutions</h3>{"\n              "}
-              <p>Executive search to volume hiring, with screened, role-ready talent.</p>{"\n              "}
-              <small><a href="talent-solutions.html#talent-solutions-overview">Learn more →</a></small>{"\n            "}
+              <p>Leadership hiring, niche engineering pods, and vetted operational teams calibrated to Indian tech hubs.</p>{"\n              "}
+              <small><a href="talent-solutions.html#talent-solutions-overview">Explore Hiring models →</a></small>{"\n            "}
+            </article>{"\n            "}
+            <article id="finance-accounting" className="spot spot-dark">{"\n              "}
+              <span className="service-icon" aria-hidden="true">{"\n                "}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">{"\n                  "}
+                  <ellipse cx="9" cy="7" rx="6" ry="3" /><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7" /><path d="M3 12v5c0 1.7 2.7 3 6 3 2 0 3.8-.4 5-1.2" /><ellipse cx="17" cy="14" rx="4.2" ry="2.2" /><path d="M12.8 14v3.3c0 1.2 1.9 2.2 4.2 2.2s4.2-1 4.2-2.2V14" />{"\n                "}
+                </svg>{"\n              "}
+              </span>{"\n              "}
+              <h3>Finance &amp; Accounting</h3>{"\n              "}
+              <p>Audit-ready bookkeeping, GST/TDS/transfer-pricing compliance, and board-level monthly MIS, CFO level reporting.</p>{"\n              "}
+              <small><a href="finance-accounting.html#finance-accounting-overview">Explore Finance Support →</a></small>{"\n            "}
             </article>{"\n            "}
             <article id="workplace-solutions" className="spot spot-dark">{"\n              "}
               <span className="service-icon" aria-hidden="true">{"\n                "}
@@ -293,9 +266,9 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
                   <rect x="3" y="4" width="8" height="17" /><rect x="13" y="10" width="8" height="11" /><path d="M6 8h2M6 12h2M6 16h2M16 14h2M16 18h2" />{"\n                "}
                 </svg>{"\n              "}
               </span>{"\n              "}
-              <h3>Workplace Support &amp; Solutions</h3>{"\n              "}
-              <p>Insurance, expat management, IT and vendor management, coordinated.</p>{"\n              "}
-              <small><a href="workplace-solutions.html#workplace-solutions-overview">Learn more →</a></small>{"\n            "}
+              <h3>Workplace &amp; Operations</h3>{"\n              "}
+              <p>Managed or self-leased office setups, IT hardware &amp; software provisioning, group insurance, expat onboarding, and vendor management etc.</p>{"\n              "}
+              <small><a href="workplace-solutions.html#workplace-solutions-overview">Explore Workplace Options →</a></small>{"\n            "}
             </article>{"\n            "}
             <article id="gcc-partnerships" className="spot spot-dark">{"\n              "}
               <span className="service-icon" aria-hidden="true">{"\n                "}
@@ -303,9 +276,9 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
                   <circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.5 3.8 5.7 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.7-3.8-9S9.5 5.5 12 3z" />{"\n                "}
                 </svg>{"\n              "}
               </span>{"\n              "}
-              <h3>GCC &amp; Partnership</h3>{"\n              "}
-              <p>End-to-end Global Capability Center setup — including tier 2–3 cities.</p>{"\n              "}
-              <small><a href="gcc.html#gcc-setup-overview">Learn more →</a></small>{"\n            "}
+              <h3>GCC &amp; Partnerships</h3>{"\n              "}
+              <p>Design, build and operate India capability centres aligned to your long-term model.</p>{"\n              "}
+              <small><a href="gcc.html#gcc-setup-overview">Explore GCC →</a></small>{"\n            "}
             </article>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
@@ -316,9 +289,9 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
         <div className="wrap">{"\n          "}
           <div className="section-heading center">{"\n            "}
             <p className="eyebrow">The Jobman Advantage</p>{"\n            "}
-            <h2 data-split="">One operating partner for your India business.</h2>{"\n            "}
-            <p className="lede" style={{ maxWidth: "none", margin: "14px 0 0", fontSize: "18px", lineHeight: "1.6", color: "var(--on-ink-muted)" }}>{"\n              "}
-              {"Connecting recruitment, employment, compliance, finance and workplace operations under a single delivery framework — with measurable business outcomes."}{"\n            "}
+            <h2 data-split="">Built for Speed on the Ground and Governance in the Boardroom</h2>{"\n            "}
+            <p className="lede">{"\n              "}
+              {"Practical execution across functions for the entire mandate as we turn advice into action."}{"\n            "}
             </p>{"\n          "}
           </div>{"\n          "}
           <div className="why-grid">{"\n            "}
@@ -327,131 +300,118 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{"\n                  "}
                   <path d="M12 3l9 5-9 5-9-5 9-5z" /><path d="M3 13l9 5 9-5" /><path d="M3 17l9 5 9-5" />{"\n                "}
                 </svg>{"\n                "}
-                <h3>Integrated Capabilities – One Window</h3>{"\n              "}
+                <h3>One Partner, integrated capabilities</h3>{"\n              "}
               </div>{"\n              "}
-              <p>One unified support layer across domains. Track services, SLAs and workflow in one place.</p>{"\n            "}
-            </span>{"\n            "}
-            <span className="spot spot-dark">{"\n              "}
-              <div className="why-head">{"\n                "}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{"\n                  "}
-                  <circle cx="9" cy="7" r="3" /><circle cx="17" cy="9" r="2.4" /><path d="M3 21v-1.5C3 16.5 5.7 15 9 15s6 1.5 6 4.5V21" /><path d="M15.2 15.3c2.4.2 4.3 1.6 4.3 4.2V21" />{"\n                "}
-                </svg>{"\n                "}
-                <h3>Expert Leadership</h3>{"\n              "}
-              </div>{"\n              "}
-              <p>Governance backed by leaders in law, HR and finance. One account owner, always.</p>{"\n            "}
+              <p>Replace 10–12 disconnected vendors with a single executive owner— ensuring zero finger-pointing, reduced coordination gaps and duplication enabling faster entry, hiring and operational setup.</p>{"\n            "}
             </span>{"\n            "}
             <span className="spot spot-dark">{"\n              "}
               <div className="why-head">{"\n                "}
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{"\n                  "}
                   <circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="0.8" />{"\n                "}
                 </svg>{"\n                "}
-                <h3>30–50% Tier-2/3 GCC Savings</h3>{"\n              "}
+                <h3>Seamless EOR-to-Entity Transition</h3>{"\n              "}
               </div>{"\n              "}
-              <p>Specialized capability center setup in high-retention talent hubs with more than 50% lower attrition and cost than metros.</p>{"\n            "}
+              <p>Launch fast via Employer of Record, then migrate your team into a wholly owned Indian subsidiary with zero contract or payroll disruption when you scale.</p>{"\n            "}
+            </span>{"\n            "}
+            <span className="spot spot-dark">{"\n              "}
+              <div className="why-head">{"\n                "}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{"\n                  "}
+                  <circle cx="9" cy="7" r="3" /><circle cx="17" cy="9" r="2.4" /><path d="M3 21v-1.5C3 16.5 5.7 15 9 15s6 1.5 6 4.5V21" /><path d="M15.2 15.3c2.4.2 4.3 1.6 4.3 4.2V21" />{"\n                "}
+                </svg>{"\n                "}
+                <h3>Expert Leadership Governance</h3>{"\n              "}
+              </div>{"\n              "}
+              <p>Your operations are directly overseen by seasoned specialists in Indian corporate law, HR, compliance and finance.</p>{"\n            "}
             </span>{"\n            "}
             <span className="spot spot-dark">{"\n              "}
               <div className="why-head">{"\n                "}
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{"\n                  "}
                   <path d="M4 7h16M4 12h16M4 17h16" /><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none" /><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none" /><circle cx="8" cy="17" r="2" fill="currentColor" stroke="none" />{"\n                "}
                 </svg>{"\n                "}
-                <h3>Flexible &amp; Transparent Engagement</h3>{"\n              "}
+                <h3>Transparent, Predictable Economics</h3>{"\n              "}
               </div>{"\n              "}
-              <p>Built to fit your operational goals, time zones and cost structure—no hidden mark-ups, no surprise line items.</p>{"\n            "}
-            </span>{"\n            "}
-            <span className="spot spot-dark">{"\n              "}
-              <div className="why-head">{"\n                "}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{"\n                  "}
-                  <rect x="4" y="4" width="16" height="11" rx="1" /><path d="M2 19h20" />{"\n                "}
-                </svg>{"\n                "}
-                <h3>Dual-Hub Governance</h3>{"\n              "}
-              </div>{"\n              "}
-              <p>European leadership and timezone alignment in Basel directly connected to on-ground execution teams in Bengaluru, India.</p>{"\n            "}
+              <p>Flexible engagement models tailored to your roadmap—with clear unit-level deliverables, no hidden regulatory mark-ups, and no surprise line items. Choose one or multiple scope.</p>{"\n            "}
             </span>{"\n            "}
             <span className="spot spot-dark">{"\n              "}
               <div className="why-head">{"\n                "}
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{"\n                  "}
                   <path d="M12 3v18M6 7h12" /><path d="M6 7l-3 6a3 3 0 0 0 6 0l-3-6zM18 7l-3 6a3 3 0 0 0 6 0l-3-6z" />{"\n                "}
                 </svg>{"\n                "}
-                <h3>Seamless EOR-to-Entity Shift</h3>{"\n              "}
+                <h3>Compliance-First Architecture</h3>{"\n              "}
               </div>{"\n              "}
-              <p>Start fast with EOR, then migrate personnel into your wholly owned Indian entity with zero contract disruption when you are ready to scale.</p>{"\n            "}
+              <p>Uncompromising governance across all disciplines. Documented process, SLA driven TAT with review mechanism and complete audit trails.</p>{"\n            "}
+            </span>{"\n            "}
+            <span className="spot spot-dark">{"\n              "}
+              <div className="why-head">{"\n                "}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{"\n                  "}
+                  <rect x="4" y="4" width="16" height="11" rx="1" /><path d="M2 19h20" />{"\n                "}
+                </svg>{"\n                "}
+                <h3>India reach, global alignment</h3>{"\n              "}
+              </div>{"\n              "}
+              <p>Seamless execution across India, aligned with global time-zone via Bengaluru and Basel (Switzerland). Operating at a 15-hour daily delivery cadence that supports international working hours.</p>{"\n            "}
             </span>{"\n          "}
-          </div>{"\n        "}
-        </div>{"\n      "}
-      </section>{"\n"}
-{"\n      "}
-      <section className="how section-animate">{"\n        "}
-        <div className="wrap">{"\n          "}
-          <div className="section-heading">{"\n            "}
-            <p className="eyebrow" style={{ color: "#d84315", fontWeight: "700", fontSize: "12.5px", letterSpacing: "0.16em" }}>Implementation Roadmap</p>{"\n            "}
-            <div>{"\n              "}
-              <h2 data-split="" style={{ color: "#052d4c", fontSize: "clamp(28px, 3.2vw, 38px)", fontWeight: "700", margin: "0", lineHeight: "1.25" }}>From initial scoping to continuous operations.</h2>{"\n            "}
-            </div>{"\n          "}
-          </div>{"\n          "}
-          <div className="timeline-wrap">{"\n            "}
-            <ol className="timeline">{"\n              "}
-              <li><strong>Discovery &amp; Requirement Analysis</strong><span>We begin by deeply understanding client needs, challenges, and objectives to define the right problem statement.</span></li>{"\n              "}
-              <li><strong>Solution Mapping &amp; Options Discussion</strong><span>Our experts evaluate multiple approaches and present tailored solutions that align with business goals and compliance standards.</span></li>{"\n              "}
-              <li><strong>Client Alignment on Preferred Approach</strong><span>We collaborate closely with clients to finalize the most effective and practical workflow.</span></li>{"\n              "}
-              <li><strong>Documentation of Scope, SLAs &amp; Deliverables</strong><span>Timelines, deliverables, and performance metrics are documented transparently.</span></li>{"\n              "}
-              <li><strong>Implementation of Solutions</strong><span>Execution is carried out using industry-best practices and compliant frameworks.</span></li>{"\n              "}
-              <li><strong>Ongoing Feedback, Monitoring &amp; Improvement</strong><span>We conduct periodic reviews with senior stakeholders and continuously refine our services.</span></li>{"\n            "}
-            </ol>{"\n            "}
-            <span className="timeline-flow-ball" aria-hidden="true"></span>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}
 {"\n      "}
       <section className="engagement section-animate" id="engagement" style={{ background: "#fafbfc", paddingTop: "clamp(40px, 4vw, 64px)", paddingBottom: "clamp(40px, 4vw, 64px)" }}>{"\n        "}
         <div className="wrap">{"\n          "}
+          <div className="engagement-intro">
+            <div className="section-heading">{"\n            "}
+              <p className="eyebrow">Why Companies Choose Jobman Global</p>{"\n            "}
+              <div>{"\n              "}
+                <h2 data-split="">Because managing India operations should not require managing multiple providers.</h2>{"\n              "}
+                <p className="lede">Jobman Global brings market entry, people, compliance, finance and operational support under one accountable relationship—helping clients move faster, reduce coordination gaps and build a more dependable operating model.</p>{"\n            "}
+              </div>{"\n          "}
+            </div>
+            <JobmanDeliveryDiagram resolved />
+          </div>
+        </div>
+      </section>
+      <div className="wrap">
+        <hr className="engagement-divider roadmap-divider" />
+      </div>
+      <section className="implementation-roadmap section-animate" id="implementation-roadmap" aria-labelledby="implementation-roadmap-heading">
+        <div className="wrap implementation-roadmap-layout">
+          <div className="implementation-roadmap-intro">
+            <p className="eyebrow">Implementation Roadmap</p>
+            <h2 id="implementation-roadmap-heading">A clear path from requirement to reliable delivery.</h2>
+            <p className="lede">The scope may be specialised or multi-functional. The operating rhythm stays simple.</p>
+          </div>
+          <ol className="implementation-roadmap-steps" role="list">
+            <li>
+              <span aria-hidden="true">01</span>
+              <div>
+                <h3>Assess</h3>
+                <p>Understand your objectives, operating model, location and compliance requirements.</p>
+              </div>
+            </li>
+            <li>
+              <span aria-hidden="true">02</span>
+              <div>
+                <h3>Plan</h3>
+                <p>Define the right services, responsibilities, timelines and commercial structure.</p>
+              </div>
+            </li>
+            <li>
+              <span aria-hidden="true">03</span>
+              <div>
+                <h3>Execute</h3>
+                <p>Implement the solution, track delivery and adapt it as your business evolves.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <div className="wrap">
+        <hr className="engagement-divider roadmap-divider" />
+      </div>
+      <section className="engagement section-animate" style={{ background: "#fafbfc", paddingTop: "clamp(40px, 4vw, 64px)", paddingBottom: "clamp(40px, 4vw, 64px)" }}>{"\n        "}
+        <div className="wrap">{"\n          "}
           <div className="section-heading">{"\n            "}
-            <p className="eyebrow" style={{ color: "#d84315", fontWeight: "700", fontSize: "12.5px", letterSpacing: "0.16em" }}>Why clients choose Jobman</p>{"\n            "}
+            <p className="eyebrow">Flexible engagement models</p>{"\n            "}
             <div>{"\n              "}
-              <h2 data-split="" style={{ color: "#052d4c", fontSize: "clamp(28px, 3.2vw, 38px)", fontWeight: "700", margin: "0 0 12px", lineHeight: "1.25" }}>India-based execution. One accountable relationship.</h2>{"\n              "}
-              <p className="lede" style={{ color: "#1e293b", fontSize: "18px", lineHeight: "1.6", fontWeight: "450", maxWidth: "none" }}>Integrated specialists across legal, talent, finance and operations. Flexible engagements, transparent deliverables, and a dedicated European point of contact — without limiting our global reach.</p>{"\n            "}
-            </div>{"\n          "}
-          </div>{"\n"}
-{"\n          "}
-          {"\n"}
-{"\n          "}
-          {"\n          "}
-          {/* 4 Core Value Pillars */}{"\n          "}
-          <div className="pillar-grid">{"\n            "}
-            <article className="pillar-card spot spot-dark">{"\n              "}
-              <span className="pillar-icon" aria-hidden="true">{"\n                "}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>{"\n              "}
-              </span>{"\n              "}
-              <h4>One Accountable Partner</h4>{"\n              "}
-              <p>A single executive relationship managing your entire India operation with clear ownership boundaries and zero finger-pointing across functions.</p>{"\n            "}
-            </article>{"\n            "}
-            <article className="pillar-card spot spot-dark">{"\n              "}
-              <span className="pillar-icon" aria-hidden="true">{"\n                "}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M4.93 4.93l14.14 14.14" /></svg>{"\n              "}
-              </span>{"\n              "}
-              <h4>Zero Fragmentation · Zero Lapse</h4>{"\n              "}
-              <p>Eliminate the friction, duplicate overhead, and execution gaps of managing 10–12 disconnected vendors through an integrated delivery ecosystem.</p>{"\n            "}
-            </article>{"\n            "}
-            <article className="pillar-card spot spot-dark">{"\n              "}
-              <span className="pillar-icon" aria-hidden="true">{"\n                "}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>{"\n              "}
-              </span>{"\n              "}
-              <h4>Compliance-First</h4>{"\n              "}
-              <p>Uncompromising statutory governance across Companies Act, Indian Labor Codes, POSH, FEMA, GST, direct tax, and audit compliance.</p>{"\n            "}
-            </article>{"\n            "}
-            <article className="pillar-card spot spot-dark">{"\n              "}
-              <span className="pillar-icon" aria-hidden="true">{"\n                "}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>{"\n              "}
-              </span>{"\n              "}
-              <h4>India Delivery · Global Access</h4>{"\n              "}
-              <p>Direct executive execution across all 28 Indian States &amp; UTs from Bengaluru HQ. Operating a 15-hour daily delivery cadence (08:00–23:00 IST) providing 100% full-day synchronous coverage with Europe and real-time morning sync with the Americas.</p>{"\n            "}
-            </article>{"\n          "}
-          </div>{"\n"}
-{"\n          "}
-          <div className="section-heading" style={{ marginTop: "32px" }}>{"\n            "}
-            <p className="eyebrow" style={{ color: "#d84315", fontWeight: "700", fontSize: "12.5px", letterSpacing: "0.16em" }}>Flexible engagement models</p>{"\n            "}
-            <div>{"\n              "}
-              <h2 data-split="" style={{ color: "#052d4c", fontSize: "clamp(28px, 3.2vw, 38px)", fontWeight: "700", margin: "0 0 12px", lineHeight: "1.25" }}>Built around how you work</h2>{"\n              "}
-              <p className="lede" style={{ color: "#1e293b", fontSize: "18px", lineHeight: "1.6", fontWeight: "450", maxWidth: "none" }}>Every engagement adapts to your pace and priorities — whether project-based, dedicated, hybrid, on-site, or remote.</p>{"\n            "}
+              <h2 data-split="">Built around how you work</h2>{"\n              "}
+              <p className="lede">Every engagement adapts to your pace and priorities — whether project-based, dedicated, hybrid, on-site, or remote.</p>{"\n            "}
             </div>{"\n          "}
           </div>{"\n"}
 {"\n          "}
@@ -468,9 +428,9 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
       <section className="resources section-animate" id="resources">{"\n        "}
         <div className="wrap">{"\n          "}
           <div className="section-heading">{"\n            "}
-            <p className="eyebrow" style={{ color: "#d84315", fontWeight: "700", fontSize: "12.5px", letterSpacing: "0.16em" }}>Before You Decide</p>{"\n            "}
+            <p className="eyebrow">Before You Decide</p>{"\n            "}
             <div>{"\n              "}
-              <h2 data-split="" style={{ color: "#052d4c", fontSize: "clamp(28px, 3.2vw, 38px)", fontWeight: "700", margin: "0", lineHeight: "1.25" }}>Questions every CXO should ask.</h2>{"\n            "}
+              <h2 data-split="">Questions every CXO should ask.</h2>{"\n            "}
             </div>{"\n          "}
           </div>{"\n          "}
           <div className="cxo-groups">{"\n            "}
@@ -521,8 +481,8 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
           <p className="cxo-closing">Wherever you are in your India journey, asking the right questions helps create a clearer, compliant and more scalable path forward.</p>{"\n"}
 {"\n          "}
           <div className="cxo-cta">{"\n            "}
-            <p>Simply reach out to us. We conduct a requirement assessment, share a clear roadmap, and begin execution immediately.</p>{"\n            "}
-            <a className="cxo-cta-btn" href="contact.html#contact"><span className="cxo-label">Book a 15-Minute Scoping Call</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
+            <p>Looking to migrate away from fragmented vendors or start with EOR or legal entity depends on your roadmap<br />Tell us what you are building. We will map the exact route in 45 minutes.</p>{"\n            "}
+            <a className="cxo-cta-btn" href="contact.html#contact"><span className="cxo-label">Request Your India Roadmap</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}

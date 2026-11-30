@@ -1,6 +1,18 @@
 import SiteHeader from "../components/SiteHeader.js";
 import SiteFooter from "../components/SiteFooter.js";
 
+function StatutoryClarity({ heading, children }) {
+  return (
+    <div style={{ marginTop: "28px", padding: "20px 24px", borderRadius: "8px", background: "rgba(255,87,34,0.06)", border: "1px solid rgba(255,87,34,0.24)", boxShadow: "0 4px 14px rgba(5,45,76,0.04)" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "8px" }}>
+        <span style={{ fontSize: "18px" }} aria-hidden="true">⚖️</span>
+        <h4 style={{ margin: "0", fontSize: "16.5px", fontWeight: "700", color: "#052d4c" }}>{heading}</h4>
+      </div>
+      <div style={{ fontSize: "14.5px", lineHeight: "1.65", color: "#334155" }}>{children}</div>
+    </div>
+  );
+}
+
 export default function StaffingEorPage({ css, structuredData, interaction, cloudflare }) {
   return (
     <html lang="en">{"\n  "}
@@ -87,7 +99,7 @@ export default function StaffingEorPage({ css, structuredData, interaction, clou
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css" />{"\n  "}
   {"\n  "}
-  <script defer src="jg-assist.js%3Fv=20261118"></script>{"\n"}
+  <script defer src="jg-assist.js%3Fv=20261130.3"></script>{"\n"}
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
@@ -173,7 +185,7 @@ export default function StaffingEorPage({ css, structuredData, interaction, clou
             <h2 data-split="">Less obligation. More flexibility.</h2>{"\n          "}
           </div>{"\n          "}
           <ul className="market-entry-checks">{"\n            "}
-            <li><strong>Defined Financial Scope —</strong>{" Your financial obligation is clearly structured around agreed employee compensation, mandatory statutory pass-throughs at actuals, and Jobman’s management fee, with no unexpected entity compliance liabilities."}</li>{"\n            "}
+            <li><strong>Defined Financial Scope —</strong>{" Your financial obligation is limited to employees’ salary & management fees."}</li>{"\n            "}
             <li><strong>Test &amp; De-risk the India Market -</strong>{" before committing to a full entity setup"}</li>{"\n            "}
             <li><strong>No stress of payroll &amp; Indian compliances -</strong>{" All taken off your plate. The EOR carries it."}</li>{"\n            "}
             <li><strong>Ease of winding up — or transit to legal entity -</strong>{" no drawn-out process"}</li>{"\n          "}
@@ -231,7 +243,12 @@ export default function StaffingEorPage({ css, structuredData, interaction, clou
               <p>Combine EOR staff and AOR contractors under one unified monthly invoice. Provision laptops, local IT connectivity, and dedicated co-working desks as your India presence expands.</p>{"\n            "}
             </article>{"\n          "}
           </div>{"\n          "}
-          <div style={{ textAlign: "center", marginTop: "28px" }}><a href="resources.html#provider-table" style={{ fontWeight: "700", fontSize: "15px", color: "#d84315", display: "inline-flex", alignItems: "center", gap: "6px", textDecoration: "none" }}>Want to know what activities are covered in EOR →</a></div>{"\n        "}
+          <div style={{ textAlign: "center", marginTop: "28px" }}><a href="resources.html#provider-table" style={{ fontWeight: "700", fontSize: "15px", color: "#d84315", display: "inline-flex", alignItems: "center", gap: "6px", textDecoration: "none" }}>Want to know what activities are covered in EOR →</a></div>{"\n          "}
+          <StatutoryClarity heading="Statutory Clarity: EOR vs. Agent of Record (AOR)">
+            <p style={{ margin: "0" }}>It is vital to distinguish employees from independent contractors to avoid severe statutory misclassification penalties under Indian law:</p>
+            <p style={{ margin: "8px 0 0" }}><strong>EOR (For Statutory Employees):</strong>{" Full legal employment under Indian labour law. Includes statutory benefits, PF, ESI, gratuity, paid leave, and income tax deduction at source (Section 192). Best for full-time core contributors."}</p>
+            <p style={{ margin: "8px 0 0" }}><strong>AOR (For Independent Contractors):</strong>{" Commercial service contracts under Section 194J. Jobman verifies contractor autonomy, executes vendor agreements, processes invoices, and handles tax deductions without employment relationship or co-employment liabilities."}</p>
+          </StatutoryClarity>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}
 {"\n      "}
@@ -316,163 +333,10 @@ export default function StaffingEorPage({ css, structuredData, interaction, clou
             <article className="eor-step"><b>4</b><strong>We run payroll &amp; HR</strong><span>Salary, PF/ESIC and leave.</span></article>{"\n          "}
           </div>{"\n"}
 {"\n          "}
-          {/* Statutory Clarity: Primary vs Principal Employer */}{"\n          "}
-          <div style={{ marginTop: "28px", padding: "20px 24px", borderRadius: "8px", background: "rgba(255,87,34,0.06)", border: "1px solid rgba(255,87,34,0.24)", boxShadow: "0 4px 14px rgba(5,45,76,0.04)" }}>{"\n            "}
-            <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "8px" }}>{"\n              "}
-              <span style={{ fontSize: "18px" }} aria-hidden="true">⚖️</span>{"\n              "}
-              <h4 style={{ margin: "0", fontSize: "16.5px", fontWeight: "700", color: "#052d4c" }}>Statutory Clarity: Primary vs. Principal Employer</h4>{"\n            "}
-            </div>{"\n            "}
-            <p style={{ margin: "0", fontSize: "14.5px", lineHeight: "1.65", color: "#334155" }}>{"\n              "}
-              {"Under Indian labor jurisprudence, "}<strong>Jobman Global acts as the Primary Employer</strong>{" — assuming 100% legal accountability for employment agreements, PF/ESI/PT statutory contributions, labor code compliance, and termination protocols. "}<strong>Your company operates as the Principal Employer</strong>{" — retaining complete operational command over daily tasks, sprint deliverables, performance KPIs, and intellectual property (IP) assignment."}{"\n            "}
-            </p>{"\n          "}
-          </div>{"\n"}
+          <StatutoryClarity heading="Statutory Clarity: Primary vs. Principal Employer">
+            <p style={{ margin: "0" }}>{"Under Indian labor jurisprudence, "}<strong>Jobman Global acts as the Primary Employer</strong>{" — assuming 100% legal accountability for employment agreements, PF/ESI/PT statutory contributions, labor code compliance, and termination protocols. "}<strong>Your company operates as the Principal Employer</strong>{" — retaining complete operational command over daily tasks, sprint deliverables, performance KPIs, and intellectual property (IP) assignment."}</p>
+          </StatutoryClarity>
 {"\n        "}
-        </div>{"\n      "}
-      </section>{"\n"}
-{"\n      "}
-      <section className="staffing-section section-animate" id="eor-governance-breakdown" style={{ background: "#fafbfc", borderTop: "1px solid #e2e8f0", borderBottom: "1px solid #e2e8f0", paddingTop: "clamp(40px, 4vw, 64px)", paddingBottom: "clamp(40px, 4vw, 64px)" }}>{"\n        "}
-        <div className="wrap">{"\n          "}
-          <div className="section-heading">{"\n            "}
-            <p className="eyebrow" style={{ color: "#d84315", fontWeight: "700", fontSize: "12.5px", letterSpacing: "0.16em" }}>Employment Governance &amp; Responsibility</p>{"\n            "}
-            <div>{"\n              "}
-              <h2 data-split="" style={{ color: "#052d4c", fontSize: "clamp(26px, 3vw, 36px)", fontWeight: "700", margin: "0 0 12px", lineHeight: "1.25" }}>Who legally employs the worker? Clear roles, zero ambiguity.</h2>{"\n              "}
-              <p className="lede" style={{ color: "#1e293b", fontSize: "17.5px", lineHeight: "1.6", maxWidth: "76ch" }}>In an Employer of Record arrangement, legal employment and operational management are cleanly divided to protect both the worker and the principal company under Indian labour jurisprudence.</p>{"\n            "}
-            </div>{"\n          "}
-          </div>{"\n"}
-{"\n          "}
-          {/* Side-by-Side Roles Matrix */}{"\n          "}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "24px", marginTop: "28px", marginBottom: "48px" }}>{"\n            "}
-            <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderTop: "4px solid #ff5722", borderRadius: "10px", padding: "28px 24px", boxShadow: "0 8px 24px rgba(5,45,76,0.06)" }}>{"\n              "}
-              <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: "4px", background: "#ffedd5", color: "#c2410c", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700", textTransform: "uppercase", marginBottom: "12px" }}>Legal Employer of Record</span>{"\n              "}
-              <h3 style={{ color: "#052d4c", fontSize: "20px", fontWeight: "700", margin: "0 0 14px" }}>Jobman Global's Responsibilities</h3>{"\n              "}
-              <ul style={{ listStyle: "none", padding: "0", margin: "0", display: "grid", gap: "10px", fontSize: "14px", lineHeight: "1.6", color: "#334155" }}>{"\n                "}
-                <li><strong>Compliant Employment Contracts:</strong>{" Issues tripartite/Co-employment or permanent or contractual employment agreements adhering strictly to applicable Indian Central and State labour regulations."}</li>{"\n                "}
-                <li><strong>Monthly Payroll &amp; Banking:</strong>{" Computes gross-to-net pay, processes salary disbursements on agreed schedules, and distributes digital pay slips."}</li>{"\n                "}
-                <li><strong>Statutory Compliance &amp; Filings:</strong>{" Manages employer/employee deductions and deposits for EPF (Provident Fund), ESIC (health insurance), Professional Tax, and Income Tax (TDS / Form 16)."}</li>{"\n                "}
-                <li><strong>Statutory Benefits &amp; Insurance:</strong>{" Oversees statutory Gratuity provisioning, maternity benefits under the Maternity Benefit Act, and group health insurance."}</li>{"\n                "}
-                <li><strong>Compliant Offboarding:</strong>{" Manages notice periods, Full & Final (F&F) settlements, experience letters, and statutory release documentation."}</li>{"\n              "}
-              </ul>{"\n            "}
-            </div>{"\n"}
-{"\n            "}
-            <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderTop: "4px solid #0369a1", borderRadius: "10px", padding: "28px 24px", boxShadow: "0 8px 24px rgba(5,45,76,0.06)" }}>{"\n              "}
-              <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: "4px", background: "#e0f2fe", color: "#0369a1", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700", textTransform: "uppercase", marginBottom: "12px" }}>Operational Principal</span>{"\n              "}
-              <h3 style={{ color: "#052d4c", fontSize: "20px", fontWeight: "700", margin: "0 0 14px" }}>Your Company's Responsibilities</h3>{"\n              "}
-              <ul style={{ listStyle: "none", padding: "0", margin: "0", display: "grid", gap: "10px", fontSize: "14px", lineHeight: "1.6", color: "#334155" }}>{"\n                "}
-                <li><strong>Candidate Selection &amp; Compensation:</strong>{" You interview, select, and decide candidate compensation, bonuses, and role specifications."}</li>{"\n                "}
-                <li><strong>Day-to-Day Task Direction:</strong>{" You assign daily tasks, manage sprint deliverables, define workflows, and set performance KPIs."}</li>{"\n                "}
-                <li><strong>Work Culture &amp; Collaboration:</strong>{" The employee integrates into your internal Slack, teams, daily standups, and corporate meetings."}</li>{"\n                "}
-                <li><strong>Performance &amp; Promotions:</strong>{" You conduct performance evaluations, decide salary revisions, role promotions, or role terminations."}</li>{"\n                "}
-                <li><strong>Full IP &amp; Work Product Ownership:</strong>{" All intellectual property, code, trademarks, and inventions are assigned 100% directly to your company through enforceable covenants."}</li>{"\n              "}
-              </ul>{"\n            "}
-            </div>{"\n          "}
-          </div>{"\n"}
-{"\n          "}
-          {/* EOR vs AOR Distinction & Pricing Explanation */}{"\n          "}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "24px", marginBottom: "48px" }}>{"\n            "}
-            <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "10px", padding: "28px 24px", boxShadow: "0 8px 24px rgba(5,45,76,0.06)" }}>{"\n              "}
-              <p className="eyebrow" style={{ color: "#d84315", fontWeight: "700", fontSize: "11.5px", letterSpacing: "0.14em", marginBottom: "8px" }}>Compliance Clarity</p>{"\n              "}
-              <h3 style={{ color: "#052d4c", fontSize: "20px", fontWeight: "700", margin: "0 0 12px" }}>EOR vs. Agent of Record (AOR)</h3>{"\n              "}
-              <p style={{ fontSize: "14px", lineHeight: "1.65", color: "#334155", marginBottom: "14px" }}>It is vital to distinguish employees from independent contractors to avoid severe statutory misclassification penalties under Indian law:</p>{"\n              "}
-              <ul style={{ listStyle: "none", padding: "0", margin: "0", display: "grid", gap: "10px", fontSize: "13.5px", lineHeight: "1.55", color: "#334155" }}>{"\n                "}
-                <li><strong>EOR (For Statutory Employees):</strong>{" Full legal employment under Indian labour law. Includes statutory benefits, PF, ESI, gratuity, paid leave, and income tax deduction at source (Section 192). Best for full-time core contributors."}</li>{"\n                "}
-                <li><strong>AOR (For Independent Contractors):</strong>{" Commercial service contracts under Section 194J. Jobman verifies contractor autonomy, executes vendor agreements, processes invoices, and handles tax deductions without employment relationship or co-employment liabilities."}</li>{"\n              "}
-              </ul>{"\n            "}
-            </div>{"\n"}
-{"\n            "}
-            <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "10px", padding: "28px 24px", boxShadow: "0 8px 24px rgba(5,45,76,0.06)" }}>{"\n              "}
-              <p className="eyebrow" style={{ color: "#d84315", fontWeight: "700", fontSize: "11.5px", letterSpacing: "0.14em", marginBottom: "8px" }}>Transparent Financials</p>{"\n              "}
-              <h3 style={{ color: "#052d4c", fontSize: "20px", fontWeight: "700", margin: "0 0 12px" }}>Practical EOR Cost Structure</h3>{"\n              "}
-              <p style={{ fontSize: "14px", lineHeight: "1.65", color: "#334155", marginBottom: "14px" }}>Our EOR pricing is structured with 100% transparency — no inflated statutory markups, no hidden forex conversion penalties:</p>{"\n              "}
-              <ol style={{ paddingLeft: "18px", margin: "0", display: "grid", gap: "8px", fontSize: "13.5px", lineHeight: "1.55", color: "#334155" }}>{"\n                "}
-                <li><strong>Gross Employee Compensation:</strong>{" Agreed salary (Base + HRA + Allowances)."}</li>{"\n                "}
-                <li><strong>Statutory Pass-Throughs (At Actuals):</strong>{" Employer EPF (12% of statutory wage), ESIC (3.25% if applicable), Gratuity accrual (4.81%), and state labour welfare funds."}</li>{"\n                "}
-                <li><strong>Jobman Global Service Management Fee:</strong>{" A predictable, transparent fixed monthly fee per employee (or agreed fixed percentage of gross payroll)."}</li>{"\n                "}
-                <li><strong>Optional Direct Reimbursables:</strong>{" Laptop equipment provisioning, coworking desks, and health insurance policy top-ups billed at a nominal mark-up."}</li>{"\n              "}
-              </ol>{"\n            "}
-            </div>{"\n          "}
-          </div>{"\n"}
-{"\n          "}
-          {/* Structured Comparison Matrix: EOR vs. Legal Entity */}{"\n          "}
-          <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "12px", padding: "32px 24px", boxShadow: "0 8px 24px rgba(5,45,76,0.06)" }}>{"\n            "}
-            <div className="section-heading" style={{ marginBottom: "24px" }}>{"\n              "}
-              <p className="eyebrow" style={{ color: "#d84315", fontWeight: "700", fontSize: "11.5px", letterSpacing: "0.14em" }}>Strategic Decision Framework</p>{"\n              "}
-              <h3 style={{ color: "#052d4c", fontSize: "22px", fontWeight: "700", margin: "0 0 8px" }}>Employer of Record (EOR) vs. Setting Up a Legal Entity in India</h3>{"\n              "}
-              <p className="lede" style={{ color: "#334155", fontSize: "15px", lineHeight: "1.6", maxWidth: "80ch" }}>Compare speed, statutory compliance, capital commitments, and governance to decide which model best fits your current stage of India growth.</p>{"\n            "}
-            </div>{"\n"}
-{"\n            "}
-            <div style={{ overflowX: "auto" }}>{"\n              "}
-              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "14px", lineHeight: "1.6", textAlign: "left" }}>{"\n                "}
-                <thead>{"\n                  "}
-                  <tr style={{ background: "#f1f5f9", borderBottom: "2px solid #cbd5e1" }}>{"\n                    "}
-                    <th style={{ padding: "14px 16px", color: "#052d4c", fontWeight: "700" }}>Evaluation Parameter</th>{"\n                    "}
-                    <th style={{ padding: "14px 16px", color: "#052d4c", fontWeight: "700", width: "42%" }}>Employer of Record (EOR)</th>{"\n                    "}
-                    <th style={{ padding: "14px 16px", color: "#052d4c", fontWeight: "700", width: "42%" }}>Wholly Owned Subsidiary (Legal Entity)</th>{"\n                  "}
-                  </tr>{"\n                "}
-                </thead>{"\n                "}
-                <tbody>{"\n                  "}
-                  <tr style={{ borderBottom: "1px solid #e2e8f0" }}>{"\n                    "}
-                    <td style={{ padding: "12px 16px", fontWeight: "600", color: "#052d4c" }}>Time to First Hire</td>{"\n                    "}
-                    <td style={{ padding: "12px 16px", color: "#334155" }}><strong>5–10 Business Days:</strong>{" Immediate onboarding through Jobman Global's existing infrastructure."}</td>{"\n                    "}
-                    <td style={{ padding: "12px 16px", color: "#334155" }}><strong>1–3 Months:</strong>{" Requires MCA incorporation, name approval, bank account setup, and tax registrations."}</td>{"\n                  "}
-                  </tr>{"\n                  "}
-                  <tr style={{ borderBottom: "1px solid #e2e8f0", background: "#f8fafc" }}>{"\n                    "}
-                    <td style={{ padding: "12px 16px", fontWeight: "600", color: "#052d4c" }}>Upfront Capital Commitment</td>{"\n                    "}
-                    <td style={{ padding: "12px 16px", color: "#334155" }}><strong>Minimal:</strong>{" Only initial payroll deposit and standard monthly service fee."}</td>{"\n                    "}
-                    <td style={{ padding: "12px 16px", color: "#334155" }}><strong>Substantial:</strong>{" Legal incorporation fees, initial capital infusion (FDI/FEMA filings), and statutory deposits."}</td>{"\n                  "}
-                  </tr>{"\n                  "}
-                  <tr style={{ borderBottom: "1px solid #e2e8f0" }}>{"\n                    "}
-                    <td style={{ padding: "12px 16px", fontWeight: "600", color: "#052d4c" }}>Corporate &amp; Tax Governance</td>{"\n                    "}
-                    <td style={{ padding: "12px 16px", color: "#334155" }}><strong>Zero Local Entity Overhead:</strong>{" Handled 100% by Jobman Global. No local corporate tax returns or board meetings."}</td>{"\n                    "}
-                    <td style={{ padding: "12px 16px", color: "#334155" }}><strong>Full Entity Governance:</strong>{" Requires Resident Director, statutory audits, ROC filings, and transfer pricing documentation."}</td>{"\n                  "}
-                  </tr>{"\n                  "}
-                  <tr style={{ borderBottom: "1px solid #e2e8f0", background: "#f8fafc" }}>{"\n                    "}
-                    <td style={{ padding: "12px 16px", fontWeight: "600", color: "#052d4c" }}>Permanent Establishment (PE) Exposure</td>{"\n                    "}
-                    <td style={{ padding: "12px 16px", color: "#334155" }}><strong>Substantially Mitigated:</strong>{" Appropriate for R&D, software engineering, and back-office support functions."}</td>{"\n                    "}
-                    <td style={{ padding: "12px 16px", color: "#334155" }}><strong>Recognized Taxable Entity:</strong>{" Permanent corporate presence liable to Indian corporate tax and transfer pricing rules."}</td>{"\n                  "}
-                  </tr>{"\n                  "}
-                  <tr style={{ borderBottom: "1px solid #e2e8f0" }}>{"\n                    "}
-                    <td style={{ padding: "12px 16px", fontWeight: "600", color: "#052d4c" }}>Ideal Team Scale &amp; Purpose</td>{"\n                    "}
-                    <td style={{ padding: "12px 16px", color: "#334155" }}><strong>1 to 15 Professionals:</strong>{" Best for market testing, rapid team ramp-up, and proof of concept."}</td>{"\n                    "}
-                    <td style={{ padding: "12px 16px", color: "#334155" }}><strong>20+ Professionals / GCC:</strong>{" Best for long-term operations, commercial customer invoicing, and capital asset holding."}</td>{"\n                  "}
-                  </tr>{"\n                  "}
-                  <tr>{"\n                    "}
-                    <td style={{ padding: "12px 16px", fontWeight: "600", color: "#052d4c" }}>Transition Path</td>{"\n                    "}
-                    <td style={{ padding: "12px 16px", color: "#334155" }} colSpan="2"><strong>Seamless Contract Migration:</strong>{" Jobman Global facilitates structured novation of employment contracts from EOR to your own legal entity once scale justifies incorporation."}</td>{"\n                  "}
-                  </tr>{"\n                "}
-                </tbody>{"\n              "}
-              </table>{"\n            "}
-            </div>{"\n            "}
-            <div className="guide-link-wrap">{"\n            "}
-            <a className="guide-link-box" href="resources.html#two-paths">{"\n              "}
-              <span className="guide-link-box-icon" aria-hidden="true">{"\n                "}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" /><path d="M8 7h8M8 11h8M8 15h5" /></svg>{"\n              "}
-              </span>{"\n              "}
-              <span className="guide-link-box-text">Check out other important decision guides</span>{"\n              "}
-              <span className="guide-link-box-arrow" aria-hidden="true">→</span>{"\n            "}
-            </a>{"\n            "}
-            </div>{"\n          "}
-          </div>{"\n"}
-{"\n        "}
-        </div>{"\n      "}
-      </section>{"\n"}
-{"\n      "}
-      <section className="staffing-section section-animate" id="eor-process">{"\n        "}
-        <div className="wrap">{"\n          "}
-          <div className="section-heading">{"\n            "}
-            <p className="eyebrow">EOR Process</p>{"\n            "}
-            <h2 data-split="">From first call to fully operational</h2>{"\n          "}
-          </div>{"\n          "}
-          <div className="timeline-wrap">{"\n            "}
-            <ol className="timeline">{"\n              "}
-              <li><strong>Hiring &amp; On-boarding</strong><span>Compensation, employment contract, KYC and induction kit.</span></li>{"\n              "}
-              <li><strong>Employee &amp; Financial Master Creation</strong><span>HR and client-specific manuals.</span></li>{"\n              "}
-              <li><strong>Monthly Processing</strong><span>Payroll and statutory compliances.</span></li>{"\n              "}
-              <li><strong>MIS</strong><span>Reconciliation reports submitted to the client.</span></li>{"\n              "}
-              <li><strong>Invoicing</strong><span>Single invoice covering payroll details and professional service fee.</span></li>{"\n              "}
-              <li><strong>Clearances &amp; Exit</strong><span>With relieving letter issuance.</span></li>{"\n            "}
-            </ol>{"\n            "}
-            <span className="timeline-ball" aria-hidden="true"></span>{"\n          "}
-          </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}
 {"\n      "}

@@ -3,7 +3,7 @@ import SiteFooter from "../components/SiteFooter.js";
 
 const disclaimer = (
   <>{"      "}<div className="footer-shell footer-disclaimer">{"\n        "}
-        <p>Honest framing: Advisory Board members are independent experts who advise Jobman Global — they are not employees, officers or legal representatives of the company. Institutional references in their bios describe their own professional backgrounds, not a formal partnership between Jobman Global and those organizations.</p>{"\n      "}
+        <p>Honest framing: Advisory Board members are independent experts who advise Jobman Global — they are not employees, officers or legal representatives of the company however having MoU with Jobman Global to form an integrated delivery structure.</p>{"\n      "}
       </div>{"\n"}
 {"\n"}
 </>
@@ -95,7 +95,7 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css" />{"\n  "}
   {"\n  "}
-  <script defer src="jg-assist.js%3Fv=20261118"></script>{"\n"}
+  <script defer src="jg-assist.js%3Fv=20261130.3"></script>{"\n"}
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
@@ -129,37 +129,6 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
             </span>{"\n            "}
             <strong>Est. 2022</strong>{"\n            "}
             <small>Incorporated 2024</small>{"\n          "}
-          </div>{"\n        "}
-        </div>{"\n      "}
-      </section>{"\n"}
-{"\n      "}
-      <section className="company section-animate">{"\n        "}
-        <div className="wrap">{"\n          "}
-          <div className="company-grid">{"\n            "}
-            <article className="company-section spot">{"\n              "}
-              <span className="co-mark" aria-hidden="true">{"\n                "}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{"\n                  "}
-                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" /><path d="M6 6h10M6 10h10M6 14h6" />{"\n                "}
-                </svg>{"\n              "}
-              </span>{"\n              "}
-              <p className="company-kicker">Delivery Capabilities</p>{"\n              "}
-              <h3>Integrated, India-led execution engine</h3>{"\n              "}
-              <p>Our operations are managed out of Bengaluru with nationwide delivery execution covering major metros and cost-efficient Tier-2/3 tech corridors across all 28 states and 8 union territories.</p>{"\n              "}
-              <p>We provide a dual-funnel service model: supporting international companies with EOR, legal entity formation, and GCC centers; and empowering Indian enterprises with specialist recruitment, flexible contract staffing, and third-party payroll management.</p>{"\n            "}
-            </article>{"\n"}
-{"\n            "}
-            <article className="company-section spot">{"\n              "}
-              <span className="co-mark" aria-hidden="true">{"\n                "}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{"\n                  "}
-                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />{"\n                "}
-                </svg>{"\n              "}
-              </span>{"\n              "}
-              <p className="company-kicker">Operating Principles</p>{"\n              "}
-              <h3>How we deliver results</h3>{"\n              "}
-              <p><strong>Single-Point Ownership</strong>{" — Direct responsibility for operational outcomes across legal, talent, and compliance with zero vendor finger-pointing."}</p>{"\n              "}
-              <p><strong>Regulatory Rigor &amp; Velocity</strong>{" — Uncompromising statutory adherence across MCA, FEMA, GST, PF, and state labour codes, paired with agile frameworks to onboard teams in days."}</p>{"\n              "}
-              <p><strong>Predictable Transparency</strong>{" — Clear milestone pricing, standardized SLAs, and continuous leadership reporting."}</p>{"\n            "}
-            </article>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}
@@ -324,7 +293,7 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
             </article>{"\n          "}
           </div>{"\n"}
 {"\n          "}
-          <div className="cxo-cta advisory-cta">{"\n            "}
+          <div className="cxo-cta">{"\n            "}
             <p>Discuss your India plans directly with an experienced advisor.</p>{"\n            "}
             <a className="cxo-cta-btn" href="contact.html#contact"><span className="cxo-label">Speak With Our Leadership Team</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
           </div>{"\n        "}
