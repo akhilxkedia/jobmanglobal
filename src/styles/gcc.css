@@ -1,44 +1,12 @@
 
 /* ============================================================
    JOBMAN GLOBAL — v2
-   Palette : Ink (deep charcoal-green) · Bone (warm paper) · Sand
-   Accent  : Vermilion
-   Type    : Fraunces (display serif) · IBM Plex Sans · IBM Plex Mono
+   Palette : Ink (navy) · Bone (light paper) · Sand · Action (CTA only)
+   Type    : Source Serif 4 · IBM Plex Sans · IBM Plex Mono
+   Tokens  : see tokens.css
    ============================================================ */
 
-:root {
-  --ink:        #052d4c;
-  --ink-raise:  #073e66;
-  --ink-line:   #0a5289;
-  --bone:       #fafbfc;
-  --bone-warm:  #f0f3f6;
-  --sand:       #e8f1f9;
-
-  --vermilion:      #1e74b2;
-  --vermilion-deep: #0a5289;
-  --vermilion-text: #073e66;
-  --flame:          #5a9fd4;
-
-  --on-bone:       #232b33;
-  --on-bone-muted: #5c6773;
-  --on-ink:        #eaf0f6;
-  --on-ink-muted:  #c9d6e2;
-
-  --hair:      rgba(5, 45, 76, .14);
-  --hair-soft: rgba(5, 45, 76, .08);
-  --hair-ink:  rgba(234, 240, 246, .16);
-
-  --display: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --body: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-  --gut: clamp(14px, 3.52vw, 42px);
-  --sec: clamp(28px, 3.5vw, 50px);
-  --wrap: 1280px;
-
-  --ease: cubic-bezier(.2, .7, .3, 1);
-  --out:  cubic-bezier(.16, 1, .3, 1);
-}
+/* Design tokens live in tokens.css (shared by every page). */
 
 * { box-sizing: border-box; }
 
@@ -297,8 +265,8 @@ section:not(.hero) { padding-block: var(--sec); }
 }
 .button:hover::before { transform: translateY(0); }
 
-.button.primary { background: var(--vermilion-deep); color: #fff; }
-.button.primary::before { background: var(--ink); }
+.button.primary { background: var(--action); color: var(--action-text); }
+.button.primary::before { background: var(--action-hover); }
 
 .button.secondary { border-color: var(--hair); color: var(--on-bone); }
 .button.secondary::before { background: var(--ink); }
@@ -903,7 +871,7 @@ section:not(.hero) { padding-block: var(--sec); }
 .provider-table tbody tr:last-child td { border-bottom: 0; }
 .provider-table th {
   color: var(--on-bone);
-  background: #e8f1f9;
+  background: var(--sand);
   font-family: var(--mono);
   font-size: 11.5px;
   font-weight: 600;
@@ -922,7 +890,7 @@ section:not(.hero) { padding-block: var(--sec); }
   background: var(--bone);
   text-align: left;
 }
-.provider-table th:first-child { z-index: 3; background: #e8f1f9; }
+.provider-table th:first-child { z-index: 3; background: var(--sand); }
 .provider-table tbody th {
   font-family: inherit;
   font-size: 13px;
@@ -1249,8 +1217,9 @@ section.gcc-overview { padding-top: clamp(104px, 8vw, 128px); }
   padding-top: 14px;
   padding-bottom: 14px;
 }
+/* tile strip removed — the section now closes with its own bottom padding */
 section.gcc-overview {
-  padding-block-end: 0;
+  padding-block-end: clamp(48px, 5vw, 72px);
 }
 @media (max-width: 1000px) {
   .gcc-overview > .wrap { grid-template-columns: minmax(0, 1fr); }
@@ -2352,7 +2321,7 @@ footer {
   align-items: center;
   padding: 31px var(--gut);
   border-top: 1px solid var(--hair-ink);
-  background: #073e66;
+  background: var(--ink-raise);
   color: var(--on-ink-muted);
   font-size: 14px;
 }
@@ -2553,15 +2522,15 @@ footer span { max-width: 64ch; }
 .gcc-spotlight {
   margin-top: clamp(24px, 2.6vw, 36px);
   padding: clamp(22px, 2.6vw, 32px) clamp(22px, 3vw, 36px);
-  border: 1px solid #cbd5e1;
-  border-left: 4px solid #1e74b2;
+  border: 1px solid var(--line-card);
+  border-left: 4px solid var(--vermilion);
   border-radius: 8px;
   background: #fff;
   box-shadow: 0 4px 14px rgba(5, 45, 76, 0.05);
 }
 .gcc-spotlight .gcc-spotlight-eyebrow {
   margin: 0 0 10px;
-  color: #d84315;
+  color: var(--vermilion);
   font-weight: 700;
   font-size: 12.5px;
   letter-spacing: 0.14em;
@@ -2569,7 +2538,7 @@ footer span { max-width: 64ch; }
 .gcc-spotlight .gcc-spotlight-eyebrow::before { display: none; }
 .gcc-spotlight h3 {
   margin: 0 0 12px;
-  color: #052d4c;
+  color: var(--ink);
   font-family: var(--display);
   font-size: clamp(22px, 2.2vw, 28px);
   font-weight: 700;
@@ -2579,7 +2548,7 @@ footer span { max-width: 64ch; }
 .gcc-spotlight p:not(.eyebrow) {
   max-width: none;
   margin: 0;
-  color: #1e293b;
+  color: var(--on-bone-strong);
   font-size: 16.5px;
   line-height: 1.65;
 }
@@ -2587,3 +2556,436 @@ footer span { max-width: 64ch; }
 /* ============================================================
    CTA BAND — same design as homepage / company CTA
    ============================================================ */
+
+/* ============================================================
+   TYPE ALIGNMENT WITH THE HOME PAGE
+   Eyebrows, titles, ledes, card text and tables follow the home-page scale.
+   ============================================================ */
+
+/* Eyebrows — home-page chip */
+main .eyebrow,
+.gcc-overview .eyebrow,
+.gcc .eyebrow,
+.gcc-spotlight-eyebrow {
+  display: flex;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  gap: 12px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: #eaf5f8;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+main .eyebrow::before { background: var(--vermilion); margin-top: .62em; }
+.gcc-spotlight .gcc-spotlight-eyebrow { margin-bottom: 12px; }
+
+/* Hero + section titles — bold serif, ink on light, ice on dark */
+.gcc-overview h1,
+main .section-heading h2 {
+  font-family: "Source Serif 4", serif;
+  font-weight: 700;
+  letter-spacing: -.03em;
+}
+.gcc-overview h1 { font-size: clamp(32px, 3.4vw, 46px); line-height: 1.15; color: var(--on-ink); }
+main .section-heading h2 { font-size: clamp(28px, 3.2vw, 38px); line-height: 1.25; color: var(--ink); }
+.lit .section-heading h2 { color: var(--on-ink); }
+
+/* Ledes and narrative copy — home size/weight */
+main .lede,
+.gcc-narrative {
+  font-family: var(--body);
+  font-size: 18px;
+  font-weight: 450;
+  line-height: 1.6;
+  color: var(--on-bone-strong);
+}
+.lit .lede { color: var(--on-ink-muted); }
+
+/* Card titles — home card title */
+.gcc-card h3,
+.gcc-proof h3,
+.gcc-triage-card h3 {
+  color: var(--ink);
+  font-family: "Source Serif 4", serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+/* Card body — home card body */
+.gcc-card p,
+.gcc-proof p,
+.gcc-triage-card p {
+  color: #475569;
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.gcc-triage-card p strong,
+.gcc-model-table td strong { color: var(--ink); font-weight: 600; }
+.gcc-source {
+  display: block;
+  margin-top: 6px;
+  color: var(--on-bone-muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .02em;
+}
+
+/* Roadmap stages (dark) — titles in ice like home dark-card titles */
+.gcc-phase h3 {
+  color: var(--on-ink);
+  font-family: "Source Serif 4", serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+.gcc-phase-copy { color: var(--on-ink-muted); font-size: 15px; line-height: 1.65; }
+.gcc-phase-name { font-size: 11.5px; font-weight: 700; letter-spacing: .14em; color: var(--sky); }
+
+/* Models table */
+.gcc-model-table th { color: var(--ink); font-family: "Source Serif 4", serif; font-size: 18px; font-weight: 700; }
+.gcc-model-table td { color: var(--on-bone-strong); font-size: 15px; line-height: 1.6; }
+
+/* Notes */
+.gcc-model-note { color: var(--on-bone-strong); font-size: 15px; line-height: 1.65; }
+.gcc-roadmap-note { color: var(--on-ink-muted); font-size: 14.5px; }
+.gcc-roadmap-note strong { color: var(--on-ink); }
+
+/* CXO decision triage — light section, home card treatment */
+section.gcc-triage { background: var(--bone, #f8fafc); border-top: 1px solid var(--hair-soft); }
+.gcc-triage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px;
+  margin-top: var(--head-gap, 30px);
+}
+.gcc-triage-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px;
+  border: 1px solid var(--hair-soft);
+  border-top: 3px solid var(--vermilion);
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 0 6px 20px rgba(5, 45, 76, .05);
+}
+.gcc-triage-card h3 { margin: 0 0 10px; }
+.gcc-triage-card p { margin: 0 0 14px; }
+.gcc-triage-link {
+  margin-top: auto;
+  color: var(--vermilion);
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.gcc-triage-link:hover,
+.gcc-triage-link:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+/* specificity fixes for older section-scoped colours */
+main section .eyebrow,
+main .gcc-roadmap .eyebrow,
+main .gcc-spotlight .gcc-spotlight-eyebrow { color: var(--ink); background: #eaf5f8; }
+main .gcc-model-table thead th,
+main .gcc-model-table th { color: var(--ink); }
+
+/* ---------- Four ways to establish your GCC (replaces Beyond the Metros) ---------- */
+.gcc-four-ways .section-heading { margin-bottom: var(--head-gap, 30px); }
+.gcc-four-ways .section-heading .lede { max-width: 82ch; margin: 0; }
+.gcc-way-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+.gcc-way-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px 20px;
+  border: 1px solid var(--hair-soft);
+  border-top: 3px solid var(--vermilion);
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 0 6px 20px rgba(5, 45, 76, .05);
+}
+.gcc-way-card .staffing-icon { margin-bottom: 16px; }
+.gcc-way-card h3 {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-family: "Source Serif 4", serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+.gcc-way-card p {
+  margin: 0 0 16px;
+  color: #475569;
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.gcc-way-card .gcc-way-engagement {
+  margin: auto 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--hair-soft);
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.gcc-way-engagement span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--vermilion);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.gcc-way-engagement strong { font-weight: 600; }
+@media (max-width: 1100px) { .gcc-way-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px)  { .gcc-way-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Location advantage ---------- */
+section.gcc-location { background: var(--white); border-top: 1px solid var(--hair-soft); }
+.gcc-location .section-heading { margin-bottom: var(--head-gap, 30px); }
+.gcc-location .section-heading .lede { max-width: 82ch; margin: 0; }
+.gcc-loc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.gcc-loc-card {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 22px;
+  border: 1px solid var(--hair-soft);
+  border-left: 3px solid var(--vermilion);
+  border-radius: 10px;
+  background: var(--bone, #f8fafc);
+}
+.gcc-loc-card h3 {
+  margin: 2px 0 8px;
+  color: var(--ink);
+  font-family: "Source Serif 4", serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+.gcc-loc-card p {
+  margin: 0;
+  color: #475569;
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.65;
+}
+@media (max-width: 1000px) { .gcc-loc-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- What we evaluate (dark) ---------- */
+section.gcc-evaluate { background: var(--ink); color: var(--on-ink); }
+.gcc-evaluate .section-heading { margin-bottom: var(--head-gap, 30px); }
+.gcc-eval-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.gcc-eval-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px;
+  border: 1px solid var(--hair-ink, rgba(234, 240, 246, .14));
+  border-radius: 10px;
+  background: rgba(234, 240, 246, .05);
+  transition: border-color .35s var(--ease), background .35s var(--ease);
+}
+.gcc-eval-card:hover { border-color: rgba(90, 159, 212, .45); background: rgba(234, 240, 246, .08); }
+.gcc-eval-num {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(90, 159, 212, .45);
+  border-radius: 8px;
+  color: var(--sky);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+.gcc-eval-card h3 {
+  margin: 0 0 10px;
+  color: var(--on-ink);
+  font-family: "Source Serif 4", serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+.gcc-eval-card p {
+  margin: 0;
+  color: var(--on-ink-muted);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.65;
+}
+@media (max-width: 1100px) { .gcc-eval-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px)  { .gcc-eval-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- What can your India team take on? ---------- */
+section.gcc-scope { background: var(--white); }
+.gcc-scope .section-heading { margin-bottom: var(--head-gap, 30px); }
+.gcc-scope .section-heading .lede { max-width: 82ch; margin: 0; }
+.gcc-scope-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+.gcc-scope-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 20px;
+  border: 1px solid var(--hair-soft);
+  border-bottom: 3px solid var(--vermilion);
+  border-radius: 10px;
+  background: var(--bone, #f8fafc);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.gcc-scope-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(5, 45, 76, .08); }
+.gcc-scope-card .staffing-icon { margin-bottom: 16px; }
+.gcc-scope-card h3 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-family: "Source Serif 4", serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+.gcc-scope-card p {
+  margin: 0;
+  color: #475569;
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.6;
+}
+@media (max-width: 1180px) { .gcc-scope-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px)  { .gcc-scope-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px)  { .gcc-scope-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .gcc-scope-card, .gcc-scope-card:hover { transition: none; transform: none; } }
+
+/* Keep the drifting glow inside each dark section — it was spilling a pale
+   strip onto the light section above */
+.gcc-overview.lit,
+.gcc-roadmap.lit,
+.gcc-evaluate.lit { overflow: clip; }
+
+/* ============================================================
+   SPACE TRIM — match the home page rhythm
+   ============================================================ */
+
+/* Section rhythm: same padding and heading gaps as Home */
+main > section.gcc-section,
+main > section.gcc-roadmap { padding-block: var(--sec-tight, clamp(32px, 3.4vw, 48px)); }
+section.gcc-overview { padding-block-end: clamp(36px, 3.6vw, 52px); }
+main .gcc-section .section-heading,
+main .gcc-roadmap .section-heading { margin-bottom: var(--head-gap, 30px); }
+.gcc-triage-grid { margin-top: 0; }
+
+/* Intro paragraphs run the full content width, as on Home */
+.gcc-four-ways .section-heading .lede,
+.gcc-location .section-heading .lede,
+.gcc-scope .section-heading .lede,
+.gcc-triage .section-heading .lede { max-width: none; }
+
+/* Icon / number sits beside the card title instead of on its own row */
+.gcc-way-card,
+.gcc-scope-card,
+.gcc-eval-card {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  grid-auto-rows: auto;
+  column-gap: 14px;
+  align-content: start;
+}
+.gcc-way-card { padding: 20px 20px 18px; }
+.gcc-scope-card { padding: 20px 18px; }
+.gcc-eval-card { padding: 20px; grid-template-columns: 40px minmax(0, 1fr); }
+.gcc-way-card .staffing-icon,
+.gcc-scope-card .staffing-icon,
+.gcc-eval-num { grid-column: 1; grid-row: 1; margin: 0; align-self: center; }
+.gcc-way-card h3,
+.gcc-scope-card h3,
+.gcc-eval-card h3 { grid-column: 2; grid-row: 1; align-self: center; margin: 0; }
+.gcc-way-card > p,
+.gcc-scope-card > p,
+.gcc-eval-card > p { grid-column: 1 / -1; margin-top: 12px; }
+.gcc-way-card > p { margin-bottom: 14px; }
+.gcc-way-card .gcc-way-engagement { grid-column: 1 / -1; align-self: end; }
+.gcc-way-card { grid-template-rows: auto auto 1fr; }
+.gcc-scope-card .staffing-icon { width: 42px; height: 42px; }
+.gcc-scope-card { grid-template-columns: 42px minmax(0, 1fr); }
+.gcc-scope-card h3 { font-size: 18px; }
+
+/* Location cards: tighter */
+.gcc-loc-card { padding: 18px 20px; }
+
+/* Implementation framework: 3 x 2 stage cards across the full width */
+.gcc-phases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 0;
+  padding-left: 0;
+}
+.gcc-phases::before,
+.gcc-phases::after { display: none; }
+.gcc-phase {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  border: 1px solid rgba(234, 240, 246, .14);
+  border-top: 2px solid var(--sky);
+  border-radius: 10px;
+  background: rgba(234, 240, 246, .05);
+}
+.gcc-phase:last-child { padding-bottom: 18px; }
+.gcc-phase::before { top: 20px; left: auto; right: 18px; }
+.gcc-phase .gcc-phase-name,
+main .gcc-phase-name {
+  display: block;
+  min-height: 17px;
+  margin: 0 0 6px;
+  padding: 0;
+  text-align: left;
+}
+.gcc-phase .gcc-phase-copy { grid-column: auto; padding-right: 18px; }
+.gcc-phase .gcc-phase-copy h3 { margin: 0 0 6px; font-size: 18px; }
+.gcc-phase .gcc-phase-copy p { max-width: none; font-size: 14.5px; line-height: 1.6; color: var(--on-ink-muted); }
+.gcc-roadmap-note { margin-top: 16px; }
+
+/* Decision triage cards */
+.gcc-triage-card { padding: 22px; }
+
+@media (max-width: 1000px) {
+  .gcc-phases { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-left: 0; }
+}
+@media (max-width: 640px) {
+  .gcc-phases { grid-template-columns: minmax(0, 1fr); }
+}
+/* Heading stack spacing owned by the heading gap, not stray margins (as Home) */
+main .section-heading > div > .lede:last-child,
+main .section-heading > div > h2:last-child { margin-bottom: 0; }
+main .section-heading > div > h2 { margin-bottom: 12px; }

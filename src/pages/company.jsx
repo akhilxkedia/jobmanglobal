@@ -88,10 +88,10 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />{"\n    "}
     <link rel="preconnect" href="https://fonts.googleapis.com" />{"\n    "}
     <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />{"\n    "}
-    <link href={"https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"} rel="stylesheet" />{"\n    "}
+    <link href={"https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"} rel="stylesheet" />{"\n    "}
     <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js");' }} />{"\n    "}
     <style dangerouslySetInnerHTML={{ __html: css }} />{"\n    "}
-    <link rel="stylesheet" href="footer.css%3Fv=20261116.css" />{"\n    "}
+    <link rel="stylesheet" href="footer.css%3Fv=20261206.css" />{"\n    "}
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css" />{"\n  "}
   {"\n  "}
@@ -167,9 +167,9 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
                   <p>Akhil is a Business consulting &amp; management expert with nearly two decades of experience spanning investment banking operations (JP Morgan India), human resource management, payroll, consulting, compliance, and staffing. That range across domains gave him something rare: a panoramic view of how organizations actually function — and where the seams typically tear.</p>{"\n                  "}
                   <p>In mid-2024, Akhil founded Jobman Global around a straightforward premise: companies entering or expanding in India shouldn't have to assemble a fragile coalition of five different vendors to handle HR, legal, payroll, talent, and workspace. Jobman was designed to bring these functions under one accountable relationship.</p>{"\n                  "}
                   {"\n                  "}
-                  <div style={{ margin: "20px 0 16px 0", padding: "16px 20px", background: "#f8fafc", borderLeft: "3px solid #0369a1", borderRadius: "4px" }}>{"\n                    "}
-                    <p style={{ fontWeight: "700", color: "#0f2744", marginBottom: "8px", fontSize: "0.92rem", textTransform: "uppercase", letterSpacing: "0.04em" }}>Personal Guiding Principles</p>{"\n                    "}
-                    <ol style={{ margin: "0", paddingLeft: "20px", color: "#334155", fontSize: "0.92rem", lineHeight: "1.6" }}>{"\n                      "}
+                  <div className="leader-principles">{"\n                    "}
+                    <p className="leader-principles-title">Personal Guiding Principles</p>{"\n                    "}
+                    <ol>{"\n                      "}
                       <li><em>Stop existing and start living.</em></li>{"\n                      "}
                       <li><em>Evolve and excel through continuous learning.</em></li>{"\n                      "}
                       <li><em>Aspire to reach your potential.</em></li>{"\n                    "}
@@ -184,7 +184,7 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
                   </p>{"\n                "}
                 </div>{"\n                "}
                 <figure className="leader-photo leader-photo-crop">{"\n                  "}
-                  <img className="leader-photo-top" src="team-photos/akhil-kedia.jpg" alt="Akhil Kedia, Chief Executive Officer of Jobman Global" loading="lazy" />{"\n                "}
+                  <img className="leader-photo-top" src="team-photos/akhil-kedia-portrait.jpg" alt="Akhil Kedia, Chief Executive Officer of Jobman Global" loading="lazy" />{"\n                "}
                 </figure>{"\n              "}
               </section>{"\n              "}
               </div>{"\n              "}
@@ -196,10 +196,10 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
                   </div>{"\n                  "}
                   <p>Stephan is a seasoned Swiss business strategist and enterprise leader with over 20 years of experience driving international growth, corporate transformation, and operational scaling across European mid-market enterprises and technology scale-ups. His background bridges high-level boardroom strategy with pragmatic operational execution.</p>{"\n                  "}
                   <p>Holding an MBA in Strategy and Communication and executive credentials from INSEAD, Stephan leads Jobman Global’s Europe Desk from Basel, Switzerland. He serves as the primary strategic counterpart for European CXOs — providing timezone-friendly advisory, market-entry evaluation, and direct governance alignment with Jobman's on-ground delivery teams in Bengaluru.</p>{"\n                  "}
-                  <ul className="advisory-tags" style={{ display: "flex", gap: "8px", listStyle: "none", padding: "0", margin: "16px 0" }}>{"\n                    "}
-                    <li style={{ background: "#e0f2fe", color: "#0369a1", padding: "4px 10px", borderRadius: "4px", fontSize: "0.8rem", fontWeight: "600" }}>Strategy</li>{"\n                    "}
-                    <li style={{ background: "#e0f2fe", color: "#0369a1", padding: "4px 10px", borderRadius: "4px", fontSize: "0.8rem", fontWeight: "600" }}>Growth</li>{"\n                    "}
-                    <li style={{ background: "#e0f2fe", color: "#0369a1", padding: "4px 10px", borderRadius: "4px", fontSize: "0.8rem", fontWeight: "600" }}>People Empowerment</li>{"\n                  "}
+                  <ul className="advisory-tags">{"\n                    "}
+                    <li>Strategy</li>{"\n                    "}
+                    <li>Growth</li>{"\n                    "}
+                    <li>People Empowerment</li>{"\n                  "}
                   </ul>{"\n                  "}
                   <p className="leader-linkedin">{"\n                    "}
                     <a href="https://www.linkedin.com/in/stephan-buchli-b6574a/" target="_blank" rel="noopener noreferrer" aria-label="Stephan Buchli on LinkedIn">{"\n                      "}
@@ -296,6 +296,18 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
           <div className="cxo-cta">{"\n            "}
             <p>Discuss your India plans directly with an experienced advisor.</p>{"\n            "}
             <a className="cxo-cta-btn" href="contact.html#contact"><span className="cxo-label">Speak With Our Leadership Team</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
+          </div>{"\n        "}
+        </div>{"\n      "}
+      </section>{"\n"}
+{"\n      "}
+      <section className="community section-animate" id="community">{"\n        "}
+        <div className="wrap">{"\n          "}
+          <div className="section-heading">{"\n            "}
+            <p className="eyebrow">Our Commitment to the Community</p>{"\n            "}
+            <div>{"\n              "}
+              <p className="lede">At Jobman Global, we pledge to make community support an ongoing part of our work. We believe that financial hardship should not stand in the way of a child’s education or an adult’s chance to earn a livelihood. Our focus is on supporting initiatives that make education and practical skills training more accessible to people who face those barriers.</p>{"\n              "}
+              <p className="lede">Our founder, <strong>Akhil Kedia</strong>, also serves in an unpaid capacity as <strong>Director – Growth and Relations</strong> at <a className="community-link" href="https://ckctrust.org/" target="_blank" rel="noopener noreferrer"><strong>Chaitanya Kuteer Charitable Trust</strong></a> in Kannamangala, Bengaluru. The trust supports underprivileged children’s education and provides tuitions and vocational training, helping them develop skills they can use to earn a living and grow in life.</p>{"\n            "}
+            </div>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}

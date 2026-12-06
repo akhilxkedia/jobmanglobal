@@ -98,10 +98,10 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />{"\n    "}
     <link rel="preconnect" href="https://fonts.googleapis.com" />{"\n    "}
     <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />{"\n    "}
-    <link href={"https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"} rel="stylesheet" />{"\n    "}
+    <link href={"https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"} rel="stylesheet" />{"\n    "}
     <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js");' }} />{"\n    "}
     <style dangerouslySetInnerHTML={{ __html: css }} />{"\n    "}
-    <link rel="stylesheet" href="footer.css%3Fv=20261116.css" />{"\n    "}
+    <link rel="stylesheet" href="footer.css%3Fv=20261206.css" />{"\n    "}
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css" />{"\n  "}
   {"\n  "}
@@ -119,9 +119,13 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
         <div className="hero-content">{"\n          "}
           <div>{"\n            "}
             <p className="eyebrow">India-first delivery. Global reach.</p>{"\n            "}
-            <h1 data-split="" style={{ fontFamily: "'Source Serif 4', serif", fontSize: "clamp(40px, 4.8vw, 64px)", fontWeight: "700", lineHeight: "1.15", color: "#052d4c", letterSpacing: "-0.025em", marginBottom: "22px" }}>One Partner to Enter, Operate and Grow in India</h1>{"\n            "}
-            <p className="hero-copy" style={{ maxWidth: "880px", margin: "0 0 16px", color: "#1e293b" }}>Jobman Global helps international companies establish and manage operations in India, while supporting Indian startups and established businesses with integrated people, finance, compliance and workplace solutions.</p>{"\n            "}
-            {"\n          "}
+            <h1 data-split="">One Partner to Enter, Operate and Grow in India</h1>{"\n            "}
+            <p className="hero-copy">Jobman Global helps international companies establish and manage operations in India, while supporting Indian startups and established businesses with integrated people, finance, compliance and workplace solutions.</p>{"\n            "}
+            <div className="hero-actions">
+              <a className="cta-btn" href="contact.html#contact"><span>Book a 15-Min Scoping Call</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
+              <a className="cta-link" href="#services"><span>Explore our services</span>{" "}<span aria-hidden="true">→</span></a>
+            </div>
+            <p className="hero-assurance">15-minute confidential scoping call. No generic brochures—just a clear route tailored to your stage.</p>{"\n          "}
           </div>{"\n          "}
           <div className="aflow">{"\n            "}
             <svg viewBox="0 0 900 520" focusable="false" aria-hidden="true">{"\n              "}
@@ -155,7 +159,7 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
               <circle className="tap" style={{ "--k": "9" }} cx="640" cy="470" r="4" />{"\n              "}
               <circle className="halo" cx="510" cy="260" r="54" />{"\n              "}
               <circle className="node" cx="510" cy="260" r="54" />{"\n              "}
-              <text className="node-text" x="510" y="271" textAnchor="middle">JG</text>{"\n            "}
+              <image className="node-mark" href="jobman-mark.png" x="474" y="224" width="72" height="72" />{"\n            "}
             </svg>{"\n            "}
             <a className="lbl l p1" href="talent-solutions.html#talent-solutions-overview" style={{ "--k": "0" }} title={"Explore Specialist & Executive Recruitment"}>Talent Solutions</a>{"\n            "}
             <a className="lbl l p2" href="staffing-eor.html#staffing-eor-overview" style={{ "--k": "1" }} title={"Explore HR Policies & Employment Models"}>HR Policies &amp; Manuals</a>{"\n            "}
@@ -169,12 +173,6 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
             <a className="lbl r p5" href="marketing-advisory.html#market-entry-advisory" style={{ "--k": "9" }} title="Explore Strategic India Market Advisory">Advisory</a>{"\n          "}
           </div>{"\n        "}
         </div>{"\n        "}
-        <div className="wrap hero-roadmap">
-          <div className="cxo-cta">
-            <p>15-minute confidential scoping call. No generic brochures—just a clear route tailored to your stage.</p>
-            <a className="cxo-cta-btn" href="contact.html#contact"><span>Request Your India Roadmap</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
-          </div>
-        </div>{"\n        "}
         <p className="hero-footnote">{"\n          "}
           <span>Bengaluru-based execution</span>{"\n          "}
           <span>India-wide delivery capability</span>{"\n          "}
@@ -183,7 +181,35 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
         </p>{"\n      "}
       </section>{"\n"}
 {"\n      "}
-      <section className="journey section-animate" id="india-journey" style={{ background: "#fafbfc", paddingTop: "clamp(40px, 4vw, 64px)", paddingBottom: "clamp(40px, 4vw, 64px)" }}>{"\n        "}
+      <section className="client-marquee client-proof" aria-labelledby="client-proof-label">{"\n        "}
+        <p className="client-proof-label" id="client-proof-label">Trusted by</p>
+        <div className="client-marquee-window">{"\n          "}
+          <div className="client-marquee-track">{"\n            "}
+            <div className="client-logo-set">{"\n              "}
+              <span className="client-logo-item clean-bg"><img src="client-logos/finemake.png" alt="Finemake" /></span>{"\n              "}
+              <span className="client-logo-item clean-bg"><img src="client-logos/fresenius-kabi.png" alt="Fresenius Kabi" /></span>{"\n              "}
+              <span className="client-logo-item clean-bg"><img src="client-logos/mai.png" alt="Mai" /></span>{"\n              "}
+              <span className="client-logo-item clean-bg"><img src="client-logos/kalp-studio.png" alt="Kalp Studio" /></span>{"\n              "}
+              <span className="client-logo-item clean-bg"><img src="client-logos/ficus-pax.png" alt="Ficus Pax" /></span>{"\n              "}
+              <span className="client-logo-item"><img src="client-logos/spectronic-plating.png" alt="Spectronic Plating" /></span>{"\n              "}
+              <span className="client-logo-item metaspace"><img src="client-logos/metaspace.png" alt="Metaspace" /></span>{"\n              "}
+              <span className="client-logo-item"><img src="client-logos/odessa.png" alt="Odessa" /></span>{"\n            "}
+            </div>{"\n            "}
+            <div className="client-logo-set" aria-hidden="true">{"\n              "}
+              <span className="client-logo-item clean-bg"><img src="client-logos/finemake.png" alt="" /></span>{"\n              "}
+              <span className="client-logo-item clean-bg"><img src="client-logos/fresenius-kabi.png" alt="" /></span>{"\n              "}
+              <span className="client-logo-item clean-bg"><img src="client-logos/mai.png" alt="" /></span>{"\n              "}
+              <span className="client-logo-item clean-bg"><img src="client-logos/kalp-studio.png" alt="" /></span>{"\n              "}
+              <span className="client-logo-item clean-bg"><img src="client-logos/ficus-pax.png" alt="" /></span>{"\n              "}
+              <span className="client-logo-item"><img src="client-logos/spectronic-plating.png" alt="" /></span>{"\n              "}
+              <span className="client-logo-item metaspace"><img src="client-logos/metaspace.png" alt="" /></span>{"\n              "}
+              <span className="client-logo-item"><img src="client-logos/odessa.png" alt="" /></span>{"\n            "}
+            </div>{"\n          "}
+          </div>{"\n        "}
+        </div>{"\n      "}
+      </section>{"\n"}
+{"\n"}
+      <section className="journey section-animate section-compact" id="india-journey">{"\n        "}
         <div className="wrap">{"\n          "}
           <div className="section-heading">{"\n            "}
             <p className="eyebrow">Where are you in your India journey?</p>{"\n            "}
@@ -309,9 +335,9 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{"\n                  "}
                   <circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="0.8" />{"\n                "}
                 </svg>{"\n                "}
-                <h3>Seamless EOR-to-Entity Transition</h3>{"\n              "}
+                <h3>Technology-enabled</h3>{"\n              "}
               </div>{"\n              "}
-              <p>Launch fast via Employer of Record, then migrate your team into a wholly owned Indian subsidiary with zero contract or payroll disruption when you scale.</p>{"\n            "}
+              <p>Track your services, workflows and agreed service levels (SLAs) in one place. See what’s on track, what’s due next and where action is needed, without chasing updates across teams.</p>{"\n            "}
             </span>{"\n            "}
             <span className="spot spot-dark">{"\n              "}
               <div className="why-head">{"\n                "}
@@ -353,7 +379,7 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
         </div>{"\n      "}
       </section>{"\n"}
 {"\n      "}
-      <section className="engagement section-animate" id="engagement" style={{ background: "#fafbfc", paddingTop: "clamp(40px, 4vw, 64px)", paddingBottom: "clamp(40px, 4vw, 64px)" }}>{"\n        "}
+      <section className="engagement section-animate section-compact" id="engagement">{"\n        "}
         <div className="wrap">{"\n          "}
           <div className="engagement-intro">
             <div className="section-heading">{"\n            "}
@@ -405,7 +431,7 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
       <div className="wrap">
         <hr className="engagement-divider roadmap-divider" />
       </div>
-      <section className="engagement section-animate" style={{ background: "#fafbfc", paddingTop: "clamp(40px, 4vw, 64px)", paddingBottom: "clamp(40px, 4vw, 64px)" }}>{"\n        "}
+      <section className="engagement section-animate section-compact">{"\n        "}
         <div className="wrap">{"\n          "}
           <div className="section-heading">{"\n            "}
             <p className="eyebrow">Flexible engagement models</p>{"\n            "}
@@ -416,11 +442,11 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
           </div>{"\n"}
 {"\n          "}
           <div className="engagement-grid">{"\n            "}
-            <article className="spot" style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "8px", padding: "22px", boxShadow: "0 4px 14px rgba(5,45,76,0.05)" }}><span className="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg></span><h3 style={{ color: "#052d4c", fontSize: "18px", fontWeight: "700" }}>Project-Based Engagement</h3><p style={{ color: "#334155", fontSize: "14px", lineHeight: "1.6" }}>Fixed scope, timeline, and deliverables. Ideal when you need a defined outcome without committing to an ongoing relationship — a way to move forward even while your longer-term plans are still taking shape.</p><p style={{ color: "#052d4c", fontSize: "13.5px" }}><strong style={{ color: "#052d4c" }}>Best for:</strong>{" one-off needs, pilots, or testing a function before scaling it."}</p></article>{"\n            "}
-            <article className="spot" style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "8px", padding: "22px", boxShadow: "0 4px 14px rgba(5,45,76,0.05)" }}><span className="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="7" r="3" /><circle cx="17" cy="9" r="2.4" /><path d="M3 21v-1.5C3 16.5 5.7 15 9 15s6 1.5 6 4.5V21" /><path d="M15.2 15.3c2.4.2 4.3 1.6 4.3 4.2V21" /></svg></span><h3 style={{ color: "#052d4c", fontSize: "18px", fontWeight: "700" }}>Dedicated Team</h3><p style={{ color: "#334155", fontSize: "14px", lineHeight: "1.6" }}>Full-time resources assigned exclusively to your account. They learn your business, follow your SOPs, and report to you directly — functioning as an extension of your own team, not a shared vendor resource.</p><p style={{ color: "#052d4c", fontSize: "13.5px" }}><strong style={{ color: "#052d4c" }}>Best for:</strong>{" sustained workloads that need continuity and deep familiarity with your operations."}</p></article>{"\n            "}
-            <article className="spot" style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "8px", padding: "22px", boxShadow: "0 4px 14px rgba(5,45,76,0.05)" }}><span className="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v18M6 7h12" /><path d="M6 7l-3 6a3 3 0 0 0 6 0l-3-6zM18 7l-3 6a3 3 0 0 0 6 0l-3-6z" /></svg></span><h3 style={{ color: "#052d4c", fontSize: "18px", fontWeight: "700" }}>Hybrid Model</h3><p style={{ color: "#334155", fontSize: "14px", lineHeight: "1.6" }}>Strategic oversight stays with you; execution is handled by our team. Combine multiple services under one shared delivery structure, keeping decision-making in-house while we carry the operational load.</p><p style={{ color: "#052d4c", fontSize: "13.5px" }}><strong style={{ color: "#052d4c" }}>Best for:</strong>{" companies that want control over direction without building out full execution capacity."}</p></article>{"\n            "}
-            <article className="spot" style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "8px", padding: "22px", boxShadow: "0 4px 14px rgba(5,45,76,0.05)" }}><span className="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="8" height="17" /><rect x="13" y="10" width="8" height="11" /><path d="M6 8h2M6 12h2M6 16h2M16 14h2M16 18h2" /></svg></span><h3 style={{ color: "#052d4c", fontSize: "18px", fontWeight: "700" }}>On-Site Support</h3><p style={{ color: "#334155", fontSize: "14px", lineHeight: "1.6" }}>Our professionals work from your premises as an embedded part of your team — fully integrated with your culture, systems, and day-to-day processes, not just your org chart.</p><p style={{ color: "#052d4c", fontSize: "13.5px" }}><strong style={{ color: "#052d4c" }}>Best for:</strong>{" functions that depend on physical presence or close, in-person collaboration."}</p></article>{"\n            "}
-            <article className="spot" style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "8px", padding: "22px", boxShadow: "0 4px 14px rgba(5,45,76,0.05)" }}><span className="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.5 3.8 5.7 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.7-3.8-9S9.5 5.5 12 3z" /></svg></span><h3 style={{ color: "#052d4c", fontSize: "18px", fontWeight: "700" }}>Remote Delivery</h3><p style={{ color: "#334155", fontSize: "14px", lineHeight: "1.6" }}>Delivered through our in-house experts and a vetted network of specialist partners, coordinated within one structured ecosystem — full capability, without requiring anyone to be in the room.</p><p style={{ color: "#052d4c", fontSize: "13.5px" }}><strong style={{ color: "#052d4c" }}>Best for:</strong>{" functions where output matters more than location, and you want access to specialist expertise without vendor overhead."}</p></article>{"\n          "}
+            <article className="spot model-card"><span className="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg></span><h3>Project-Based Engagement</h3><p>Fixed scope, timeline, and deliverables. Ideal when you need a defined outcome without committing to an ongoing relationship — a way to move forward even while your longer-term plans are still taking shape.</p><p className="model-best-for"><strong>Best for:</strong>{" one-off needs, pilots, or testing a function before scaling it."}</p></article>{"\n            "}
+            <article className="spot model-card"><span className="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="7" r="3" /><circle cx="17" cy="9" r="2.4" /><path d="M3 21v-1.5C3 16.5 5.7 15 9 15s6 1.5 6 4.5V21" /><path d="M15.2 15.3c2.4.2 4.3 1.6 4.3 4.2V21" /></svg></span><h3>Dedicated Team</h3><p>Full-time resources assigned exclusively to your account. They learn your business, follow your SOPs, and report to you directly — functioning as an extension of your own team, not a shared vendor resource.</p><p className="model-best-for"><strong>Best for:</strong>{" sustained workloads that need continuity and deep familiarity with your operations."}</p></article>{"\n            "}
+            <article className="spot model-card"><span className="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v18M6 7h12" /><path d="M6 7l-3 6a3 3 0 0 0 6 0l-3-6zM18 7l-3 6a3 3 0 0 0 6 0l-3-6z" /></svg></span><h3>Hybrid Model</h3><p>Strategic oversight stays with you; execution is handled by our team. Combine multiple services under one shared delivery structure, keeping decision-making in-house while we carry the operational load.</p><p className="model-best-for"><strong>Best for:</strong>{" companies that want control over direction without building out full execution capacity."}</p></article>{"\n            "}
+            <article className="spot model-card"><span className="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="8" height="17" /><rect x="13" y="10" width="8" height="11" /><path d="M6 8h2M6 12h2M6 16h2M16 14h2M16 18h2" /></svg></span><h3>On-Site Support</h3><p>Our professionals work from your premises as an embedded part of your team — fully integrated with your culture, systems, and day-to-day processes, not just your org chart.</p><p className="model-best-for"><strong>Best for:</strong>{" functions that depend on physical presence or close, in-person collaboration."}</p></article>{"\n            "}
+            <article className="spot model-card"><span className="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.5 3.8 5.7 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.7-3.8-9S9.5 5.5 12 3z" /></svg></span><h3>Remote Delivery</h3><p>Delivered through our in-house experts and a vetted network of specialist partners, coordinated within one structured ecosystem — full capability, without requiring anyone to be in the room.</p><p className="model-best-for"><strong>Best for:</strong>{" functions where output matters more than location, and you want access to specialist expertise without vendor overhead."}</p></article>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}
@@ -487,32 +513,6 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
         </div>{"\n      "}
       </section>{"\n"}
 {"\n      "}
-      <section className="client-marquee" aria-label="Clients">{"\n        "}
-        <div className="client-marquee-window">{"\n          "}
-          <div className="client-marquee-track">{"\n            "}
-            <div className="client-logo-set">{"\n              "}
-              <span className="client-logo-item clean-bg"><img src="client-logos/finemake.png" alt="Finemake" /></span>{"\n              "}
-              <span className="client-logo-item clean-bg"><img src="client-logos/fresenius-kabi.png" alt="Fresenius Kabi" /></span>{"\n              "}
-              <span className="client-logo-item clean-bg"><img src="client-logos/mai.png" alt="Mai" /></span>{"\n              "}
-              <span className="client-logo-item clean-bg"><img src="client-logos/kalp-studio.png" alt="Kalp Studio" /></span>{"\n              "}
-              <span className="client-logo-item clean-bg"><img src="client-logos/ficus-pax.png" alt="Ficus Pax" /></span>{"\n              "}
-              <span className="client-logo-item"><img src="client-logos/spectronic-plating.png" alt="Spectronic Plating" /></span>{"\n              "}
-              <span className="client-logo-item metaspace"><img src="client-logos/metaspace.png" alt="Metaspace" /></span>{"\n              "}
-              <span className="client-logo-item"><img src="client-logos/odessa.png" alt="Odessa" /></span>{"\n            "}
-            </div>{"\n            "}
-            <div className="client-logo-set" aria-hidden="true">{"\n              "}
-              <span className="client-logo-item clean-bg"><img src="client-logos/finemake.png" alt="" /></span>{"\n              "}
-              <span className="client-logo-item clean-bg"><img src="client-logos/fresenius-kabi.png" alt="" /></span>{"\n              "}
-              <span className="client-logo-item clean-bg"><img src="client-logos/mai.png" alt="" /></span>{"\n              "}
-              <span className="client-logo-item clean-bg"><img src="client-logos/kalp-studio.png" alt="" /></span>{"\n              "}
-              <span className="client-logo-item clean-bg"><img src="client-logos/ficus-pax.png" alt="" /></span>{"\n              "}
-              <span className="client-logo-item"><img src="client-logos/spectronic-plating.png" alt="" /></span>{"\n              "}
-              <span className="client-logo-item metaspace"><img src="client-logos/metaspace.png" alt="" /></span>{"\n              "}
-              <span className="client-logo-item"><img src="client-logos/odessa.png" alt="" /></span>{"\n            "}
-            </div>{"\n          "}
-          </div>{"\n        "}
-        </div>{"\n      "}
-      </section>{"\n"}
 {"\n    "}
     </main>{"\n    "}
     <SiteFooter indiaEmailHref="https://jg.aryanservices.com/cdn-cgi/l/email-protection#a3cacdc5cce3c9ccc1cec2cdc4cfccc1c2cf8dc0ccce" indiaEmailCode="157c7b737a557f7a7778747b72797a7774793b767a78" />{"\n"}

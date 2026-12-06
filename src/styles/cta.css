@@ -7,7 +7,7 @@
   padding: clamp(22px, 2.6vw, 32px) clamp(22px, 3vw, 36px);
   border: 1px solid rgba(90, 159, 212, .28);
   border-radius: 10px;
-  background: linear-gradient(135deg, #0a4474 0%, #052d4c 60%, #041f36 100%);
+  background: linear-gradient(135deg, #0a4474 0%, var(--ink) 60%, var(--ink-deep) 100%);
   box-shadow: 0 14px 34px rgba(5, 45, 76, .18);
   position: relative;
   overflow: hidden;
@@ -18,7 +18,7 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: 4px;
-  background: linear-gradient(180deg, #8ec5ef, #1e74b2);
+  background: linear-gradient(180deg, var(--sky), var(--vermilion));
 }
 
 .cxo-cta p {
@@ -28,7 +28,11 @@
   letter-spacing: -.01em;
 }
 
-.cxo-cta-btn {
+/* ---- Primary call-to-action button ----
+   One look for every primary action on the site (banner CTAs, hero CTA,
+   header CTA in footer.css). Colour comes from --action in tokens.css. */
+.cxo-cta-btn,
+.cta-btn {
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -37,34 +41,78 @@
   min-height: 52px;
   max-width: 100%;
   padding: 10px 26px;
-  border: 1px solid rgba(255, 255, 255, .85);
-  border-radius: 4px;
-  background: #fff;
-  color: #052d4c;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--action);
+  color: var(--action-text);
   font: 700 15px/1.4 var(--body);
   text-align: center;
   text-decoration: none;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .22);
+  box-shadow: var(--shadow-cta);
+  transition: background .25s var(--ease), transform .2s var(--ease);
 }
 
 .cxo-cta-btn:hover,
-.cxo-cta-btn:focus-visible {
-  background: #e8f1f9;
-  color: #052d4c;
+.cxo-cta-btn:focus-visible,
+.cta-btn:hover,
+.cta-btn:focus-visible {
+  background: var(--action-hover);
+  color: var(--action-text);
+  transform: translateY(-1px);
 }
 
-.cxo-cta-btn:focus-visible {
-  outline: 2px solid #8ec5ef;
+.cxo-cta-btn:focus-visible,
+.cta-btn:focus-visible {
+  outline: 2px solid var(--sky);
   outline-offset: 3px;
 }
 
-.cxo-cta-btn .cxo-arrow {
-  color: #1e74b2;
+.cxo-cta-btn .cxo-arrow,
+.cta-btn .cxo-arrow {
+  color: inherit;
   font-size: 18px;
   line-height: 1;
+  transition: transform .25s var(--ease);
+}
+.cxo-cta-btn:hover .cxo-arrow,
+.cta-btn:hover .cxo-arrow { transform: translateX(3px); }
+
+/* ---- Secondary text link that sits beside a primary CTA ---- */
+.cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  color: var(--ink);
+  font: 600 15px/1.4 var(--body);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.cta-link:hover,
+.cta-link:focus-visible { color: var(--vermilion); }
+.cta-link span[aria-hidden] { transition: transform .25s var(--ease); }
+.cta-link:hover span[aria-hidden] { transform: translateX(3px); }
+
+/* ---- Primary + secondary pair inside a section heading ---- */
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin: 28px 0 0;
+}
+/* Secondary link on dark (.lit) sections */
+.lit .cta-link { color: var(--on-ink); }
+.lit .cta-link:hover,
+.lit .cta-link:focus-visible { color: var(--sky); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cxo-cta-btn, .cta-btn, .cxo-arrow, .cta-link span { transition: none; }
+  .cxo-cta-btn:hover, .cta-btn:hover { transform: none; }
 }
 
 @media (max-width: 680px) {
+  .cta-actions .cta-btn { flex: 1 1 100%; justify-content: center; }
   .cxo-cta {
     flex-direction: column;
     align-items: stretch;
