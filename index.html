@@ -314,49 +314,100 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
     <script>document.documentElement.classList.add("js");</script>
-    <style>
-/* ============================================================
-   JOBMAN GLOBAL — v2
-   Palette : Ink (deep charcoal-green) · Bone (warm paper) · Sand
-   Accent  : Vermilion
-   Type    : Fraunces (display serif) · IBM Plex Sans · IBM Plex Mono
+    <style>/* ============================================================
+   JOBMAN GLOBAL — SHARED DESIGN TOKENS
+   Single source of truth for colour, type, spacing and motion.
+   Injected ahead of every page stylesheet by scripts/build.mjs.
    ============================================================ */
 
 :root {
+  /* ---- Brand surfaces (navy "ink" + light "bone") ---- */
   --ink:        #052d4c;
   --ink-raise:  #073e66;
   --ink-line:   #0a5289;
+  --ink-deep:   #041f36;
   --bone:       #fafbfc;
   --bone-warm:  #f0f3f6;
   --sand:       #e8f1f9;
+  --white:      #ffffff;
 
+  /* ---- Brand blues (legacy names kept for compatibility) ---- */
   --vermilion:      #1e74b2;
   --vermilion-deep: #0a5289;
   --vermilion-text: #073e66;
   --flame:          #5a9fd4;
+  --sky:            #8ec5ef;
 
-  --on-bone:       #232b33;
-  --on-bone-muted: #5c6773;
-  --on-ink:        #eaf0f6;
-  --on-ink-muted:  #c9d6e2;
+  /* ---- Action colour: reserved for primary calls to action ONLY ----
+     #c8411a on white text = 4.9:1 (WCAG AA for normal text). */
+  --action:        #c8411a;
+  --action-hover:  #a8350f;
+  --action-text:   #ffffff;
 
-  --hair:      rgba(5, 45, 76, .14);
-  --hair-soft: rgba(5, 45, 76, .08);
-  --hair-ink:  rgba(234, 240, 246, .16);
+  /* ---- Text ---- */
+  --on-bone:        #232b33;
+  --on-bone-strong: #1e293b;
+  --on-bone-body:   #334155;
+  --on-bone-soft:   #475569;
+  --on-bone-muted:  #5c6773;
+  --on-ink:         #eaf0f6;
+  --on-ink-muted:   #c9d6e2;
 
+  /* ---- Lines ---- */
+  --hair:        rgba(5, 45, 76, .14);
+  --hair-soft:   rgba(5, 45, 76, .08);
+  --hair-ink:    rgba(234, 240, 246, .16);
+  --line-card:   #cbd5e1;
+  --line-subtle: #e2e8f0;
+
+  /* ---- Type families ---- */
   --display: "Source Serif 4", Georgia, "Times New Roman", serif;
   --body: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
+  /* ---- Type scale (use these for new work) ---- */
+  --fs-label: 11.5px;                       /* mono eyebrows / labels */
+  --fs-sm:    14px;                         /* captions, card meta */
+  --fs-base:  16px;                         /* body */
+  --fs-lead:  18px;                         /* intro / lede */
+  --fs-h4:    19px;                         /* card titles */
+  --fs-h3:    clamp(20px, 1.7vw, 24px);
+  --fs-h2:    clamp(30px, 3.2vw, 44px);
+  --fs-h1:    clamp(38px, 4.6vw, 62px);
+
+  /* ---- Layout ---- */
   --gut: clamp(14px, 3.52vw, 42px);
   --sec: clamp(28px, 3.5vw, 50px);
+  --sec-compact: clamp(40px, 4vw, 64px);
+  --sec-tight: clamp(32px, 3.4vw, 48px);    /* home page section rhythm */
+  --head-gap: clamp(20px, 2.1vw, 30px);     /* section heading -> content */
+  --header-h: 79px;                         /* fixed site header height */
   --wrap: 1280px;
 
+  /* ---- Shape & depth ---- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --shadow-card: 0 4px 14px rgba(5, 45, 76, .05);
+  --shadow-lift: 0 14px 30px rgba(5, 45, 76, .10);
+  --shadow-cta:  0 8px 22px rgba(0, 0, 0, .22);
+
+  /* ---- Motion ---- */
   --ease: cubic-bezier(.2, .7, .3, 1);
   --out:  cubic-bezier(.16, 1, .3, 1);
 }
+
+
+/* ============================================================
+   JOBMAN GLOBAL — v2
+   Palette : Ink (navy) · Bone (light paper) · Sand · Action (CTA only)
+   Type    : Source Serif 4 · IBM Plex Sans · IBM Plex Mono
+   Tokens  : see tokens.css
+   ============================================================ */
+
+/* Design tokens live in tokens.css (shared by every page). */
 
 * { box-sizing: border-box; }
 
@@ -519,7 +570,7 @@ h3 {
   padding: 6px 10px;
   border-radius: 4px;
   background: #eaf5f8;
-  color: #052d4c;
+  color: var(--ink);
   font-family: var(--mono);
   font-size: 12.5px;
   font-weight: 700;
@@ -534,7 +585,7 @@ h3 {
   width: 26px;
   height: 1px;
   margin-top: .62em;
-  background: #1e74b2;
+  background: var(--vermilion);
   transform-origin: left;
   animation: ruleIn 1s var(--out) both;
 }
@@ -555,25 +606,32 @@ h3 {
 }
 
 section { position: relative; }
-section:not(.hero) { padding-block: var(--sec); }
+/* One vertical rhythm for every home-page section */
+section:not(.hero) { padding-block: var(--sec-tight); }
+section.section-compact { background: var(--bone); }
+/* Back-to-back sections on the same background: don't stack two paddings */
+section.services + section.why { padding-top: 0; }
 
 .section-heading {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
+  gap: 12px;
   align-items: center;
-  margin-bottom: clamp(21px, 2.96vw, 38px);
+  margin-bottom: var(--head-gap);
 }
 
 .section-heading .eyebrow { margin-bottom: 0; }
 .section-heading h2,
 .section-heading .lede { width: 100%; max-width: none; }
 .section-heading h2:last-child { margin-bottom: 0; }
-.services .section-heading { margin-bottom: clamp(12px, 1.5vw, 20px); }
-.problem .section-heading,
-.engagement .section-heading { margin-bottom: clamp(12px, 1.5vw, 20px); }
-.engagement .section-heading h2 { margin-bottom: 12px; color: #052d4c; }
-.engagement .section-heading .lede { color: #1e293b; }
+/* Heading stack spacing is owned by the grid gap, not stray margins */
+.section-heading > h2,
+.section-heading > .lede { margin-block: 0; }
+.section-heading > div > h2 { margin-bottom: 12px; }
+.section-heading > div > h2:last-child,
+.section-heading > div > .lede { margin-bottom: 0; }
+.engagement .section-heading h2 { color: var(--ink); }
+.engagement .section-heading .lede { color: var(--on-bone-strong); }
 
 /* slow drifting glow on the dark sections */
 .lit::before {
@@ -622,8 +680,8 @@ section:not(.hero) { padding-block: var(--sec); }
 }
 .button:hover::before { transform: translateY(0); }
 
-.button.primary { background: var(--vermilion-deep); color: #fff; }
-.button.primary::before { background: var(--ink); }
+.button.primary { background: var(--action); color: var(--action-text); }
+.button.primary::before { background: var(--action-hover); }
 
 .button.secondary { border-color: var(--hair); color: var(--on-bone); }
 .button.secondary::before { background: var(--ink); }
@@ -883,7 +941,7 @@ section:not(.hero) { padding-block: var(--sec); }
 
 .hero {
   position: relative;
-  padding: clamp(140px, 14vh, 175px) 0 0;
+  padding: calc(var(--header-h) + clamp(28px, 3.2vw, 48px)) 0 0;
   overflow: hidden;
   background: var(--bone);
 }
@@ -935,18 +993,19 @@ section:not(.hero) { padding-block: var(--sec); }
 
 .hero h1 {
   max-width: 26ch;
-  font-family: "Source Serif 4", serif;
-  font-size: clamp(38px, 4.6vw, 62px) !important;
-  font-weight: 700 !important;
-  line-height: 1.15 !important;
-  letter-spacing: -0.025em !important;
-  color: #052d4c !important;
-  margin-bottom: 22px !important;
+  margin: 0 0 22px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: var(--fs-h1);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
 }
 
 .hero-copy {
-  max-width: 52ch;
-  color: var(--on-bone-muted);
+  max-width: 54ch;
+  margin: 0;
+  color: var(--on-bone-strong);
 }
 
 .lede,
@@ -957,16 +1016,34 @@ section:not(.hero) { padding-block: var(--sec); }
   line-height: 1.6;
 }
 
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; }
-
-.hero-roadmap {
-  position: relative;
-  z-index: 2;
-  margin-bottom: 16px;
+/* Hero call to action: primary button + secondary link + reassurance line */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin: 30px 0 0;
 }
-.hero-roadmap .cxo-cta {
-  margin-top: 16px;
-  padding-block: 18px;
+.hero-assurance {
+  position: relative;
+  max-width: 54ch;
+  margin: 14px 0 0;
+  padding-left: 24px;
+  color: var(--on-bone-muted);
+  font-family: var(--body);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}
+.hero-assurance::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: .3em;
+  width: 13px;
+  height: 7px;
+  border-left: 2px solid var(--vermilion);
+  border-bottom: 2px solid var(--vermilion);
+  transform: rotate(-45deg);
 }
 .hero-footnote {
   position: relative;
@@ -978,6 +1055,7 @@ section:not(.hero) { padding-block: var(--sec); }
   gap: 8px 0;
   max-width: var(--wrap);
   margin: 0 auto;
+  margin-top: clamp(28px, 3vw, 44px);
   padding: 14px var(--gut) 18px;
   border-top: 1px solid var(--hair);
   color: var(--ink);
@@ -1167,7 +1245,7 @@ section:not(.hero) { padding-block: var(--sec); }
   animation: spin 48s linear infinite;
 }
 .aflow .ring.rev { animation-duration: 70s; animation-direction: reverse; }
-.aflow .node { fill: var(--ink); }
+.aflow .node { fill: var(--white); stroke: var(--ink); stroke-width: 2.5; filter: drop-shadow(0 6px 14px rgba(5, 45, 76, .18)); }
 .aflow .halo {
   fill: none;
   stroke: var(--vermilion);
@@ -1181,7 +1259,6 @@ section:not(.hero) { padding-block: var(--sec); }
   0% { opacity: .5; transform: scale(1); }
   70%, 100% { opacity: 0; transform: scale(1.8); }
 }
-.aflow .node-text { font-family: var(--body); font-size: 28px; font-weight: 700; fill: var(--bone); }
 .aflow .lbl {
   position: absolute;
   transform: translateY(-50%);
@@ -1212,7 +1289,7 @@ section:not(.hero) { padding-block: var(--sec); }
 .aflow .lbl.r { left: 73.3333%; text-align: left; transform: translateY(-50%) translateX(10px); }
 .hero.in-view .aflow .lbl.r { transform: translateY(-50%) translateX(0); }
 .aflow a.lbl:hover {
-  color: var(--vermilion, #1e74b2);
+  color: var(--vermilion, var(--vermilion));
   text-shadow: 0 0 1px rgba(30, 116, 178, 0.4);
 }
 .aflow a.lbl.l:hover { transform: translateY(-50%) translateX(-5px); }
@@ -1967,6 +2044,42 @@ section:not(.hero) { padding-block: var(--sec); }
 .engagement-grid h3 { font-size: 19px; }
 .engagement-grid p { margin-bottom: 0; color: var(--on-bone-muted); font-size: 15px; }
 
+/* Engagement model cards (home) */
+.engagement-grid:has(.model-card) { align-items: stretch; }
+.engagement-grid .model-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border: 1px solid var(--line-card);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+.engagement-grid .model-card h3 { color: var(--ink); font-size: 18px; font-weight: 700; }
+.engagement-grid .model-card p { color: var(--on-bone-body); font-size: var(--fs-sm); line-height: 1.6; }
+.engagement-grid .model-card .model-best-for {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-subtle);
+  color: var(--ink);
+  font-size: 13.5px;
+}
+.engagement-grid .model-card > p:not(.model-best-for) { margin-bottom: 10px; }
+@media (max-width: 680px) {
+  /* icon beside the title instead of above it */
+  .engagement-grid .model-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: center;
+    padding: 18px;
+  }
+  .engagement-grid .model-card .engagement-icon { width: 44px; height: 44px; margin-bottom: 0; }
+  .engagement-grid .model-card h3 { margin: 0; }
+  .engagement-grid .model-card > p { grid-column: 1 / -1; }
+  .engagement-grid .model-card > p:first-of-type { margin-top: 12px; }
+}
+
 /* ============================================================
    INDIA JOURNEY — three audience cards (home)
    ============================================================ */
@@ -1984,20 +2097,20 @@ section:not(.hero) { padding-block: var(--sec); }
   flex-direction: column;
   padding: 26px 24px 28px;
   background: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-top: 3px solid #052d4c;
+  border: 1px solid var(--line-card);
+  border-top: 3px solid var(--ink);
   border-radius: 8px;
   box-shadow: 0 4px 14px rgba(5, 45, 76, 0.05);
   transition: transform .55s var(--out), border-color .4s var(--ease), box-shadow .4s var(--ease);
 }
-.journey-grid article:hover { transform: translateY(-6px); border-top-color: #d84315; box-shadow: 0 14px 30px rgba(5, 45, 76, 0.10); }
-.journey-grid h3 { margin: 0 0 6px; color: #052d4c; font-size: 20px; font-weight: 700; line-height: 1.25; }
-.journey-grid p { margin: 0; color: #475569; font-family: var(--body); font-size: 15px; line-height: 1.65; }
+.journey-grid article:hover { transform: translateY(-6px); border-top-color: var(--vermilion); box-shadow: 0 14px 30px rgba(5, 45, 76, 0.10); }
+.journey-grid h3 { margin: 0 0 6px; color: var(--ink); font-size: 20px; font-weight: 700; line-height: 1.25; }
+.journey-grid p { margin: 0; color: var(--on-bone-soft); font-family: var(--body); font-size: 15px; line-height: 1.65; }
 .journey-link {
   align-self: flex-start;
   margin-top: auto;
   padding-top: 16px;
-  color: #052d4c;
+  color: var(--ink);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: .2em;
@@ -2009,13 +2122,13 @@ section:not(.hero) { padding-block: var(--sec); }
   margin-top: 28px;
   padding: 22px 26px;
   background: #ffffff;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--line-card);
   border-radius: 8px;
   box-shadow: 0 4px 14px rgba(5, 45, 76, 0.05);
 }
-.journey-note::before { content: ""; border-radius: 2px; background: linear-gradient(180deg, #052d4c, #1e74b2); }
-.journey-note p { margin: 0; color: #1e293b; font-size: 16.5px; line-height: 1.7; font-weight: 450; }
-.journey-note p strong { color: #052d4c; font-weight: 700; }
+.journey-note::before { content: ""; border-radius: 2px; background: linear-gradient(180deg, var(--ink), var(--vermilion)); }
+.journey-note p { margin: 0; color: var(--on-bone-strong); font-size: 16.5px; line-height: 1.7; font-weight: 450; }
+.journey-note p strong { color: var(--ink); font-weight: 700; }
 
 /* ============================================================
    VALUE PILLARS — navy cards on the light engagement section
@@ -2035,7 +2148,7 @@ section:not(.hero) { padding-block: var(--sec); }
   padding: 26px 24px 28px;
   border-radius: 10px;
   border: 1px solid rgba(90, 159, 212, .28);
-  background: linear-gradient(160deg, #0a4474 0%, #052d4c 58%, #041f36 100%);
+  background: linear-gradient(160deg, #0a4474 0%, var(--ink) 58%, var(--ink-deep) 100%);
   color: var(--on-ink);
   box-shadow: 0 14px 34px rgba(5, 45, 76, .18);
   overflow: hidden;
@@ -2046,7 +2159,7 @@ section:not(.hero) { padding-block: var(--sec); }
   position: absolute;
   left: 0; right: 0; top: 0;
   height: 3px;
-  background: linear-gradient(90deg, #ff5722, #5a9fd4);
+  background: linear-gradient(90deg, var(--vermilion), var(--flame));
 }
 .pillar-card:hover { transform: translateY(-6px); border-color: rgba(90, 159, 212, .6); box-shadow: 0 22px 44px rgba(5, 45, 76, .28); }
 .pillar-icon {
@@ -2057,7 +2170,7 @@ section:not(.hero) { padding-block: var(--sec); }
   border-radius: 8px;
   background: rgba(255, 255, 255, .08);
   border: 1px solid rgba(255, 255, 255, .14);
-  color: #8ec5ef;
+  color: var(--sky);
   transition: background .35s var(--ease), color .35s var(--ease), transform .5s var(--out);
 }
 .pillar-icon svg { width: 22px; height: 22px; }
@@ -2079,20 +2192,20 @@ section:not(.hero) { padding-block: var(--sec); }
   flex-direction: column;
   padding: 0;
   background: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-top: 3px solid #052d4c;
+  border: 1px solid var(--line-card);
+  border-top: 3px solid var(--ink);
   border-radius: 8px;
   box-shadow: 0 4px 14px rgba(5, 45, 76, 0.05);
   overflow: hidden;
   transition: transform .55s var(--out), border-color .4s var(--ease), box-shadow .4s var(--ease);
 }
-.cxo-group:hover { transform: translateY(-6px); border-top-color: #d84315; box-shadow: 0 14px 30px rgba(5, 45, 76, 0.10); }
+.cxo-group:hover { transform: translateY(-6px); border-top-color: var(--vermilion); box-shadow: 0 14px 30px rgba(5, 45, 76, 0.10); }
 .cxo-group-head {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 20px 22px 18px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--line-subtle);
   background: #f8fafc;
 }
 .cxo-group-step {
@@ -2102,13 +2215,13 @@ section:not(.hero) { padding-block: var(--sec); }
   width: 32px;
   height: 32px;
   border-radius: 6px;
-  background: #052d4c;
+  background: var(--ink);
   color: #ffffff;
   font-family: var(--mono);
   font-size: 13px;
   font-weight: 700;
 }
-.cxo-group-head h3 { margin: 0; color: #052d4c; font-family: var(--display); font-size: 18.5px; font-weight: 700; line-height: 1.25; }
+.cxo-group-head h3 { margin: 0; color: var(--ink); font-family: var(--display); font-size: 18.5px; font-weight: 700; line-height: 1.25; }
 .cxo-questions {
   margin: 0;
   padding: 6px 22px 14px;
@@ -2119,7 +2232,7 @@ section:not(.hero) { padding-block: var(--sec); }
   position: relative;
   padding: 14px 0 14px 46px;
   border-bottom: 1px solid #eef2f6;
-  color: #1e293b;
+  color: var(--on-bone-strong);
   font-family: var(--display);
   font-size: 16px;
   font-weight: 500;
@@ -2132,7 +2245,7 @@ section:not(.hero) { padding-block: var(--sec); }
   position: absolute;
   left: 0;
   top: 16px;
-  color: #d84315;
+  color: var(--vermilion);
   font-family: var(--mono);
   font-size: 11.5px;
   font-weight: 700;
@@ -2141,10 +2254,10 @@ section:not(.hero) { padding-block: var(--sec); }
 .cxo-closing {
   margin: clamp(24px, 2.6vw, 32px) 0 0;
   padding: 18px 22px;
-  border-left: 4px solid #1e74b2;
+  border-left: 4px solid var(--vermilion);
   background: #ffffff;
   border-radius: 0 8px 8px 0;
-  color: #052d4c;
+  color: var(--ink);
   font-family: var(--display);
   font-size: 18px;
   font-weight: 600;
@@ -2387,7 +2500,7 @@ section:not(.hero) { padding-block: var(--sec); }
 .why { background: var(--ink); color: var(--on-ink); overflow: hidden; }
 .why .wrap { position: relative; z-index: 2; }
 .why h2 { max-width: 20ch; }
-.why .lede { margin: 14px 0 0; color: var(--on-ink-muted); }
+.why .lede { margin: 0; color: var(--on-ink-muted); }
 
 .why-grid {
   display: grid;
@@ -2741,6 +2854,33 @@ section.client-marquee {
 .client-logo-item.clean-bg img { mix-blend-mode: multiply; }
 .client-logo-item.metaspace { flex-basis: clamp(230px, 23vw, 310px); width: clamp(230px, 23vw, 310px); padding: 0; overflow: hidden; }
 @keyframes clientLogoRun { to { transform: translateX(-50%); } }
+
+/* "Trusted by" proof strip, directly under the hero */
+section.client-marquee.client-proof {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 36px);
+  padding: clamp(14px, 1.6vw, 20px) max(var(--gut), calc((100% - var(--wrap)) / 2 + var(--gut)));
+  border-top: 1px solid var(--hair-soft);
+  border-bottom: 1px solid var(--hair-soft);
+  background: var(--white);
+}
+.client-proof-label {
+  flex: none;
+  margin: 0;
+  color: var(--on-bone-muted);
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.client-proof .client-marquee-window { flex: 1 1 auto; min-width: 0; }
+.client-proof .client-logo-item { height: clamp(48px, 4.6vw, 60px); }
+@media (max-width: 680px) {
+  section.client-marquee.client-proof { flex-direction: column; align-items: stretch; gap: 8px; }
+  .client-proof-label { text-align: center; }
+}
 @media (prefers-reduced-motion: reduce) {
   .client-marquee-track { animation: none; }
 }
@@ -2945,7 +3085,7 @@ footer {
   gap: clamp(14px, 2.82vw, 40px);
   align-items: center;
   border-top: 1px solid var(--hair-ink);
-  background: #073e66;
+  background: var(--ink-raise);
   color: var(--on-ink-muted);
   font-size: 14px;
 }
@@ -3074,7 +3214,7 @@ footer span { max-width: 64ch; }
   h1 { font-size: 19px; }
 
   h1 { margin-bottom: 14px; }
-  .hero { padding-top: 74px; }
+  .hero { padding-top: calc(var(--header-h) + 22px); }
 
   .service-grid,
   .engagement-grid,
@@ -3116,6 +3256,8 @@ footer span { max-width: 64ch; }
   .get-started-action { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .get-started-action .button { width: fit-content; }
   .hero-actions .button { flex: 1 1 100%; }
+  .hero-actions .cta-btn { flex: 1 1 100%; }
+  .hero-actions .cta-link { min-height: 40px; }
   .hero-footnote { font-size: 10.5px; }
 
   .ecosystem-orbit { max-width: 100%; }
@@ -3216,8 +3358,7 @@ footer span { max-width: 64ch; }
 .engagement-divider.roadmap-divider { margin: 0; }
 
 section.implementation-roadmap {
-  padding-block: clamp(24px, 3vw, 40px);
-  background: #fafbfc;
+  background: var(--bone);
   color: #092b43;
 }
 
@@ -3237,7 +3378,7 @@ section.implementation-roadmap {
 
 .implementation-roadmap .lede {
   margin: 0;
-  color: #1e293b;
+  color: var(--on-bone-strong);
 }
 
 .implementation-roadmap-steps {
@@ -3277,7 +3418,7 @@ section.implementation-roadmap {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #1e74b2;
+    background: var(--vermilion);
     box-shadow: 0 0 8px rgba(30, 116, 178, .4);
     transform: translate(-50%, -50%);
     animation: implementation-roadmap-drop 4s linear infinite both;
@@ -3327,7 +3468,7 @@ section.implementation-roadmap {
   padding: clamp(22px, 2.6vw, 32px) clamp(22px, 3vw, 36px);
   border: 1px solid rgba(90, 159, 212, .28);
   border-radius: 10px;
-  background: linear-gradient(135deg, #0a4474 0%, #052d4c 60%, #041f36 100%);
+  background: linear-gradient(135deg, #0a4474 0%, var(--ink) 60%, var(--ink-deep) 100%);
   box-shadow: 0 14px 34px rgba(5, 45, 76, .18);
   position: relative;
   overflow: hidden;
@@ -3338,7 +3479,7 @@ section.implementation-roadmap {
   position: absolute;
   inset: 0 auto 0 0;
   width: 4px;
-  background: linear-gradient(180deg, #8ec5ef, #1e74b2);
+  background: linear-gradient(180deg, var(--sky), var(--vermilion));
 }
 
 .cxo-cta p {
@@ -3348,7 +3489,11 @@ section.implementation-roadmap {
   letter-spacing: -.01em;
 }
 
-.cxo-cta-btn {
+/* ---- Primary call-to-action button ----
+   One look for every primary action on the site (banner CTAs, hero CTA,
+   header CTA in footer.css). Colour comes from --action in tokens.css. */
+.cxo-cta-btn,
+.cta-btn {
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -3357,34 +3502,78 @@ section.implementation-roadmap {
   min-height: 52px;
   max-width: 100%;
   padding: 10px 26px;
-  border: 1px solid rgba(255, 255, 255, .85);
-  border-radius: 4px;
-  background: #fff;
-  color: #052d4c;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--action);
+  color: var(--action-text);
   font: 700 15px/1.4 var(--body);
   text-align: center;
   text-decoration: none;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .22);
+  box-shadow: var(--shadow-cta);
+  transition: background .25s var(--ease), transform .2s var(--ease);
 }
 
 .cxo-cta-btn:hover,
-.cxo-cta-btn:focus-visible {
-  background: #e8f1f9;
-  color: #052d4c;
+.cxo-cta-btn:focus-visible,
+.cta-btn:hover,
+.cta-btn:focus-visible {
+  background: var(--action-hover);
+  color: var(--action-text);
+  transform: translateY(-1px);
 }
 
-.cxo-cta-btn:focus-visible {
-  outline: 2px solid #8ec5ef;
+.cxo-cta-btn:focus-visible,
+.cta-btn:focus-visible {
+  outline: 2px solid var(--sky);
   outline-offset: 3px;
 }
 
-.cxo-cta-btn .cxo-arrow {
-  color: #1e74b2;
+.cxo-cta-btn .cxo-arrow,
+.cta-btn .cxo-arrow {
+  color: inherit;
   font-size: 18px;
   line-height: 1;
+  transition: transform .25s var(--ease);
+}
+.cxo-cta-btn:hover .cxo-arrow,
+.cta-btn:hover .cxo-arrow { transform: translateX(3px); }
+
+/* ---- Secondary text link that sits beside a primary CTA ---- */
+.cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  color: var(--ink);
+  font: 600 15px/1.4 var(--body);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.cta-link:hover,
+.cta-link:focus-visible { color: var(--vermilion); }
+.cta-link span[aria-hidden] { transition: transform .25s var(--ease); }
+.cta-link:hover span[aria-hidden] { transform: translateX(3px); }
+
+/* ---- Primary + secondary pair inside a section heading ---- */
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin: 28px 0 0;
+}
+/* Secondary link on dark (.lit) sections */
+.lit .cta-link { color: var(--on-ink); }
+.lit .cta-link:hover,
+.lit .cta-link:focus-visible { color: var(--sky); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cxo-cta-btn, .cta-btn, .cxo-arrow, .cta-link span { transition: none; }
+  .cxo-cta-btn:hover, .cta-btn:hover { transform: none; }
 }
 
 @media (max-width: 680px) {
+  .cta-actions .cta-btn { flex: 1 1 100%; justify-content: center; }
   .cxo-cta {
     flex-direction: column;
     align-items: stretch;
@@ -3392,7 +3581,7 @@ section.implementation-roadmap {
   }
 }
 </style>
-    <link rel="stylesheet" href="footer.css%3Fv=20261116.css"/>
+    <link rel="stylesheet" href="footer.css%3Fv=20261206.css"/>
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation"/>
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css"/>
   
@@ -3448,9 +3637,9 @@ section.implementation-roadmap {
         <div class="hero-content">
           <div>
             <p class="eyebrow">India-first delivery. Global reach.</p>
-            <h1 data-split="" style="font-family:&#x27;Source Serif 4&#x27;, serif;font-size:clamp(40px, 4.8vw, 64px);font-weight:700;line-height:1.15;color:#052d4c;letter-spacing:-0.025em;margin-bottom:22px">One Partner to Enter, Operate and Grow in India</h1>
-            <p class="hero-copy" style="max-width:880px;margin:0 0 16px;color:#1e293b">Jobman Global helps international companies establish and manage operations in India, while supporting Indian startups and established businesses with integrated people, finance, compliance and workplace solutions.</p>
-            
+            <h1 data-split="">One Partner to Enter, Operate and Grow in India</h1>
+            <p class="hero-copy">Jobman Global helps international companies establish and manage operations in India, while supporting Indian startups and established businesses with integrated people, finance, compliance and workplace solutions.</p>
+            <div class="hero-actions"><a class="cta-btn" href="contact.html#contact"><span>Book a 15-Min Scoping Call</span> <span class="cxo-arrow" aria-hidden="true">→</span></a><a class="cta-link" href="#services"><span>Explore our services</span> <span aria-hidden="true">→</span></a></div><p class="hero-assurance">15-minute confidential scoping call. No generic brochures—just a clear route tailored to your stage.</p>
           </div>
           <div class="aflow">
             <svg viewBox="0 0 900 520" focusable="false" aria-hidden="true">
@@ -3484,7 +3673,7 @@ section.implementation-roadmap {
               <circle class="tap" style="--k:9" cx="640" cy="470" r="4"></circle>
               <circle class="halo" cx="510" cy="260" r="54"></circle>
               <circle class="node" cx="510" cy="260" r="54"></circle>
-              <text class="node-text" x="510" y="271" text-anchor="middle">JG</text>
+              <image class="node-mark" href="jobman-mark.png" x="474" y="224" width="72" height="72"></image>
             </svg>
             <a class="lbl l p1" href="talent-solutions.html#talent-solutions-overview" style="--k:0" title="Explore Specialist &amp; Executive Recruitment">Talent Solutions</a>
             <a class="lbl l p2" href="staffing-eor.html#staffing-eor-overview" style="--k:1" title="Explore HR Policies &amp; Employment Models">HR Policies &amp; Manuals</a>
@@ -3498,7 +3687,6 @@ section.implementation-roadmap {
             <a class="lbl r p5" href="marketing-advisory.html#market-entry-advisory" style="--k:9" title="Explore Strategic India Market Advisory">Advisory</a>
           </div>
         </div>
-        <div class="wrap hero-roadmap"><div class="cxo-cta"><p>15-minute confidential scoping call. No generic brochures—just a clear route tailored to your stage.</p><a class="cxo-cta-btn" href="contact.html#contact"><span>Request Your India Roadmap</span> <span class="cxo-arrow" aria-hidden="true">→</span></a></div></div>
         <p class="hero-footnote">
           <span>Bengaluru-based execution</span>
           <span>India-wide delivery capability</span>
@@ -3507,7 +3695,34 @@ section.implementation-roadmap {
         </p>
       </section>
 
-      <section class="journey section-animate" id="india-journey" style="background:#fafbfc;padding-top:clamp(40px, 4vw, 64px);padding-bottom:clamp(40px, 4vw, 64px)">
+      <section class="client-marquee client-proof" aria-labelledby="client-proof-label">
+        <p class="client-proof-label" id="client-proof-label">Trusted by</p><div class="client-marquee-window">
+          <div class="client-marquee-track">
+            <div class="client-logo-set">
+              <span class="client-logo-item clean-bg"><img src="client-logos/finemake.png" alt="Finemake"/></span>
+              <span class="client-logo-item clean-bg"><img src="client-logos/fresenius-kabi.png" alt="Fresenius Kabi"/></span>
+              <span class="client-logo-item clean-bg"><img src="client-logos/mai.png" alt="Mai"/></span>
+              <span class="client-logo-item clean-bg"><img src="client-logos/kalp-studio.png" alt="Kalp Studio"/></span>
+              <span class="client-logo-item clean-bg"><img src="client-logos/ficus-pax.png" alt="Ficus Pax"/></span>
+              <span class="client-logo-item"><img src="client-logos/spectronic-plating.png" alt="Spectronic Plating"/></span>
+              <span class="client-logo-item metaspace"><img src="client-logos/metaspace.png" alt="Metaspace"/></span>
+              <span class="client-logo-item"><img src="client-logos/odessa.png" alt="Odessa"/></span>
+            </div>
+            <div class="client-logo-set" aria-hidden="true">
+              <span class="client-logo-item clean-bg"><img src="client-logos/finemake.png" alt=""/></span>
+              <span class="client-logo-item clean-bg"><img src="client-logos/fresenius-kabi.png" alt=""/></span>
+              <span class="client-logo-item clean-bg"><img src="client-logos/mai.png" alt=""/></span>
+              <span class="client-logo-item clean-bg"><img src="client-logos/kalp-studio.png" alt=""/></span>
+              <span class="client-logo-item clean-bg"><img src="client-logos/ficus-pax.png" alt=""/></span>
+              <span class="client-logo-item"><img src="client-logos/spectronic-plating.png" alt=""/></span>
+              <span class="client-logo-item metaspace"><img src="client-logos/metaspace.png" alt=""/></span>
+              <span class="client-logo-item"><img src="client-logos/odessa.png" alt=""/></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<section class="journey section-animate section-compact" id="india-journey">
         <div class="wrap">
           <div class="section-heading">
             <p class="eyebrow">Where are you in your India journey?</p>
@@ -3622,9 +3837,9 @@ section.implementation-roadmap {
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4.5"></circle><circle cx="12" cy="12" r="0.8"></circle>
                 </svg>
-                <h3>Seamless EOR-to-Entity Transition</h3>
+                <h3>Technology-enabled</h3>
               </div>
-              <p>Launch fast via Employer of Record, then migrate your team into a wholly owned Indian subsidiary with zero contract or payroll disruption when you scale.</p>
+              <p>Track your services, workflows and agreed service levels (SLAs) in one place. See what’s on track, what’s due next and where action is needed, without chasing updates across teams.</p>
             </span>
             <span class="spot spot-dark">
               <div class="why-head">
@@ -3666,7 +3881,7 @@ section.implementation-roadmap {
         </div>
       </section>
 
-      <section class="engagement section-animate" id="engagement" style="background:#fafbfc;padding-top:clamp(40px, 4vw, 64px);padding-bottom:clamp(40px, 4vw, 64px)">
+      <section class="engagement section-animate section-compact" id="engagement">
         <div class="wrap">
           <div class="engagement-intro"><div class="section-heading">
             <p class="eyebrow">Why Companies Choose Jobman Global</p>
@@ -3686,7 +3901,7 @@ section.implementation-roadmap {
                 <div class="struggle-split-ring" aria-hidden="true"></div><div class="struggle-node jobman">Jobman<br/>Global</div><div class="struggle-node client">Client</div>
               </div>
               <div class="struggle-status">Unified People, Legal, Tax &amp; Operational Delivery</div>
-            </div></div></div></section><div class="wrap"><hr class="engagement-divider roadmap-divider"/></div><section class="implementation-roadmap section-animate" id="implementation-roadmap" aria-labelledby="implementation-roadmap-heading"><div class="wrap implementation-roadmap-layout"><div class="implementation-roadmap-intro"><p class="eyebrow">Implementation Roadmap</p><h2 id="implementation-roadmap-heading">A clear path from requirement to reliable delivery.</h2><p class="lede">The scope may be specialised or multi-functional. The operating rhythm stays simple.</p></div><ol class="implementation-roadmap-steps" role="list"><li><span aria-hidden="true">01</span><div><h3>Assess</h3><p>Understand your objectives, operating model, location and compliance requirements.</p></div></li><li><span aria-hidden="true">02</span><div><h3>Plan</h3><p>Define the right services, responsibilities, timelines and commercial structure.</p></div></li><li><span aria-hidden="true">03</span><div><h3>Execute</h3><p>Implement the solution, track delivery and adapt it as your business evolves.</p></div></li></ol></div></section><div class="wrap"><hr class="engagement-divider roadmap-divider"/></div><section class="engagement section-animate" style="background:#fafbfc;padding-top:clamp(40px, 4vw, 64px);padding-bottom:clamp(40px, 4vw, 64px)">
+            </div></div></div></section><div class="wrap"><hr class="engagement-divider roadmap-divider"/></div><section class="implementation-roadmap section-animate" id="implementation-roadmap" aria-labelledby="implementation-roadmap-heading"><div class="wrap implementation-roadmap-layout"><div class="implementation-roadmap-intro"><p class="eyebrow">Implementation Roadmap</p><h2 id="implementation-roadmap-heading">A clear path from requirement to reliable delivery.</h2><p class="lede">The scope may be specialised or multi-functional. The operating rhythm stays simple.</p></div><ol class="implementation-roadmap-steps" role="list"><li><span aria-hidden="true">01</span><div><h3>Assess</h3><p>Understand your objectives, operating model, location and compliance requirements.</p></div></li><li><span aria-hidden="true">02</span><div><h3>Plan</h3><p>Define the right services, responsibilities, timelines and commercial structure.</p></div></li><li><span aria-hidden="true">03</span><div><h3>Execute</h3><p>Implement the solution, track delivery and adapt it as your business evolves.</p></div></li></ol></div></section><div class="wrap"><hr class="engagement-divider roadmap-divider"/></div><section class="engagement section-animate section-compact">
         <div class="wrap">
           <div class="section-heading">
             <p class="eyebrow">Flexible engagement models</p>
@@ -3697,11 +3912,11 @@ section.implementation-roadmap {
           </div>
 
           <div class="engagement-grid">
-            <article class="spot" style="background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;padding:22px;box-shadow:0 4px 14px rgba(5,45,76,0.05)"><span class="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg></span><h3 style="color:#052d4c;font-size:18px;font-weight:700">Project-Based Engagement</h3><p style="color:#334155;font-size:14px;line-height:1.6">Fixed scope, timeline, and deliverables. Ideal when you need a defined outcome without committing to an ongoing relationship — a way to move forward even while your longer-term plans are still taking shape.</p><p style="color:#052d4c;font-size:13.5px"><strong style="color:#052d4c">Best for:</strong> one-off needs, pilots, or testing a function before scaling it.</p></article>
-            <article class="spot" style="background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;padding:22px;box-shadow:0 4px 14px rgba(5,45,76,0.05)"><span class="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"></circle><circle cx="17" cy="9" r="2.4"></circle><path d="M3 21v-1.5C3 16.5 5.7 15 9 15s6 1.5 6 4.5V21"></path><path d="M15.2 15.3c2.4.2 4.3 1.6 4.3 4.2V21"></path></svg></span><h3 style="color:#052d4c;font-size:18px;font-weight:700">Dedicated Team</h3><p style="color:#334155;font-size:14px;line-height:1.6">Full-time resources assigned exclusively to your account. They learn your business, follow your SOPs, and report to you directly — functioning as an extension of your own team, not a shared vendor resource.</p><p style="color:#052d4c;font-size:13.5px"><strong style="color:#052d4c">Best for:</strong> sustained workloads that need continuity and deep familiarity with your operations.</p></article>
-            <article class="spot" style="background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;padding:22px;box-shadow:0 4px 14px rgba(5,45,76,0.05)"><span class="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 7h12"></path><path d="M6 7l-3 6a3 3 0 0 0 6 0l-3-6zM18 7l-3 6a3 3 0 0 0 6 0l-3-6z"></path></svg></span><h3 style="color:#052d4c;font-size:18px;font-weight:700">Hybrid Model</h3><p style="color:#334155;font-size:14px;line-height:1.6">Strategic oversight stays with you; execution is handled by our team. Combine multiple services under one shared delivery structure, keeping decision-making in-house while we carry the operational load.</p><p style="color:#052d4c;font-size:13.5px"><strong style="color:#052d4c">Best for:</strong> companies that want control over direction without building out full execution capacity.</p></article>
-            <article class="spot" style="background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;padding:22px;box-shadow:0 4px 14px rgba(5,45,76,0.05)"><span class="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="17"></rect><rect x="13" y="10" width="8" height="11"></rect><path d="M6 8h2M6 12h2M6 16h2M16 14h2M16 18h2"></path></svg></span><h3 style="color:#052d4c;font-size:18px;font-weight:700">On-Site Support</h3><p style="color:#334155;font-size:14px;line-height:1.6">Our professionals work from your premises as an embedded part of your team — fully integrated with your culture, systems, and day-to-day processes, not just your org chart.</p><p style="color:#052d4c;font-size:13.5px"><strong style="color:#052d4c">Best for:</strong> functions that depend on physical presence or close, in-person collaboration.</p></article>
-            <article class="spot" style="background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;padding:22px;box-shadow:0 4px 14px rgba(5,45,76,0.05)"><span class="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 3.8 5.7 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.7-3.8-9S9.5 5.5 12 3z"></path></svg></span><h3 style="color:#052d4c;font-size:18px;font-weight:700">Remote Delivery</h3><p style="color:#334155;font-size:14px;line-height:1.6">Delivered through our in-house experts and a vetted network of specialist partners, coordinated within one structured ecosystem — full capability, without requiring anyone to be in the room.</p><p style="color:#052d4c;font-size:13.5px"><strong style="color:#052d4c">Best for:</strong> functions where output matters more than location, and you want access to specialist expertise without vendor overhead.</p></article>
+            <article class="spot model-card"><span class="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg></span><h3>Project-Based Engagement</h3><p>Fixed scope, timeline, and deliverables. Ideal when you need a defined outcome without committing to an ongoing relationship — a way to move forward even while your longer-term plans are still taking shape.</p><p class="model-best-for"><strong>Best for:</strong> one-off needs, pilots, or testing a function before scaling it.</p></article>
+            <article class="spot model-card"><span class="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"></circle><circle cx="17" cy="9" r="2.4"></circle><path d="M3 21v-1.5C3 16.5 5.7 15 9 15s6 1.5 6 4.5V21"></path><path d="M15.2 15.3c2.4.2 4.3 1.6 4.3 4.2V21"></path></svg></span><h3>Dedicated Team</h3><p>Full-time resources assigned exclusively to your account. They learn your business, follow your SOPs, and report to you directly — functioning as an extension of your own team, not a shared vendor resource.</p><p class="model-best-for"><strong>Best for:</strong> sustained workloads that need continuity and deep familiarity with your operations.</p></article>
+            <article class="spot model-card"><span class="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 7h12"></path><path d="M6 7l-3 6a3 3 0 0 0 6 0l-3-6zM18 7l-3 6a3 3 0 0 0 6 0l-3-6z"></path></svg></span><h3>Hybrid Model</h3><p>Strategic oversight stays with you; execution is handled by our team. Combine multiple services under one shared delivery structure, keeping decision-making in-house while we carry the operational load.</p><p class="model-best-for"><strong>Best for:</strong> companies that want control over direction without building out full execution capacity.</p></article>
+            <article class="spot model-card"><span class="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="17"></rect><rect x="13" y="10" width="8" height="11"></rect><path d="M6 8h2M6 12h2M6 16h2M16 14h2M16 18h2"></path></svg></span><h3>On-Site Support</h3><p>Our professionals work from your premises as an embedded part of your team — fully integrated with your culture, systems, and day-to-day processes, not just your org chart.</p><p class="model-best-for"><strong>Best for:</strong> functions that depend on physical presence or close, in-person collaboration.</p></article>
+            <article class="spot model-card"><span class="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 3.8 5.7 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.7-3.8-9S9.5 5.5 12 3z"></path></svg></span><h3>Remote Delivery</h3><p>Delivered through our in-house experts and a vetted network of specialist partners, coordinated within one structured ecosystem — full capability, without requiring anyone to be in the room.</p><p class="model-best-for"><strong>Best for:</strong> functions where output matters more than location, and you want access to specialist expertise without vendor overhead.</p></article>
           </div>
         </div>
       </section>
@@ -3768,33 +3983,7 @@ section.implementation-roadmap {
         </div>
       </section>
 
-      <section class="client-marquee" aria-label="Clients">
-        <div class="client-marquee-window">
-          <div class="client-marquee-track">
-            <div class="client-logo-set">
-              <span class="client-logo-item clean-bg"><img src="client-logos/finemake.png" alt="Finemake"/></span>
-              <span class="client-logo-item clean-bg"><img src="client-logos/fresenius-kabi.png" alt="Fresenius Kabi"/></span>
-              <span class="client-logo-item clean-bg"><img src="client-logos/mai.png" alt="Mai"/></span>
-              <span class="client-logo-item clean-bg"><img src="client-logos/kalp-studio.png" alt="Kalp Studio"/></span>
-              <span class="client-logo-item clean-bg"><img src="client-logos/ficus-pax.png" alt="Ficus Pax"/></span>
-              <span class="client-logo-item"><img src="client-logos/spectronic-plating.png" alt="Spectronic Plating"/></span>
-              <span class="client-logo-item metaspace"><img src="client-logos/metaspace.png" alt="Metaspace"/></span>
-              <span class="client-logo-item"><img src="client-logos/odessa.png" alt="Odessa"/></span>
-            </div>
-            <div class="client-logo-set" aria-hidden="true">
-              <span class="client-logo-item clean-bg"><img src="client-logos/finemake.png" alt=""/></span>
-              <span class="client-logo-item clean-bg"><img src="client-logos/fresenius-kabi.png" alt=""/></span>
-              <span class="client-logo-item clean-bg"><img src="client-logos/mai.png" alt=""/></span>
-              <span class="client-logo-item clean-bg"><img src="client-logos/kalp-studio.png" alt=""/></span>
-              <span class="client-logo-item clean-bg"><img src="client-logos/ficus-pax.png" alt=""/></span>
-              <span class="client-logo-item"><img src="client-logos/spectronic-plating.png" alt=""/></span>
-              <span class="client-logo-item metaspace"><img src="client-logos/metaspace.png" alt=""/></span>
-              <span class="client-logo-item"><img src="client-logos/odessa.png" alt=""/></span>
-            </div>
-          </div>
-        </div>
-      </section>
-
+      
     </main>
     <footer class="site-footer" id="site-footer">
       <div class="footer-directory">

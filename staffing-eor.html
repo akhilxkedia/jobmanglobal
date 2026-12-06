@@ -314,49 +314,100 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
     <script>document.documentElement.classList.add("js");</script>
-    <style>
-/* ============================================================
-   JOBMAN GLOBAL — v2
-   Palette : Ink (deep charcoal-green) · Bone (warm paper) · Sand
-   Accent  : Vermilion
-   Type    : Fraunces (display serif) · IBM Plex Sans · IBM Plex Mono
+    <style>/* ============================================================
+   JOBMAN GLOBAL — SHARED DESIGN TOKENS
+   Single source of truth for colour, type, spacing and motion.
+   Injected ahead of every page stylesheet by scripts/build.mjs.
    ============================================================ */
 
 :root {
+  /* ---- Brand surfaces (navy "ink" + light "bone") ---- */
   --ink:        #052d4c;
   --ink-raise:  #073e66;
   --ink-line:   #0a5289;
+  --ink-deep:   #041f36;
   --bone:       #fafbfc;
   --bone-warm:  #f0f3f6;
   --sand:       #e8f1f9;
+  --white:      #ffffff;
 
+  /* ---- Brand blues (legacy names kept for compatibility) ---- */
   --vermilion:      #1e74b2;
   --vermilion-deep: #0a5289;
   --vermilion-text: #073e66;
   --flame:          #5a9fd4;
+  --sky:            #8ec5ef;
 
-  --on-bone:       #232b33;
-  --on-bone-muted: #5c6773;
-  --on-ink:        #eaf0f6;
-  --on-ink-muted:  #c9d6e2;
+  /* ---- Action colour: reserved for primary calls to action ONLY ----
+     #c8411a on white text = 4.9:1 (WCAG AA for normal text). */
+  --action:        #c8411a;
+  --action-hover:  #a8350f;
+  --action-text:   #ffffff;
 
-  --hair:      rgba(5, 45, 76, .14);
-  --hair-soft: rgba(5, 45, 76, .08);
-  --hair-ink:  rgba(234, 240, 246, .16);
+  /* ---- Text ---- */
+  --on-bone:        #232b33;
+  --on-bone-strong: #1e293b;
+  --on-bone-body:   #334155;
+  --on-bone-soft:   #475569;
+  --on-bone-muted:  #5c6773;
+  --on-ink:         #eaf0f6;
+  --on-ink-muted:   #c9d6e2;
 
+  /* ---- Lines ---- */
+  --hair:        rgba(5, 45, 76, .14);
+  --hair-soft:   rgba(5, 45, 76, .08);
+  --hair-ink:    rgba(234, 240, 246, .16);
+  --line-card:   #cbd5e1;
+  --line-subtle: #e2e8f0;
+
+  /* ---- Type families ---- */
   --display: "Source Serif 4", Georgia, "Times New Roman", serif;
   --body: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
+  /* ---- Type scale (use these for new work) ---- */
+  --fs-label: 11.5px;                       /* mono eyebrows / labels */
+  --fs-sm:    14px;                         /* captions, card meta */
+  --fs-base:  16px;                         /* body */
+  --fs-lead:  18px;                         /* intro / lede */
+  --fs-h4:    19px;                         /* card titles */
+  --fs-h3:    clamp(20px, 1.7vw, 24px);
+  --fs-h2:    clamp(30px, 3.2vw, 44px);
+  --fs-h1:    clamp(38px, 4.6vw, 62px);
+
+  /* ---- Layout ---- */
   --gut: clamp(14px, 3.52vw, 42px);
   --sec: clamp(28px, 3.5vw, 50px);
+  --sec-compact: clamp(40px, 4vw, 64px);
+  --sec-tight: clamp(32px, 3.4vw, 48px);    /* home page section rhythm */
+  --head-gap: clamp(20px, 2.1vw, 30px);     /* section heading -> content */
+  --header-h: 79px;                         /* fixed site header height */
   --wrap: 1280px;
 
+  /* ---- Shape & depth ---- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --shadow-card: 0 4px 14px rgba(5, 45, 76, .05);
+  --shadow-lift: 0 14px 30px rgba(5, 45, 76, .10);
+  --shadow-cta:  0 8px 22px rgba(0, 0, 0, .22);
+
+  /* ---- Motion ---- */
   --ease: cubic-bezier(.2, .7, .3, 1);
   --out:  cubic-bezier(.16, 1, .3, 1);
 }
+
+
+/* ============================================================
+   JOBMAN GLOBAL — v2
+   Palette : Ink (navy) · Bone (light paper) · Sand · Action (CTA only)
+   Type    : Source Serif 4 · IBM Plex Sans · IBM Plex Mono
+   Tokens  : see tokens.css
+   ============================================================ */
+
+/* Design tokens live in tokens.css (shared by every page). */
 
 * { box-sizing: border-box; }
 
@@ -615,8 +666,8 @@ section:not(.hero) { padding-block: var(--sec); }
 }
 .button:hover::before { transform: translateY(0); }
 
-.button.primary { background: var(--vermilion-deep); color: #fff; }
-.button.primary::before { background: var(--ink); }
+.button.primary { background: var(--action); color: var(--action-text); }
+.button.primary::before { background: var(--action-hover); }
 
 .button.secondary { border-color: var(--hair); color: var(--on-bone); }
 .button.secondary::before { background: var(--ink); }
@@ -1217,7 +1268,7 @@ section:not(.hero) { padding-block: var(--sec); }
 .provider-table tbody tr:last-child td { border-bottom: 0; }
 .provider-table th {
   color: var(--on-bone);
-  background: #e8f1f9;
+  background: var(--sand);
   font-family: var(--mono);
   font-size: 11.5px;
   font-weight: 600;
@@ -1236,7 +1287,7 @@ section:not(.hero) { padding-block: var(--sec); }
   background: var(--bone);
   text-align: left;
 }
-.provider-table th:first-child { z-index: 3; background: #e8f1f9; }
+.provider-table th:first-child { z-index: 3; background: var(--sand); }
 .provider-table tbody th {
   font-family: inherit;
   font-size: 13px;
@@ -2618,7 +2669,7 @@ footer {
   align-items: center;
   padding: 31px var(--gut);
   border-top: 1px solid var(--hair-ink);
-  background: #073e66;
+  background: var(--ink-raise);
   color: var(--on-ink-muted);
   font-size: 14px;
 }
@@ -2794,11 +2845,11 @@ footer span { max-width: 64ch; }
   gap: 12px;
   margin-top: 24px;
   padding: 13px 18px 13px 14px;
-  border: 1px solid #cbd5e1;
-  border-left: 4px solid #1e74b2;
+  border: 1px solid var(--line-card);
+  border-left: 4px solid var(--vermilion);
   border-radius: 8px;
   background: #f8fafc;
-  color: #052d4c;
+  color: var(--ink);
   text-decoration: none;
   font-family: var(--body);
   font-size: 15.5px;
@@ -2809,7 +2860,7 @@ footer span { max-width: 64ch; }
 .guide-link-box:hover {
   background: #eef4fa;
   border-color: #9cbfdc;
-  border-left-color: #d84315;
+  border-left-color: var(--vermilion);
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(5, 45, 76, .08);
 }
@@ -2820,13 +2871,13 @@ footer span { max-width: 64ch; }
   height: 32px;
   border-radius: 6px;
   background: rgba(30, 116, 178, .1);
-  color: #1e74b2;
+  color: var(--vermilion);
   flex: 0 0 auto;
 }
 .guide-link-box-icon svg { width: 18px; height: 18px; }
 .guide-link-box-text { text-decoration: underline; text-decoration-color: rgba(5, 45, 76, .3); text-underline-offset: 4px; }
-.guide-link-box:hover .guide-link-box-text { text-decoration-color: #052d4c; }
-.guide-link-box-arrow { color: #d84315; transition: transform .3s var(--out); }
+.guide-link-box:hover .guide-link-box-text { text-decoration-color: var(--ink); }
+.guide-link-box-arrow { color: var(--vermilion); transition: transform .3s var(--out); }
 .guide-link-box:hover .guide-link-box-arrow { transform: translateX(4px); }
 @media (max-width: 680px) {
   .guide-link-box { display: flex; width: 100%; font-size: 14.5px; }
@@ -2846,7 +2897,7 @@ footer span { max-width: 64ch; }
   padding: clamp(22px, 2.6vw, 32px) clamp(22px, 3vw, 36px);
   border: 1px solid rgba(90, 159, 212, .28);
   border-radius: 10px;
-  background: linear-gradient(135deg, #0a4474 0%, #052d4c 60%, #041f36 100%);
+  background: linear-gradient(135deg, #0a4474 0%, var(--ink) 60%, var(--ink-deep) 100%);
   box-shadow: 0 14px 34px rgba(5, 45, 76, .18);
   position: relative;
   overflow: hidden;
@@ -2857,7 +2908,7 @@ footer span { max-width: 64ch; }
   position: absolute;
   inset: 0 auto 0 0;
   width: 4px;
-  background: linear-gradient(180deg, #8ec5ef, #1e74b2);
+  background: linear-gradient(180deg, var(--sky), var(--vermilion));
 }
 
 .cxo-cta p {
@@ -2867,7 +2918,11 @@ footer span { max-width: 64ch; }
   letter-spacing: -.01em;
 }
 
-.cxo-cta-btn {
+/* ---- Primary call-to-action button ----
+   One look for every primary action on the site (banner CTAs, hero CTA,
+   header CTA in footer.css). Colour comes from --action in tokens.css. */
+.cxo-cta-btn,
+.cta-btn {
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -2876,34 +2931,78 @@ footer span { max-width: 64ch; }
   min-height: 52px;
   max-width: 100%;
   padding: 10px 26px;
-  border: 1px solid rgba(255, 255, 255, .85);
-  border-radius: 4px;
-  background: #fff;
-  color: #052d4c;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--action);
+  color: var(--action-text);
   font: 700 15px/1.4 var(--body);
   text-align: center;
   text-decoration: none;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .22);
+  box-shadow: var(--shadow-cta);
+  transition: background .25s var(--ease), transform .2s var(--ease);
 }
 
 .cxo-cta-btn:hover,
-.cxo-cta-btn:focus-visible {
-  background: #e8f1f9;
-  color: #052d4c;
+.cxo-cta-btn:focus-visible,
+.cta-btn:hover,
+.cta-btn:focus-visible {
+  background: var(--action-hover);
+  color: var(--action-text);
+  transform: translateY(-1px);
 }
 
-.cxo-cta-btn:focus-visible {
-  outline: 2px solid #8ec5ef;
+.cxo-cta-btn:focus-visible,
+.cta-btn:focus-visible {
+  outline: 2px solid var(--sky);
   outline-offset: 3px;
 }
 
-.cxo-cta-btn .cxo-arrow {
-  color: #1e74b2;
+.cxo-cta-btn .cxo-arrow,
+.cta-btn .cxo-arrow {
+  color: inherit;
   font-size: 18px;
   line-height: 1;
+  transition: transform .25s var(--ease);
+}
+.cxo-cta-btn:hover .cxo-arrow,
+.cta-btn:hover .cxo-arrow { transform: translateX(3px); }
+
+/* ---- Secondary text link that sits beside a primary CTA ---- */
+.cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  color: var(--ink);
+  font: 600 15px/1.4 var(--body);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.cta-link:hover,
+.cta-link:focus-visible { color: var(--vermilion); }
+.cta-link span[aria-hidden] { transition: transform .25s var(--ease); }
+.cta-link:hover span[aria-hidden] { transform: translateX(3px); }
+
+/* ---- Primary + secondary pair inside a section heading ---- */
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin: 28px 0 0;
+}
+/* Secondary link on dark (.lit) sections */
+.lit .cta-link { color: var(--on-ink); }
+.lit .cta-link:hover,
+.lit .cta-link:focus-visible { color: var(--sky); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cxo-cta-btn, .cta-btn, .cxo-arrow, .cta-link span { transition: none; }
+  .cxo-cta-btn:hover, .cta-btn:hover { transform: none; }
 }
 
 @media (max-width: 680px) {
+  .cta-actions .cta-btn { flex: 1 1 100%; justify-content: center; }
   .cxo-cta {
     flex-direction: column;
     align-items: stretch;
@@ -2911,7 +3010,7 @@ footer span { max-width: 64ch; }
   }
 }
 </style>
-    <link rel="stylesheet" href="footer.css%3Fv=20261116.css"/>
+    <link rel="stylesheet" href="footer.css%3Fv=20261206.css"/>
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation"/>
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css"/>
   

@@ -314,49 +314,100 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
     <script>document.documentElement.classList.add("js");</script>
-    <style>
-/* ============================================================
-   JOBMAN GLOBAL — v2
-   Palette : Ink (deep charcoal-green) · Bone (warm paper) · Sand
-   Accent  : Vermilion
-   Type    : Fraunces (display serif) · IBM Plex Sans · IBM Plex Mono
+    <style>/* ============================================================
+   JOBMAN GLOBAL — SHARED DESIGN TOKENS
+   Single source of truth for colour, type, spacing and motion.
+   Injected ahead of every page stylesheet by scripts/build.mjs.
    ============================================================ */
 
 :root {
+  /* ---- Brand surfaces (navy "ink" + light "bone") ---- */
   --ink:        #052d4c;
   --ink-raise:  #073e66;
   --ink-line:   #0a5289;
+  --ink-deep:   #041f36;
   --bone:       #fafbfc;
   --bone-warm:  #f0f3f6;
   --sand:       #e8f1f9;
+  --white:      #ffffff;
 
+  /* ---- Brand blues (legacy names kept for compatibility) ---- */
   --vermilion:      #1e74b2;
   --vermilion-deep: #0a5289;
   --vermilion-text: #073e66;
   --flame:          #5a9fd4;
+  --sky:            #8ec5ef;
 
-  --on-bone:       #232b33;
-  --on-bone-muted: #5c6773;
-  --on-ink:        #eaf0f6;
-  --on-ink-muted:  #c9d6e2;
+  /* ---- Action colour: reserved for primary calls to action ONLY ----
+     #c8411a on white text = 4.9:1 (WCAG AA for normal text). */
+  --action:        #c8411a;
+  --action-hover:  #a8350f;
+  --action-text:   #ffffff;
 
-  --hair:      rgba(5, 45, 76, .14);
-  --hair-soft: rgba(5, 45, 76, .08);
-  --hair-ink:  rgba(234, 240, 246, .16);
+  /* ---- Text ---- */
+  --on-bone:        #232b33;
+  --on-bone-strong: #1e293b;
+  --on-bone-body:   #334155;
+  --on-bone-soft:   #475569;
+  --on-bone-muted:  #5c6773;
+  --on-ink:         #eaf0f6;
+  --on-ink-muted:   #c9d6e2;
 
+  /* ---- Lines ---- */
+  --hair:        rgba(5, 45, 76, .14);
+  --hair-soft:   rgba(5, 45, 76, .08);
+  --hair-ink:    rgba(234, 240, 246, .16);
+  --line-card:   #cbd5e1;
+  --line-subtle: #e2e8f0;
+
+  /* ---- Type families ---- */
   --display: "Source Serif 4", Georgia, "Times New Roman", serif;
   --body: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
+  /* ---- Type scale (use these for new work) ---- */
+  --fs-label: 11.5px;                       /* mono eyebrows / labels */
+  --fs-sm:    14px;                         /* captions, card meta */
+  --fs-base:  16px;                         /* body */
+  --fs-lead:  18px;                         /* intro / lede */
+  --fs-h4:    19px;                         /* card titles */
+  --fs-h3:    clamp(20px, 1.7vw, 24px);
+  --fs-h2:    clamp(30px, 3.2vw, 44px);
+  --fs-h1:    clamp(38px, 4.6vw, 62px);
+
+  /* ---- Layout ---- */
   --gut: clamp(14px, 3.52vw, 42px);
   --sec: clamp(28px, 3.5vw, 50px);
+  --sec-compact: clamp(40px, 4vw, 64px);
+  --sec-tight: clamp(32px, 3.4vw, 48px);    /* home page section rhythm */
+  --head-gap: clamp(20px, 2.1vw, 30px);     /* section heading -> content */
+  --header-h: 79px;                         /* fixed site header height */
   --wrap: 1280px;
 
+  /* ---- Shape & depth ---- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --shadow-card: 0 4px 14px rgba(5, 45, 76, .05);
+  --shadow-lift: 0 14px 30px rgba(5, 45, 76, .10);
+  --shadow-cta:  0 8px 22px rgba(0, 0, 0, .22);
+
+  /* ---- Motion ---- */
   --ease: cubic-bezier(.2, .7, .3, 1);
   --out:  cubic-bezier(.16, 1, .3, 1);
 }
+
+
+/* ============================================================
+   JOBMAN GLOBAL — v2
+   Palette : Ink (navy) · Bone (light paper) · Sand · Action (CTA only)
+   Type    : Source Serif 4 · IBM Plex Sans · IBM Plex Mono
+   Tokens  : see tokens.css
+   ============================================================ */
+
+/* Design tokens live in tokens.css (shared by every page). */
 
 * { box-sizing: border-box; }
 
@@ -615,8 +666,8 @@ section:not(.hero) { padding-block: var(--sec); }
 }
 .button:hover::before { transform: translateY(0); }
 
-.button.primary { background: var(--vermilion-deep); color: #fff; }
-.button.primary::before { background: var(--ink); }
+.button.primary { background: var(--action); color: var(--action-text); }
+.button.primary::before { background: var(--action-hover); }
 
 .button.secondary { border-color: var(--hair); color: var(--on-bone); }
 .button.secondary::before { background: var(--ink); }
@@ -1221,7 +1272,7 @@ section:not(.hero) { padding-block: var(--sec); }
 .provider-table tbody tr:last-child td { border-bottom: 0; }
 .provider-table th {
   color: var(--on-bone);
-  background: #e8f1f9;
+  background: var(--sand);
   font-family: var(--mono);
   font-size: 11.5px;
   font-weight: 600;
@@ -1240,7 +1291,7 @@ section:not(.hero) { padding-block: var(--sec); }
   background: var(--bone);
   text-align: left;
 }
-.provider-table th:first-child { z-index: 3; background: #e8f1f9; }
+.provider-table th:first-child { z-index: 3; background: var(--sand); }
 .provider-table tbody th {
   font-family: inherit;
   font-size: 13px;
@@ -1567,8 +1618,9 @@ section.gcc-overview { padding-top: clamp(104px, 8vw, 128px); }
   padding-top: 14px;
   padding-bottom: 14px;
 }
+/* tile strip removed — the section now closes with its own bottom padding */
 section.gcc-overview {
-  padding-block-end: 0;
+  padding-block-end: clamp(48px, 5vw, 72px);
 }
 @media (max-width: 1000px) {
   .gcc-overview > .wrap { grid-template-columns: minmax(0, 1fr); }
@@ -2670,7 +2722,7 @@ footer {
   align-items: center;
   padding: 31px var(--gut);
   border-top: 1px solid var(--hair-ink);
-  background: #073e66;
+  background: var(--ink-raise);
   color: var(--on-ink-muted);
   font-size: 14px;
 }
@@ -2871,15 +2923,15 @@ footer span { max-width: 64ch; }
 .gcc-spotlight {
   margin-top: clamp(24px, 2.6vw, 36px);
   padding: clamp(22px, 2.6vw, 32px) clamp(22px, 3vw, 36px);
-  border: 1px solid #cbd5e1;
-  border-left: 4px solid #1e74b2;
+  border: 1px solid var(--line-card);
+  border-left: 4px solid var(--vermilion);
   border-radius: 8px;
   background: #fff;
   box-shadow: 0 4px 14px rgba(5, 45, 76, 0.05);
 }
 .gcc-spotlight .gcc-spotlight-eyebrow {
   margin: 0 0 10px;
-  color: #d84315;
+  color: var(--vermilion);
   font-weight: 700;
   font-size: 12.5px;
   letter-spacing: 0.14em;
@@ -2887,7 +2939,7 @@ footer span { max-width: 64ch; }
 .gcc-spotlight .gcc-spotlight-eyebrow::before { display: none; }
 .gcc-spotlight h3 {
   margin: 0 0 12px;
-  color: #052d4c;
+  color: var(--ink);
   font-family: var(--display);
   font-size: clamp(22px, 2.2vw, 28px);
   font-weight: 700;
@@ -2897,7 +2949,7 @@ footer span { max-width: 64ch; }
 .gcc-spotlight p:not(.eyebrow) {
   max-width: none;
   margin: 0;
-  color: #1e293b;
+  color: var(--on-bone-strong);
   font-size: 16.5px;
   line-height: 1.65;
 }
@@ -2905,6 +2957,439 @@ footer span { max-width: 64ch; }
 /* ============================================================
    CTA BAND — same design as homepage / company CTA
    ============================================================ */
+
+/* ============================================================
+   TYPE ALIGNMENT WITH THE HOME PAGE
+   Eyebrows, titles, ledes, card text and tables follow the home-page scale.
+   ============================================================ */
+
+/* Eyebrows — home-page chip */
+main .eyebrow,
+.gcc-overview .eyebrow,
+.gcc .eyebrow,
+.gcc-spotlight-eyebrow {
+  display: flex;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  gap: 12px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: #eaf5f8;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+main .eyebrow::before { background: var(--vermilion); margin-top: .62em; }
+.gcc-spotlight .gcc-spotlight-eyebrow { margin-bottom: 12px; }
+
+/* Hero + section titles — bold serif, ink on light, ice on dark */
+.gcc-overview h1,
+main .section-heading h2 {
+  font-family: "Source Serif 4", serif;
+  font-weight: 700;
+  letter-spacing: -.03em;
+}
+.gcc-overview h1 { font-size: clamp(32px, 3.4vw, 46px); line-height: 1.15; color: var(--on-ink); }
+main .section-heading h2 { font-size: clamp(28px, 3.2vw, 38px); line-height: 1.25; color: var(--ink); }
+.lit .section-heading h2 { color: var(--on-ink); }
+
+/* Ledes and narrative copy — home size/weight */
+main .lede,
+.gcc-narrative {
+  font-family: var(--body);
+  font-size: 18px;
+  font-weight: 450;
+  line-height: 1.6;
+  color: var(--on-bone-strong);
+}
+.lit .lede { color: var(--on-ink-muted); }
+
+/* Card titles — home card title */
+.gcc-card h3,
+.gcc-proof h3,
+.gcc-triage-card h3 {
+  color: var(--ink);
+  font-family: "Source Serif 4", serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+/* Card body — home card body */
+.gcc-card p,
+.gcc-proof p,
+.gcc-triage-card p {
+  color: #475569;
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.gcc-triage-card p strong,
+.gcc-model-table td strong { color: var(--ink); font-weight: 600; }
+.gcc-source {
+  display: block;
+  margin-top: 6px;
+  color: var(--on-bone-muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .02em;
+}
+
+/* Roadmap stages (dark) — titles in ice like home dark-card titles */
+.gcc-phase h3 {
+  color: var(--on-ink);
+  font-family: "Source Serif 4", serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+.gcc-phase-copy { color: var(--on-ink-muted); font-size: 15px; line-height: 1.65; }
+.gcc-phase-name { font-size: 11.5px; font-weight: 700; letter-spacing: .14em; color: var(--sky); }
+
+/* Models table */
+.gcc-model-table th { color: var(--ink); font-family: "Source Serif 4", serif; font-size: 18px; font-weight: 700; }
+.gcc-model-table td { color: var(--on-bone-strong); font-size: 15px; line-height: 1.6; }
+
+/* Notes */
+.gcc-model-note { color: var(--on-bone-strong); font-size: 15px; line-height: 1.65; }
+.gcc-roadmap-note { color: var(--on-ink-muted); font-size: 14.5px; }
+.gcc-roadmap-note strong { color: var(--on-ink); }
+
+/* CXO decision triage — light section, home card treatment */
+section.gcc-triage { background: var(--bone, #f8fafc); border-top: 1px solid var(--hair-soft); }
+.gcc-triage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px;
+  margin-top: var(--head-gap, 30px);
+}
+.gcc-triage-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px;
+  border: 1px solid var(--hair-soft);
+  border-top: 3px solid var(--vermilion);
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 0 6px 20px rgba(5, 45, 76, .05);
+}
+.gcc-triage-card h3 { margin: 0 0 10px; }
+.gcc-triage-card p { margin: 0 0 14px; }
+.gcc-triage-link {
+  margin-top: auto;
+  color: var(--vermilion);
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.gcc-triage-link:hover,
+.gcc-triage-link:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+/* specificity fixes for older section-scoped colours */
+main section .eyebrow,
+main .gcc-roadmap .eyebrow,
+main .gcc-spotlight .gcc-spotlight-eyebrow { color: var(--ink); background: #eaf5f8; }
+main .gcc-model-table thead th,
+main .gcc-model-table th { color: var(--ink); }
+
+/* ---------- Four ways to establish your GCC (replaces Beyond the Metros) ---------- */
+.gcc-four-ways .section-heading { margin-bottom: var(--head-gap, 30px); }
+.gcc-four-ways .section-heading .lede { max-width: 82ch; margin: 0; }
+.gcc-way-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+.gcc-way-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px 20px;
+  border: 1px solid var(--hair-soft);
+  border-top: 3px solid var(--vermilion);
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 0 6px 20px rgba(5, 45, 76, .05);
+}
+.gcc-way-card .staffing-icon { margin-bottom: 16px; }
+.gcc-way-card h3 {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-family: "Source Serif 4", serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+.gcc-way-card p {
+  margin: 0 0 16px;
+  color: #475569;
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.gcc-way-card .gcc-way-engagement {
+  margin: auto 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--hair-soft);
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.gcc-way-engagement span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--vermilion);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.gcc-way-engagement strong { font-weight: 600; }
+@media (max-width: 1100px) { .gcc-way-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px)  { .gcc-way-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Location advantage ---------- */
+section.gcc-location { background: var(--white); border-top: 1px solid var(--hair-soft); }
+.gcc-location .section-heading { margin-bottom: var(--head-gap, 30px); }
+.gcc-location .section-heading .lede { max-width: 82ch; margin: 0; }
+.gcc-loc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.gcc-loc-card {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 22px;
+  border: 1px solid var(--hair-soft);
+  border-left: 3px solid var(--vermilion);
+  border-radius: 10px;
+  background: var(--bone, #f8fafc);
+}
+.gcc-loc-card h3 {
+  margin: 2px 0 8px;
+  color: var(--ink);
+  font-family: "Source Serif 4", serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+.gcc-loc-card p {
+  margin: 0;
+  color: #475569;
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.65;
+}
+@media (max-width: 1000px) { .gcc-loc-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- What we evaluate (dark) ---------- */
+section.gcc-evaluate { background: var(--ink); color: var(--on-ink); }
+.gcc-evaluate .section-heading { margin-bottom: var(--head-gap, 30px); }
+.gcc-eval-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.gcc-eval-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px;
+  border: 1px solid var(--hair-ink, rgba(234, 240, 246, .14));
+  border-radius: 10px;
+  background: rgba(234, 240, 246, .05);
+  transition: border-color .35s var(--ease), background .35s var(--ease);
+}
+.gcc-eval-card:hover { border-color: rgba(90, 159, 212, .45); background: rgba(234, 240, 246, .08); }
+.gcc-eval-num {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(90, 159, 212, .45);
+  border-radius: 8px;
+  color: var(--sky);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+.gcc-eval-card h3 {
+  margin: 0 0 10px;
+  color: var(--on-ink);
+  font-family: "Source Serif 4", serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+.gcc-eval-card p {
+  margin: 0;
+  color: var(--on-ink-muted);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.65;
+}
+@media (max-width: 1100px) { .gcc-eval-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px)  { .gcc-eval-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- What can your India team take on? ---------- */
+section.gcc-scope { background: var(--white); }
+.gcc-scope .section-heading { margin-bottom: var(--head-gap, 30px); }
+.gcc-scope .section-heading .lede { max-width: 82ch; margin: 0; }
+.gcc-scope-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+.gcc-scope-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 20px;
+  border: 1px solid var(--hair-soft);
+  border-bottom: 3px solid var(--vermilion);
+  border-radius: 10px;
+  background: var(--bone, #f8fafc);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.gcc-scope-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(5, 45, 76, .08); }
+.gcc-scope-card .staffing-icon { margin-bottom: 16px; }
+.gcc-scope-card h3 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-family: "Source Serif 4", serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+.gcc-scope-card p {
+  margin: 0;
+  color: #475569;
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.6;
+}
+@media (max-width: 1180px) { .gcc-scope-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px)  { .gcc-scope-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px)  { .gcc-scope-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .gcc-scope-card, .gcc-scope-card:hover { transition: none; transform: none; } }
+
+/* Keep the drifting glow inside each dark section — it was spilling a pale
+   strip onto the light section above */
+.gcc-overview.lit,
+.gcc-roadmap.lit,
+.gcc-evaluate.lit { overflow: clip; }
+
+/* ============================================================
+   SPACE TRIM — match the home page rhythm
+   ============================================================ */
+
+/* Section rhythm: same padding and heading gaps as Home */
+main > section.gcc-section,
+main > section.gcc-roadmap { padding-block: var(--sec-tight, clamp(32px, 3.4vw, 48px)); }
+section.gcc-overview { padding-block-end: clamp(36px, 3.6vw, 52px); }
+main .gcc-section .section-heading,
+main .gcc-roadmap .section-heading { margin-bottom: var(--head-gap, 30px); }
+.gcc-triage-grid { margin-top: 0; }
+
+/* Intro paragraphs run the full content width, as on Home */
+.gcc-four-ways .section-heading .lede,
+.gcc-location .section-heading .lede,
+.gcc-scope .section-heading .lede,
+.gcc-triage .section-heading .lede { max-width: none; }
+
+/* Icon / number sits beside the card title instead of on its own row */
+.gcc-way-card,
+.gcc-scope-card,
+.gcc-eval-card {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  grid-auto-rows: auto;
+  column-gap: 14px;
+  align-content: start;
+}
+.gcc-way-card { padding: 20px 20px 18px; }
+.gcc-scope-card { padding: 20px 18px; }
+.gcc-eval-card { padding: 20px; grid-template-columns: 40px minmax(0, 1fr); }
+.gcc-way-card .staffing-icon,
+.gcc-scope-card .staffing-icon,
+.gcc-eval-num { grid-column: 1; grid-row: 1; margin: 0; align-self: center; }
+.gcc-way-card h3,
+.gcc-scope-card h3,
+.gcc-eval-card h3 { grid-column: 2; grid-row: 1; align-self: center; margin: 0; }
+.gcc-way-card > p,
+.gcc-scope-card > p,
+.gcc-eval-card > p { grid-column: 1 / -1; margin-top: 12px; }
+.gcc-way-card > p { margin-bottom: 14px; }
+.gcc-way-card .gcc-way-engagement { grid-column: 1 / -1; align-self: end; }
+.gcc-way-card { grid-template-rows: auto auto 1fr; }
+.gcc-scope-card .staffing-icon { width: 42px; height: 42px; }
+.gcc-scope-card { grid-template-columns: 42px minmax(0, 1fr); }
+.gcc-scope-card h3 { font-size: 18px; }
+
+/* Location cards: tighter */
+.gcc-loc-card { padding: 18px 20px; }
+
+/* Implementation framework: 3 x 2 stage cards across the full width */
+.gcc-phases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 0;
+  padding-left: 0;
+}
+.gcc-phases::before,
+.gcc-phases::after { display: none; }
+.gcc-phase {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  border: 1px solid rgba(234, 240, 246, .14);
+  border-top: 2px solid var(--sky);
+  border-radius: 10px;
+  background: rgba(234, 240, 246, .05);
+}
+.gcc-phase:last-child { padding-bottom: 18px; }
+.gcc-phase::before { top: 20px; left: auto; right: 18px; }
+.gcc-phase .gcc-phase-name,
+main .gcc-phase-name {
+  display: block;
+  min-height: 17px;
+  margin: 0 0 6px;
+  padding: 0;
+  text-align: left;
+}
+.gcc-phase .gcc-phase-copy { grid-column: auto; padding-right: 18px; }
+.gcc-phase .gcc-phase-copy h3 { margin: 0 0 6px; font-size: 18px; }
+.gcc-phase .gcc-phase-copy p { max-width: none; font-size: 14.5px; line-height: 1.6; color: var(--on-ink-muted); }
+.gcc-roadmap-note { margin-top: 16px; }
+
+/* Decision triage cards */
+.gcc-triage-card { padding: 22px; }
+
+@media (max-width: 1000px) {
+  .gcc-phases { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-left: 0; }
+}
+@media (max-width: 640px) {
+  .gcc-phases { grid-template-columns: minmax(0, 1fr); }
+}
+/* Heading stack spacing owned by the heading gap, not stray margins (as Home) */
+main .section-heading > div > .lede:last-child,
+main .section-heading > div > h2:last-child { margin-bottom: 0; }
+main .section-heading > div > h2 { margin-bottom: 12px; }
 
 .cxo-cta {
   display: flex;
@@ -2915,7 +3400,7 @@ footer span { max-width: 64ch; }
   padding: clamp(22px, 2.6vw, 32px) clamp(22px, 3vw, 36px);
   border: 1px solid rgba(90, 159, 212, .28);
   border-radius: 10px;
-  background: linear-gradient(135deg, #0a4474 0%, #052d4c 60%, #041f36 100%);
+  background: linear-gradient(135deg, #0a4474 0%, var(--ink) 60%, var(--ink-deep) 100%);
   box-shadow: 0 14px 34px rgba(5, 45, 76, .18);
   position: relative;
   overflow: hidden;
@@ -2926,7 +3411,7 @@ footer span { max-width: 64ch; }
   position: absolute;
   inset: 0 auto 0 0;
   width: 4px;
-  background: linear-gradient(180deg, #8ec5ef, #1e74b2);
+  background: linear-gradient(180deg, var(--sky), var(--vermilion));
 }
 
 .cxo-cta p {
@@ -2936,7 +3421,11 @@ footer span { max-width: 64ch; }
   letter-spacing: -.01em;
 }
 
-.cxo-cta-btn {
+/* ---- Primary call-to-action button ----
+   One look for every primary action on the site (banner CTAs, hero CTA,
+   header CTA in footer.css). Colour comes from --action in tokens.css. */
+.cxo-cta-btn,
+.cta-btn {
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -2945,34 +3434,78 @@ footer span { max-width: 64ch; }
   min-height: 52px;
   max-width: 100%;
   padding: 10px 26px;
-  border: 1px solid rgba(255, 255, 255, .85);
-  border-radius: 4px;
-  background: #fff;
-  color: #052d4c;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--action);
+  color: var(--action-text);
   font: 700 15px/1.4 var(--body);
   text-align: center;
   text-decoration: none;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .22);
+  box-shadow: var(--shadow-cta);
+  transition: background .25s var(--ease), transform .2s var(--ease);
 }
 
 .cxo-cta-btn:hover,
-.cxo-cta-btn:focus-visible {
-  background: #e8f1f9;
-  color: #052d4c;
+.cxo-cta-btn:focus-visible,
+.cta-btn:hover,
+.cta-btn:focus-visible {
+  background: var(--action-hover);
+  color: var(--action-text);
+  transform: translateY(-1px);
 }
 
-.cxo-cta-btn:focus-visible {
-  outline: 2px solid #8ec5ef;
+.cxo-cta-btn:focus-visible,
+.cta-btn:focus-visible {
+  outline: 2px solid var(--sky);
   outline-offset: 3px;
 }
 
-.cxo-cta-btn .cxo-arrow {
-  color: #1e74b2;
+.cxo-cta-btn .cxo-arrow,
+.cta-btn .cxo-arrow {
+  color: inherit;
   font-size: 18px;
   line-height: 1;
+  transition: transform .25s var(--ease);
+}
+.cxo-cta-btn:hover .cxo-arrow,
+.cta-btn:hover .cxo-arrow { transform: translateX(3px); }
+
+/* ---- Secondary text link that sits beside a primary CTA ---- */
+.cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  color: var(--ink);
+  font: 600 15px/1.4 var(--body);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.cta-link:hover,
+.cta-link:focus-visible { color: var(--vermilion); }
+.cta-link span[aria-hidden] { transition: transform .25s var(--ease); }
+.cta-link:hover span[aria-hidden] { transform: translateX(3px); }
+
+/* ---- Primary + secondary pair inside a section heading ---- */
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin: 28px 0 0;
+}
+/* Secondary link on dark (.lit) sections */
+.lit .cta-link { color: var(--on-ink); }
+.lit .cta-link:hover,
+.lit .cta-link:focus-visible { color: var(--sky); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cxo-cta-btn, .cta-btn, .cxo-arrow, .cta-link span { transition: none; }
+  .cxo-cta-btn:hover, .cta-btn:hover { transform: none; }
 }
 
 @media (max-width: 680px) {
+  .cta-actions .cta-btn { flex: 1 1 100%; justify-content: center; }
   .cxo-cta {
     flex-direction: column;
     align-items: stretch;
@@ -2980,7 +3513,7 @@ footer span { max-width: 64ch; }
   }
 }
 </style>
-    <link rel="stylesheet" href="footer.css%3Fv=20261116.css"/>
+    <link rel="stylesheet" href="footer.css%3Fv=20261206.css"/>
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation"/>
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css"/>
   
@@ -3037,7 +3570,8 @@ footer span { max-width: 64ch; }
             <p class="eyebrow">GCC as a Service</p>
             <div>
               <h1 data-split="">From offshore team to fully owned center — every stage, one partner.</h1>
-              <p class="lede">The Global Capability Centre used to be a big-enterprise privilege. We make it available to the small &amp; mid-market by building fully or partially owned, compliance-ready centers equipped with complete IT infrastructure, robust governance frameworks, and top-tier staffing. Empowering innovation for global companies in India&#x27;s Tier 2 &amp; Tier 3 cities.</p>
+              <p class="lede">The Global Capability Centre used to be a big-enterprise privilege. We make it available to the small &amp; mid-market by building fully or partially owned, compliance-ready centers equipped with complete IT infrastructure, robust governance frameworks, and top-tier staffing. Start with a dedicated team, build a center you own from day one, or plan a transfer when you’re ready.</p>
+              <div class="cta-actions"><a class="cta-btn" href="contact.html#contact"><span>Discuss Your GCC Roadmap</span> <span class="cxo-arrow" aria-hidden="true">→</span></a><a class="cta-link" href="resources.html#entry-modes"><span>Compare Operating Models</span> <span aria-hidden="true">→</span></a></div>
             </div>
           </div>
           <div class="gcc-visual gcc-overview-visual" aria-hidden="true">
@@ -3062,70 +3596,75 @@ footer span { max-width: 64ch; }
             <strong><span>India GCC</span></strong>
           </div>
         </div>
-        <div class="metric-strip gcc-tiles" role="group" aria-label="How the India GCC works">
-          <span><strong>Dedicated, not shared</strong> A named team built for you — never a pooled resource.</span>
-          <span><strong>You lead, we execute</strong> Your SOPs, your reporting cadence, your playbooks always</span>
-          <span><strong>We employ</strong> Compliance, payroll, governance</span>
-        </div>
-      </section>
+        </section>
 
-      <section class="gcc-section alt section-animate" id="gcc-beyond-metros">
-        <div class="wrap"><div class="section-heading"><p class="eyebrow">Beyond the Metros</p><div><h2 data-split="">GCC setup where the economics actually work.</h2></div></div><p class="gcc-narrative">Most GCC advisory firms default to Bengaluru, Pune or Gurugram. We specialize in India&#x27;s tier 2–3 cities — deeper talent pools, lower costs, far less competition for the same hires.</p><p class="gcc-narrative">The first wave of GCCs concentrated in four or five metro clusters — and that saturation has quietly eroded the cost advantage that brought companies to India in the first place. Cities like Coimbatore, Kochi, Mysuru, Vizag, Jaipur, Indore, Raipur, and Nagpur now offer the graduate talent depth metros had a decade ago, without the saturation. These cities offer the best mix of talent, cost, stability, and government support — ideal for foreign companies testing India or building 100–500 member GCCs.</p><div class="gcc-grid">
-          <article class="gcc-card spot"><span class="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="3"></ellipse><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7"></path></svg></span><h3>Lower cost, same quality</h3><p>Real estate and comp benchmarks run well below metro equivalents.</p></article>
-          <article class="gcc-card spot"><span class="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4.5"></circle><circle cx="12" cy="12" r=".8"></circle></svg></span><h3>Far lower attrition</h3><p>Fewer competing GCC employers means retention is structurally easier.</p></article>
-          <article class="gcc-card spot"><span class="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><circle cx="17" cy="9" r="2.4"></circle><path d="M3 21v-1.5C3 16.5 5.7 15 9 15s6 1.5 6 4.5V21"></path></svg></span><h3>Underleveraged talent</h3><p>Strong regional colleges, graduates who relocate only because jobs historically weren&#x27;t local.</p></article>
-          <article class="gcc-card spot"><span class="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6l7-3z"></path></svg></span><h3>Government incentives</h3><p>State subsidies and tax benefits, factored into your setup from day one.</p></article>
-          <article class="gcc-card spot"><span class="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="10" height="18"></rect><rect x="14" y="9" width="6" height="12"></rect></svg></span><h3>Faster real estate</h3><p>Commercial space moves faster than oversaturated metro Grade-A markets.</p></article>
-          <article class="gcc-card spot"><span class="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M6 7h12M6 7l-3 6a3 3 0 0 0 6 0l-3-6zM18 7l-3 6a3 3 0 0 0 6 0l-3-6z"></path></svg></span><h3>Operational stability</h3><p>Cost efficiency and retention reinforce each other, instead of trading off.</p></article>
-        </div>
-
-          <div class="gcc-spotlight">
-            <p class="eyebrow gcc-spotlight-eyebrow">Expansion Options in Tier 2/3 cities in India – check the leading propositions</p>
-            <h3>Tier-1 Metros or Tier-2 Hubs—Full-Spectrum Delivery Across Both</h3>
-            <p>Our spotlight on Tier-2 cities highlights their growing edge in cost efficiency and talent retention, yet our execution is completely location-agnostic. Whether you establish your GCC in a Tier-1 metro or an emerging Tier-2 hub, Jobman Global delivers end-to-end entity structuring, state-level statutory compliance, talent acquisition, and workplace setup under one accountable framework.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="gcc-section section-animate" id="gcc-engagement-models">
+      <section class="gcc-section gcc-four-ways alt section-animate" id="gcc-four-ways">
         <div class="wrap">
-          <div class="section-heading"><p class="eyebrow">Our Models</p><h2 data-split="">Structured around how you want to establish.</h2></div>
-          <div class="gcc-model-table-shell spot">
-            <table class="gcc-model-table">
-              <caption>Models</caption>
-              <colgroup><col class="attr-col"/><col class="role-col"/><col class="engagement-col"/></colgroup>
-              <thead>
-                <tr><th scope="col">GCC Model</th><th scope="col">Jobman Global&#x27;s Role</th><th scope="col">Engagement Type</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">CoE (Center Of Excellence) / Micro-GCC</th>
-                  <td>Fast, lean launch partner for a focused team (25–150 people) — precision hiring for one capability, EOR-based employment to skip full entity incorporation, lighter workplace footprint</td>
-                  <td><strong>Project-Based or On-Demand</strong>, built for fast iteration and low switching cost if the pilot needs to change direction</td>
-                </tr>
-                <tr>
-                  <th scope="row">ODC (Off-shore Development Center)</th>
-                  <td>Permanent operating backbone — no transfer intended. Jobman owns how the center runs (EOR/co-employment, payroll, facilities, statutory filings) while the client retains strategic and functional direction</td>
-                  <td><strong>Hybrid or Remote Delivery</strong>, structured as a standing retainer rather than a project</td>
-                </tr>
-                <tr>
-                  <th scope="row">BOT (Build-Operate-Transfer)</th>
-                  <td>Full builder and operator for a defined runway — entity structuring, team build-out, workplace and finance operations kept transfer-ready from day one, employees on Jobman&#x27;s EOR until the client&#x27;s entity is ready to receive them</td>
-                  <td><strong>Dedicated Team + Hybrid</strong>, with a contractually defined transfer milestone (typically 12–36 months)</td>
-                </tr>
-                <tr>
-                  <th scope="row">Captive / Fully-Owned</th>
-                  <td>Setup enabler, then step back — entity incorporation, statutory registrations, leadership and core team hiring, office and IT setup, all built to the client&#x27;s own standards, handed off once the client&#x27;s internal team is self-sufficient</td>
-                  <td><strong>Project-Based or Dedicated Team</strong>, front-loaded, with a defined exit once internal capability is established</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="section-heading">
+            <p class="eyebrow">Four ways to establish your GCC in India</p>
+            <div>
+              <p class="lede">Start with a focused capability team, have Jobman Global run your centre, plan a transfer to your own entity, or own and operate the centre from day one. The options below show what Jobman Global handles and when, if at all, your team takes over operations.</p>
+            </div>
           </div>
-          <p class="gcc-model-note spot">The model you pick determines almost everything downstream — legal structure, hiring speed, governance complexity, exit flexibility, and cost. — get this wrong, and you&#x27;re often re-structuring 12–18 months in, which is expensive and disruptive.</p>
+          <div class="gcc-way-grid">
+<article class="gcc-way-card spot"><span class="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4.5"></circle><circle cx="12" cy="12" r=".8"></circle></svg></span><h3>CoE / Micro-GCC</h3><p>Launch a specialist team focused on one capability, with hiring and Employer of Record (EOR) support as needed.</p><p class="gcc-way-engagement"><span>Engagement:</span> <strong>Project-based or on-demand</strong></p></article>
+<article class="gcc-way-card spot"><span class="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"></rect><path d="M8 20h8M12 16v4"></path></svg></span><h3>Offshore Development Centre (ODC)</h3><p>You direct the work. Jobman manages employment, payroll and facilities on an ongoing basis.</p><p class="gcc-way-engagement"><span>Engagement:</span> <strong>Hybrid or remote retainer</strong></p></article>
+<article class="gcc-way-card spot"><span class="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9"></path><path d="M20 4v5h-5"></path><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15"></path><path d="M4 20v-5h5"></path></svg></span><h3>Build–Operate–Transfer (BOT)</h3><p>Jobman builds and runs your centre, then transfers it to your entity at an agreed milestone.</p><p class="gcc-way-engagement"><span>Engagement:</span> <strong>Dedicated team + hybrid delivery</strong></p></article>
+<article class="gcc-way-card spot"><span class="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18"></path><path d="M5 21V8l7-4 7 4v13"></path><path d="M9 21v-6h6v6"></path></svg></span><h3>Captive / Fully Owned</h3><p>Jobman sets up your entity, hires your core team and prepares your workplace. You run the centre after setup.</p><p class="gcc-way-engagement"><span>Engagement:</span> <strong>Project-based or dedicated team</strong></p></article>
+</div>
         </div>
       </section>
 
-      <section class="gcc-roadmap section-animate lit" id="gcc-roadmap">
+      <section class="gcc-section gcc-location section-animate" id="gcc-location-advantage">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">Location advantage</p>
+            <div>
+              <h2 data-split="">Choose the city that fits the capability—not a predetermined category.</h2>
+              <p class="lede">We support GCCs in major metros and selected emerging hubs. We help clients choose the most ideal location after thorough evaluation of talent depth, leadership access, cost, infrastructure &amp; accessibility, retention and planned scale.</p>
+            </div>
+          </div>
+          <div class="gcc-loc-grid">
+<article class="gcc-loc-card spot"><span class="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18"></path><path d="M5 21V10h4v11"></path><path d="M9 21V4h6v17"></path><path d="M15 21v-8h4v8"></path><path d="M11.5 8h1M11.5 12h1M11.5 16h1"></path></svg></span><div><h3>Metro Ecosystem.</h3><p>When deep talent markets, mature vendors, established leadership pools and strong global connectivity matter the most.</p></div></article>
+<article class="gcc-loc-card spot"><span class="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z"></path><circle cx="12" cy="11" r="2.2"></circle></svg></span><div><h3>Emerging hubs.</h3><p>When potential advantages in cost, retention and specialized local talent—are easily aligned with the idea.</p></div></article>
+<article class="gcc-loc-card spot"><span class="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="8" r="2.5"></circle><circle cx="17" cy="16" r="2.5"></circle><path d="M9.2 9.3l5.6 5.4"></path><path d="M7 10.5V20M17 13.5V4"></path></svg></span><div><h3>More than one location.</h3><p>If leadership and specialist roles need a metro base, a second hub may make sense for functions that can scale elsewhere.</p></div></article>
+</div>
+        </div>
+      </section>
+
+<section class="gcc-section gcc-evaluate section-animate lit" id="gcc-what-we-evaluate">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">What we evaluate</p>
+          </div>
+          <div class="gcc-eval-grid">
+<article class="gcc-eval-card"><span class="gcc-eval-num" aria-hidden="true">01</span><h3>Compare the full cost of operating</h3><p>Benchmark salaries, office space and setup costs across shortlisted cities to see where the savings are—and whether the location can support the work you need done.</p></article>
+<article class="gcc-eval-card"><span class="gcc-eval-num" aria-hidden="true">02</span><h3>Assess talent depth and retention</h3><p>Evaluate the local talent pool for your specific roles, from graduate pipelines to experienced hires. We also look at employer competition and hiring conditions to flag retention risks before you commit.</p></article>
+<article class="gcc-eval-card"><span class="gcc-eval-num" aria-hidden="true">03</span><h3>Check which government incentives and grants apply</h3><p>Identify relevant state incentives and assess eligibility, conditions and timelines before factoring any benefits into your business case.</p></article>
+<article class="gcc-eval-card"><span class="gcc-eval-num" aria-hidden="true">04</span><h3>Find a workplace that can scale</h3><p>Shortlist offices based on connectivity, readiness and room to grow. We help match the space and move-in timeline to your hiring plan.</p></article>
+</div>
+        </div>
+      </section>
+
+<section class="gcc-section gcc-scope section-animate" id="gcc-india-team-scope">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">What can your India team take on?</p>
+            <div>
+              <p class="lede">From building products to running shared services, your Global Capability Centre (GCC) can own work that serves your business worldwide. You define what the team delivers and how success is measured. Jobman Global helps you build the team to deliver it.</p>
+            </div>
+          </div>
+          <div class="gcc-scope-grid">
+<article class="gcc-scope-card spot"><span class="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"></path></svg></span><h3>Product &amp; Engineering</h3><p>Develop software, test releases and deliver new product features.</p></article>
+<article class="gcc-scope-card spot"><span class="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"></ellipse><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6"></path><path d="M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"></path></svg></span><h3>Data &amp; Technology</h3><p>Build data pipelines, deliver analytics and run day-to-day technology operations.</p></article>
+<article class="gcc-scope-card spot"><span class="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"></path></svg></span><h3>Business Operations</h3><p>Run a defined business function, such as customer support or order management.</p></article>
+<article class="gcc-scope-card spot"><span class="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"></rect><rect x="3" y="16" width="6" height="5" rx="1"></rect><rect x="15" y="16" width="6" height="5" rx="1"></rect><path d="M12 8v4M6 16v-4h12v4"></path></svg></span><h3>Shared Service Centres (SSCs)</h3><p>Centralise finance, HR, payroll or procurement for multiple business units or regions.</p></article>
+<article class="gcc-scope-card spot"><span class="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"></path><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"></path></svg></span><h3>Innovation Centres</h3><p>Explore emerging technologies, build prototypes and test ideas before wider rollout.</p></article>
+</div>
+        </div>
+      </section>
+
+<section class="gcc-roadmap section-animate lit" id="gcc-roadmap">
         <div class="wrap">
           <div class="section-heading"><p class="eyebrow">GCC Implementation Framework</p><div><h2 data-split="">Six stages from strategy to continuous operations</h2><p class="lede">A phased, overlapping framework designed to move from blueprint to a stable, scalable GCC.</p></div></div>
           <div class="gcc-phases">
@@ -3140,52 +3679,33 @@ footer span { max-width: 64ch; }
         </div>
       </section>
 
-      <section class="gcc-india-proof section-animate" id="gcc-india-advantage">
+      <section class="gcc-section gcc-triage section-animate" id="gcc-decision-triage">
         <div class="wrap">
           <div class="section-heading">
-            <p class="eyebrow">The India Advantage</p>
-            <h2 data-split="">Why India is the Preferred Choice of Global Firms, GCC</h2>
-          </div>
-          <div class="gcc-proof-grid" aria-label="Why global firms choose India for GCCs">
-            <article class="gcc-proof"><span class="gcc-proof-index" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M2.8 20v-1.4c0-3 2.3-4.6 5.2-4.6s5.2 1.6 5.2 4.6V20M14 15c2.8 0 5 1.4 5 4.2V20"></path></svg></span><div><h3>1. Talent at scale</h3><p>2.5M+ STEM graduates a year — the world&#x27;s deepest engineering and technology talent pool.<small style="display:block;font-size:11px;opacity:0.75;margin-top:4px">(Source: Ministry of Education AISHE Report)</small></p></div></article>
-            <article class="gcc-proof"><span class="gcc-proof-index" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="5.5" ry="2.7"></ellipse><path d="M3.5 7v4.5c0 1.5 2.5 2.7 5.5 2.7s5.5-1.2 5.5-2.7V7M3.5 11.5V16c0 1.5 2.5 2.7 5.5 2.7 1.2 0 2.3-.2 3.2-.5M17 14v6M14.5 17.5 17 20l2.5-2.5"></path></svg></span><div><h3>2. Cost without compromise</h3><p>40–60% lower operating costs compared to Western hubs, without trading down on technical capability or output quality.<small style="display:block;font-size:11px;opacity:0.75;margin-top:4px">(Source: Real estate and comp benchmarks)</small></p></div></article>
-            <article class="gcc-proof"><span class="gcc-proof-index" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M9 9h6M9 13h6M9 17h4"></path></svg></span><div><h3>3. Built for scale, not pilots</h3><p>1,750+ operational GCCs employing 1.9M+ professionals across India, proving long-term structural viability.<small style="display:block;font-size:11px;opacity:0.75;margin-top:4px">(Source: NASSCOM GCC Landscape)</small></p></div></article>
-            <article class="gcc-proof"><span class="gcc-proof-index" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></span><div><h3>4. From cost center to command center</h3><p>GCC leaders now shape AI, core product engineering, and global corporate strategy — not just back-office execution.<small style="display:block;font-size:11px;opacity:0.75;margin-top:4px">(Source: Zinnov-NASSCOM Report)</small></p></div></article>
-            <article class="gcc-proof"><span class="gcc-proof-index" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg></span><div><h3>5. Policy that keeps pace</h3><p>Special Economic Zones (SEZs), technology parks, and single-window clearances built specifically for frictionless setup.<small style="display:block;font-size:11px;opacity:0.75;margin-top:4px">(Source: Ministry of Commerce &amp; Industry)</small></p></div></article>
-            <article class="gcc-proof"><span class="gcc-proof-index" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg></span><div><h3>6. Room to de-risk</h3><p>Tier-2 hubs (Mysore, Coimbatore, Kochi, Nagpur) cut attrition 30–40% and lower real estate overhead even further.<small style="display:block;font-size:11px;opacity:0.75;margin-top:4px">(Source: Deloitte Emerging Hubs)</small></p></div></article>
-            <article class="gcc-proof"><span class="gcc-proof-index" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></span><div><h3>7. Where the market is headed</h3><p>India&#x27;s GCC market is on track to cross $100B by 2030, with over 2,200 centers projected nationwide.<small style="display:block;font-size:11px;opacity:0.75;margin-top:4px">(Source: EY-NASSCOM GCC 4.0 Report)</small></p></div></article>
-            <article class="gcc-proof"><span class="gcc-proof-index" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span><div><h3>8. Policy environment built for GCCs</h3><p>India&#x27;s government has streamlined GCC regulations, offering streamlined labor compliance and single-window approvals that reduce setup friction.<small style="display:block;font-size:11px;opacity:0.75;margin-top:4px">(Source: Invest India GCC Portal)</small></p></div></article>
-          </div>
-        </div>
-      </section>
-
-      <section class="gcc-section section-animate lit" id="gcc-decision-triage" style="background:#f8fafc;padding-top:clamp(40px, 4vw, 64px);padding-bottom:clamp(40px, 4vw, 64px);border-top:1px solid #e2e8f0">
-        <div class="wrap">
-          <div class="section-heading">
-            <p class="eyebrow" style="color:var(--vermilion);font-weight:700;letter-spacing:0.16em">CXO Decision Triage</p>
+            <p class="eyebrow">CXO Decision Triage</p>
             <div>
-              <h2 data-split="" style="color:#052d4c;font-size:clamp(26px, 3vw, 36px);font-weight:700;margin:0 0 12px;line-height:1.25">Which GCC Architecture Fits Your Timeline &amp; Capital?</h2>
-              <p class="lede" style="color:#334155;font-size:17.5px;line-height:1.6">Selecting the right operating framework determines your regulatory risk, speed-to-hire, and capital expenditure.</p>
+              <h2 data-split="">Which GCC Architecture Fits Your Timeline &amp; Capital?</h2>
+              <p class="lede">Selecting the right operating framework determines your regulatory risk, speed-to-hire, and capital expenditure.</p>
             </div>
           </div>
 
-          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:22px;margin-top:30px">
-            <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:26px;box-shadow:0 6px 20px rgba(5,45,76,0.05);border-top:3px solid #1d4ed8">
-              <h3 style="color:#052d4c;font-size:18px;margin:0 0 10px;font-weight:700">1. Need a focused engineering team without entity lock-in?</h3>
-              <p style="font-size:14px;line-height:1.6;color:#475569;margin:0 0 14px">Move to an <strong>Offshore Development Center (ODC) or Micro-GCC</strong>. A dedicated team that works exclusively on your roadmap, under Jobman infrastructure, with deep continuity and zero entity overhead.</p>
-              <a href="contact.html#contact" style="color:var(--vermilion);font-weight:700;font-size:13.5px">Explore ODC Architecture →</a>
+          <div class="gcc-triage-grid">
+            <div class="gcc-triage-card spot">
+              <h3>1. Need a focused engineering team without entity lock-in?</h3>
+              <p>Move to an <strong>Offshore Development Center (ODC) or Micro-GCC</strong>. A dedicated team that works exclusively on your roadmap, under Jobman infrastructure, with deep continuity and zero entity overhead.</p>
+              <a class="gcc-triage-link" href="contact.html#contact">Explore ODC Architecture →</a>
             </div>
 
-            <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:26px;box-shadow:0 6px 20px rgba(5,45,76,0.05);border-top:3px solid var(--vermilion)">
-              <h3 style="color:#052d4c;font-size:18px;margin:0 0 10px;font-weight:700">2. Confident in India long-term, but not ready to incorporate yet?</h3>
-              <p style="font-size:14px;line-height:1.6;color:#475569;margin:0 0 14px">Choose a <strong>Build-Operate-Transfer (BOT)</strong> engagement. Operate compliantly under our umbrella while we build toward a defined transfer milestone (12–36 months), handing over a mature, operating center.</p>
-              <a href="contact.html#contact" style="color:var(--vermilion);font-weight:700;font-size:13.5px">Explore BOT Framework →</a>
+            <div class="gcc-triage-card spot">
+              <h3>2. Confident in India long-term, but not ready to incorporate yet?</h3>
+              <p>Choose a <strong>Build-Operate-Transfer (BOT)</strong> engagement. Operate compliantly under our umbrella while we build toward a defined transfer milestone (12–36 months), handing over a mature, operating center.</p>
+              <a class="gcc-triage-link" href="contact.html#contact">Explore BOT Framework →</a>
             </div>
 
-            <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:26px;box-shadow:0 6px 20px rgba(5,45,76,0.05);border-top:3px solid #047857">
-              <h3 style="color:#052d4c;font-size:18px;margin:0 0 10px;font-weight:700">3. Ready to fully capitalize and own your India center?</h3>
-              <p style="font-size:14px;line-height:1.6;color:#475569;margin:0 0 14px">We incorporate your Wholly Owned Subsidiary and manage the complete rollout — from custom Tier-2/3 real estate and dedicated IT infrastructure to leadership hiring, with zero business disruption.</p>
-              <a href="contact.html#contact" style="color:var(--vermilion);font-weight:700;font-size:13.5px">Explore Captive GCC Setup →</a>
+            <div class="gcc-triage-card spot">
+              <h3>3. Ready to fully capitalize and own your India center?</h3>
+              <p>We incorporate your Wholly Owned Subsidiary and manage the complete rollout — from custom Tier-2/3 real estate and dedicated IT infrastructure to leadership hiring, with zero business disruption.</p>
+              <a class="gcc-triage-link" href="contact.html#contact">Explore Captive GCC Setup →</a>
             </div>
           </div>
 

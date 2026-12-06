@@ -261,49 +261,100 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
     <script>document.documentElement.classList.add("js");</script>
-    <style>
-/* ============================================================
-   JOBMAN GLOBAL — v2
-   Palette : Ink (deep charcoal-green) · Bone (warm paper) · Sand
-   Accent  : Vermilion
-   Type    : Fraunces (display serif) · IBM Plex Sans · IBM Plex Mono
+    <style>/* ============================================================
+   JOBMAN GLOBAL — SHARED DESIGN TOKENS
+   Single source of truth for colour, type, spacing and motion.
+   Injected ahead of every page stylesheet by scripts/build.mjs.
    ============================================================ */
 
 :root {
+  /* ---- Brand surfaces (navy "ink" + light "bone") ---- */
   --ink:        #052d4c;
   --ink-raise:  #073e66;
   --ink-line:   #0a5289;
+  --ink-deep:   #041f36;
   --bone:       #fafbfc;
   --bone-warm:  #f0f3f6;
   --sand:       #e8f1f9;
+  --white:      #ffffff;
 
+  /* ---- Brand blues (legacy names kept for compatibility) ---- */
   --vermilion:      #1e74b2;
   --vermilion-deep: #0a5289;
   --vermilion-text: #073e66;
   --flame:          #5a9fd4;
+  --sky:            #8ec5ef;
 
-  --on-bone:       #232b33;
-  --on-bone-muted: #5c6773;
-  --on-ink:        #eaf0f6;
-  --on-ink-muted:  #c9d6e2;
+  /* ---- Action colour: reserved for primary calls to action ONLY ----
+     #c8411a on white text = 4.9:1 (WCAG AA for normal text). */
+  --action:        #c8411a;
+  --action-hover:  #a8350f;
+  --action-text:   #ffffff;
 
-  --hair:      rgba(5, 45, 76, .14);
-  --hair-soft: rgba(5, 45, 76, .08);
-  --hair-ink:  rgba(234, 240, 246, .16);
+  /* ---- Text ---- */
+  --on-bone:        #232b33;
+  --on-bone-strong: #1e293b;
+  --on-bone-body:   #334155;
+  --on-bone-soft:   #475569;
+  --on-bone-muted:  #5c6773;
+  --on-ink:         #eaf0f6;
+  --on-ink-muted:   #c9d6e2;
 
+  /* ---- Lines ---- */
+  --hair:        rgba(5, 45, 76, .14);
+  --hair-soft:   rgba(5, 45, 76, .08);
+  --hair-ink:    rgba(234, 240, 246, .16);
+  --line-card:   #cbd5e1;
+  --line-subtle: #e2e8f0;
+
+  /* ---- Type families ---- */
   --display: "Source Serif 4", Georgia, "Times New Roman", serif;
   --body: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
+  /* ---- Type scale (use these for new work) ---- */
+  --fs-label: 11.5px;                       /* mono eyebrows / labels */
+  --fs-sm:    14px;                         /* captions, card meta */
+  --fs-base:  16px;                         /* body */
+  --fs-lead:  18px;                         /* intro / lede */
+  --fs-h4:    19px;                         /* card titles */
+  --fs-h3:    clamp(20px, 1.7vw, 24px);
+  --fs-h2:    clamp(30px, 3.2vw, 44px);
+  --fs-h1:    clamp(38px, 4.6vw, 62px);
+
+  /* ---- Layout ---- */
   --gut: clamp(14px, 3.52vw, 42px);
   --sec: clamp(28px, 3.5vw, 50px);
+  --sec-compact: clamp(40px, 4vw, 64px);
+  --sec-tight: clamp(32px, 3.4vw, 48px);    /* home page section rhythm */
+  --head-gap: clamp(20px, 2.1vw, 30px);     /* section heading -> content */
+  --header-h: 79px;                         /* fixed site header height */
   --wrap: 1280px;
 
+  /* ---- Shape & depth ---- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --shadow-card: 0 4px 14px rgba(5, 45, 76, .05);
+  --shadow-lift: 0 14px 30px rgba(5, 45, 76, .10);
+  --shadow-cta:  0 8px 22px rgba(0, 0, 0, .22);
+
+  /* ---- Motion ---- */
   --ease: cubic-bezier(.2, .7, .3, 1);
   --out:  cubic-bezier(.16, 1, .3, 1);
 }
+
+
+/* ============================================================
+   JOBMAN GLOBAL — v2
+   Palette : Ink (navy) · Bone (light paper) · Sand · Action (CTA only)
+   Type    : Source Serif 4 · IBM Plex Sans · IBM Plex Mono
+   Tokens  : see tokens.css
+   ============================================================ */
+
+/* Design tokens live in tokens.css (shared by every page). */
 
 * { box-sizing: border-box; }
 
@@ -562,8 +613,8 @@ section:not(.hero) { padding-block: var(--sec); }
 }
 .button:hover::before { transform: translateY(0); }
 
-.button.primary { background: var(--vermilion-deep); color: #fff; }
-.button.primary::before { background: var(--ink); }
+.button.primary { background: var(--action); color: var(--action-text); }
+.button.primary::before { background: var(--action-hover); }
 
 .button.secondary { border-color: var(--hair); color: var(--on-bone); }
 .button.secondary::before { background: var(--ink); }
@@ -1164,7 +1215,7 @@ section:not(.hero) { padding-block: var(--sec); }
 .provider-table tbody tr:last-child td { border-bottom: 0; }
 .provider-table th {
   color: var(--on-bone);
-  background: #e8f1f9;
+  background: var(--sand);
   font-family: var(--mono);
   font-size: 11.5px;
   font-weight: 600;
@@ -1183,7 +1234,7 @@ section:not(.hero) { padding-block: var(--sec); }
   background: var(--bone);
   text-align: left;
 }
-.provider-table th:first-child { z-index: 3; background: #e8f1f9; }
+.provider-table th:first-child { z-index: 3; background: var(--sand); }
 .provider-table tbody th {
   font-family: inherit;
   font-size: 13px;
@@ -1634,7 +1685,7 @@ section:not(.hero) { padding-block: var(--sec); }
   margin-top: 26px;
   padding: 13px 18px 13px 14px;
   border: 1px solid rgba(255, 255, 255, .28);
-  border-left: 4px solid #5a9fd4;
+  border-left: 4px solid var(--flame);
   border-radius: 8px;
   background: rgba(255, 255, 255, .07);
   color: #fff;
@@ -1648,7 +1699,7 @@ section:not(.hero) { padding-block: var(--sec); }
 .hero-link-box:hover {
   background: rgba(255, 255, 255, .13);
   border-color: rgba(255, 255, 255, .5);
-  border-left-color: #8ec5ef;
+  border-left-color: var(--sky);
   transform: translateY(-2px);
 }
 .hero-link-box-icon {
@@ -1658,13 +1709,13 @@ section:not(.hero) { padding-block: var(--sec); }
   height: 32px;
   border-radius: 6px;
   background: rgba(142, 197, 239, .18);
-  color: #8ec5ef;
+  color: var(--sky);
   flex: 0 0 auto;
 }
 .hero-link-box-icon svg { width: 18px; height: 18px; }
 .hero-link-box-text { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .35); text-underline-offset: 4px; }
 .hero-link-box:hover .hero-link-box-text { text-decoration-color: #fff; }
-.hero-link-box-arrow { color: #8ec5ef; transition: transform .3s var(--out); }
+.hero-link-box-arrow { color: var(--sky); transition: transform .3s var(--out); }
 .hero-link-box:hover .hero-link-box-arrow { transform: translateX(4px); }
 @media (max-width: 680px) {
   .hero-link-box { display: flex; width: 100%; font-size: 14.5px; }
@@ -1735,6 +1786,23 @@ section.company { padding-block: clamp(29px, 3.52vw, 48px); }
 .our-story .section-heading .lede { max-width: none; margin: 14px 0 0; }
 .our-story .section-heading .lede:last-child strong { color: var(--ink); }
 #our-story { scroll-margin-top: 96px; }
+/* Community commitment — white section after the dark Advisory Board, styled like Our Story */
+.community { background: var(--white); }
+.community .section-heading { margin-bottom: 0; }
+.community .section-heading .lede { max-width: none; margin: 14px 0 0; }
+.community .section-heading .lede:first-child { margin-top: 0; }
+.community .lede strong { color: var(--ink); font-weight: 700; }
+#community { scroll-margin-top: 96px; }
+.community-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--vermilion);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color .3s var(--ease);
+}
+.community-link:hover,
+.community-link:focus-visible { color: var(--vermilion); }
 main > section:not(.company) { padding-block: clamp(31px, 3.87vw, 54px); }
 .company .section-heading { margin-bottom: clamp(16px, 2.11vw, 26px); }
 .company-grid {
@@ -1750,8 +1818,8 @@ main > section:not(.company) { padding-block: clamp(31px, 3.87vw, 54px); }
   flex-direction: column;
   overflow: hidden;
   padding: clamp(24px, 2.6vw, 36px);
-  border: 1px solid #cbd5e1;
-  border-top: 3px solid #052d4c;
+  border: 1px solid var(--line-card);
+  border-top: 3px solid var(--ink);
   border-radius: 8px;
   background: #fff;
   box-shadow: 0 4px 14px rgba(5, 45, 76, 0.05);
@@ -1761,7 +1829,7 @@ main > section:not(.company) { padding-block: clamp(31px, 3.87vw, 54px); }
 
 .company-grid > .company-section:hover {
   transform: translateY(-4px);
-  border-top-color: #d84315;
+  border-top-color: var(--vermilion);
   box-shadow: 0 14px 30px rgba(5, 45, 76, 0.10);
 }
 
@@ -1801,7 +1869,7 @@ main > section:not(.company) { padding-block: clamp(31px, 3.87vw, 54px); }
 .company-grid h3 {
   position: relative;
   margin-bottom: 14px;
-  color: #052d4c;
+  color: var(--ink);
   font-family: "Source Serif 4", serif;
   font-size: clamp(22px, 2vw, 28px);
   font-weight: 700;
@@ -1813,7 +1881,7 @@ main .section-heading h2,
 .leadership h2,
 .advisory h2,
 .our-story h2 {
-  color: #052d4c;
+  color: var(--ink);
   font-family: "Source Serif 4", serif;
   font-size: clamp(26px, 3vw, 36px);
   font-weight: 700;
@@ -1834,7 +1902,7 @@ main .section-heading h2,
 .leader-card h3,
 .advisory h3,
 .company-grid h3 {
-  color: #052d4c;
+  color: var(--ink);
   font-family: "Source Serif 4", serif;
   font-weight: 700;
   letter-spacing: -.02em;
@@ -1842,7 +1910,7 @@ main .section-heading h2,
 /* Red eyebrows (as on the home page) — every section except the hero */
 main section:not(.company-hero) .eyebrow,
 .advisory .eyebrow {
-  color: #d84315;
+  color: var(--vermilion);
   font-weight: 700;
   font-size: 12.5px;
   letter-spacing: .16em;
@@ -1867,7 +1935,7 @@ main section:not(.company-hero) .eyebrow,
   font-size: 15.5px;
   line-height: 1.65;
 }
-.company-grid p strong { color: #052d4c; font-weight: 700; }
+.company-grid p strong { color: var(--ink); font-weight: 700; }
 
 .company-grid > .company-section:nth-child(-n+2) > p { max-width: none; }
 
@@ -2616,7 +2684,7 @@ footer {
   align-items: center;
   padding: 31px var(--gut);
   border-top: 1px solid var(--hair-ink);
-  background: #073e66;
+  background: var(--ink-raise);
   color: var(--on-ink-muted);
   font-size: 14px;
 }
@@ -2789,6 +2857,118 @@ footer span { max-width: 64ch; }
   .accordion-grid details > p, .faq details > p { padding-right: 0; }
 }
 
+/* ============================================================
+   TYPE ALIGNMENT WITH THE HOME PAGE
+   One source of truth for eyebrows, titles, ledes, names and tags so
+   About Us reads exactly like Home.
+   ============================================================ */
+
+/* Eyebrows — the home-page chip: pale panel, ink text, vermilion rule */
+main .eyebrow,
+main section:not(.company-hero) .eyebrow,
+.advisory .eyebrow,
+.company-hero .eyebrow {
+  display: flex;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  gap: 12px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: #eaf5f8;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+main .eyebrow::before { background: var(--vermilion); margin-top: .62em; }
+
+/* Section titles — home scale and tracking */
+main .section-heading h2,
+.leadership h2,
+.advisory h2,
+.our-story h2 {
+  font-size: clamp(28px, 3.2vw, 38px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+}
+
+/* Ledes — home size/weight; strong ink on light sections, soft ice on dark */
+main .lede {
+  font-family: var(--body);
+  font-size: 18px;
+  font-weight: 450;
+  line-height: 1.6;
+  color: var(--on-bone-strong);
+}
+.company-hero .lede,
+.company-hero .section-heading .lede,
+.advisory .lede { color: var(--on-ink-muted); }
+
+/* Leader names — the same bold serif as every other title */
+.leadership .leader-identity h3 {
+  font-size: clamp(26px, 2.4vw, 32px);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+}
+.leadership .leader-card .company-kicker { font-size: 12px; letter-spacing: .16em; }
+.leadership .leader-card p:not(.company-kicker):not(.leader-linkedin):not(.leader-principles-title) {
+  color: var(--on-bone-strong);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+/* Personal guiding principles — card treatment used on Home callouts */
+.leader-principles {
+  margin: 20px 0 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--hair-soft);
+  border-left: 3px solid var(--vermilion);
+  border-radius: 6px;
+  background: var(--white);
+}
+.leadership .leader-card .leader-principles-title {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.leader-principles ol {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--on-bone-strong);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* Tags — one pill style everywhere, aligned to the text edge */
+ul.advisory-tags { padding-left: 0; padding-right: 0; margin-left: 0; list-style: none; }
+.advisory-tags li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.advisory-card .advisory-tags li { border: 1px solid var(--hair-ink); color: var(--on-ink-muted); }
+.leader-copy .advisory-tags li { border: 1px solid var(--hair-soft); background: #eaf5f8; color: var(--ink); }
+
+/* Advisory card body — home dark-card body size */
+.advisory-card p { font-size: 14.5px; line-height: 1.55; }
+
+/* Community — light-section lede already uses the strong ink above */
+
 .cxo-cta {
   display: flex;
   align-items: center;
@@ -2798,7 +2978,7 @@ footer span { max-width: 64ch; }
   padding: clamp(22px, 2.6vw, 32px) clamp(22px, 3vw, 36px);
   border: 1px solid rgba(90, 159, 212, .28);
   border-radius: 10px;
-  background: linear-gradient(135deg, #0a4474 0%, #052d4c 60%, #041f36 100%);
+  background: linear-gradient(135deg, #0a4474 0%, var(--ink) 60%, var(--ink-deep) 100%);
   box-shadow: 0 14px 34px rgba(5, 45, 76, .18);
   position: relative;
   overflow: hidden;
@@ -2809,7 +2989,7 @@ footer span { max-width: 64ch; }
   position: absolute;
   inset: 0 auto 0 0;
   width: 4px;
-  background: linear-gradient(180deg, #8ec5ef, #1e74b2);
+  background: linear-gradient(180deg, var(--sky), var(--vermilion));
 }
 
 .cxo-cta p {
@@ -2819,7 +2999,11 @@ footer span { max-width: 64ch; }
   letter-spacing: -.01em;
 }
 
-.cxo-cta-btn {
+/* ---- Primary call-to-action button ----
+   One look for every primary action on the site (banner CTAs, hero CTA,
+   header CTA in footer.css). Colour comes from --action in tokens.css. */
+.cxo-cta-btn,
+.cta-btn {
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -2828,34 +3012,78 @@ footer span { max-width: 64ch; }
   min-height: 52px;
   max-width: 100%;
   padding: 10px 26px;
-  border: 1px solid rgba(255, 255, 255, .85);
-  border-radius: 4px;
-  background: #fff;
-  color: #052d4c;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--action);
+  color: var(--action-text);
   font: 700 15px/1.4 var(--body);
   text-align: center;
   text-decoration: none;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .22);
+  box-shadow: var(--shadow-cta);
+  transition: background .25s var(--ease), transform .2s var(--ease);
 }
 
 .cxo-cta-btn:hover,
-.cxo-cta-btn:focus-visible {
-  background: #e8f1f9;
-  color: #052d4c;
+.cxo-cta-btn:focus-visible,
+.cta-btn:hover,
+.cta-btn:focus-visible {
+  background: var(--action-hover);
+  color: var(--action-text);
+  transform: translateY(-1px);
 }
 
-.cxo-cta-btn:focus-visible {
-  outline: 2px solid #8ec5ef;
+.cxo-cta-btn:focus-visible,
+.cta-btn:focus-visible {
+  outline: 2px solid var(--sky);
   outline-offset: 3px;
 }
 
-.cxo-cta-btn .cxo-arrow {
-  color: #1e74b2;
+.cxo-cta-btn .cxo-arrow,
+.cta-btn .cxo-arrow {
+  color: inherit;
   font-size: 18px;
   line-height: 1;
+  transition: transform .25s var(--ease);
+}
+.cxo-cta-btn:hover .cxo-arrow,
+.cta-btn:hover .cxo-arrow { transform: translateX(3px); }
+
+/* ---- Secondary text link that sits beside a primary CTA ---- */
+.cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  color: var(--ink);
+  font: 600 15px/1.4 var(--body);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.cta-link:hover,
+.cta-link:focus-visible { color: var(--vermilion); }
+.cta-link span[aria-hidden] { transition: transform .25s var(--ease); }
+.cta-link:hover span[aria-hidden] { transform: translateX(3px); }
+
+/* ---- Primary + secondary pair inside a section heading ---- */
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin: 28px 0 0;
+}
+/* Secondary link on dark (.lit) sections */
+.lit .cta-link { color: var(--on-ink); }
+.lit .cta-link:hover,
+.lit .cta-link:focus-visible { color: var(--sky); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cxo-cta-btn, .cta-btn, .cxo-arrow, .cta-link span { transition: none; }
+  .cxo-cta-btn:hover, .cta-btn:hover { transform: none; }
 }
 
 @media (max-width: 680px) {
+  .cta-actions .cta-btn { flex: 1 1 100%; justify-content: center; }
   .cxo-cta {
     flex-direction: column;
     align-items: stretch;
@@ -2863,7 +3091,7 @@ footer span { max-width: 64ch; }
   }
 }
 </style>
-    <link rel="stylesheet" href="footer.css%3Fv=20261116.css"/>
+    <link rel="stylesheet" href="footer.css%3Fv=20261206.css"/>
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation"/>
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css"/>
   
@@ -2977,9 +3205,9 @@ footer span { max-width: 64ch; }
                   <p>Akhil is a Business consulting &amp; management expert with nearly two decades of experience spanning investment banking operations (JP Morgan India), human resource management, payroll, consulting, compliance, and staffing. That range across domains gave him something rare: a panoramic view of how organizations actually function — and where the seams typically tear.</p>
                   <p>In mid-2024, Akhil founded Jobman Global around a straightforward premise: companies entering or expanding in India shouldn&#x27;t have to assemble a fragile coalition of five different vendors to handle HR, legal, payroll, talent, and workspace. Jobman was designed to bring these functions under one accountable relationship.</p>
                   
-                  <div style="margin:20px 0 16px 0;padding:16px 20px;background:#f8fafc;border-left:3px solid #0369a1;border-radius:4px">
-                    <p style="font-weight:700;color:#0f2744;margin-bottom:8px;font-size:0.92rem;text-transform:uppercase;letter-spacing:0.04em">Personal Guiding Principles</p>
-                    <ol style="margin:0;padding-left:20px;color:#334155;font-size:0.92rem;line-height:1.6">
+                  <div class="leader-principles">
+                    <p class="leader-principles-title">Personal Guiding Principles</p>
+                    <ol>
                       <li><em>Stop existing and start living.</em></li>
                       <li><em>Evolve and excel through continuous learning.</em></li>
                       <li><em>Aspire to reach your potential.</em></li>
@@ -2994,7 +3222,7 @@ footer span { max-width: 64ch; }
                   </p>
                 </div>
                 <figure class="leader-photo leader-photo-crop">
-                  <img class="leader-photo-top" src="team-photos/akhil-kedia.jpg" alt="Akhil Kedia, Chief Executive Officer of Jobman Global" loading="lazy"/>
+                  <img class="leader-photo-top" src="team-photos/akhil-kedia-portrait.jpg" alt="Akhil Kedia, Chief Executive Officer of Jobman Global" loading="lazy"/>
                 </figure>
               </section>
               </div>
@@ -3006,10 +3234,10 @@ footer span { max-width: 64ch; }
                   </div>
                   <p>Stephan is a seasoned Swiss business strategist and enterprise leader with over 20 years of experience driving international growth, corporate transformation, and operational scaling across European mid-market enterprises and technology scale-ups. His background bridges high-level boardroom strategy with pragmatic operational execution.</p>
                   <p>Holding an MBA in Strategy and Communication and executive credentials from INSEAD, Stephan leads Jobman Global’s Europe Desk from Basel, Switzerland. He serves as the primary strategic counterpart for European CXOs — providing timezone-friendly advisory, market-entry evaluation, and direct governance alignment with Jobman&#x27;s on-ground delivery teams in Bengaluru.</p>
-                  <ul class="advisory-tags" style="display:flex;gap:8px;list-style:none;padding:0;margin:16px 0">
-                    <li style="background:#e0f2fe;color:#0369a1;padding:4px 10px;border-radius:4px;font-size:0.8rem;font-weight:600">Strategy</li>
-                    <li style="background:#e0f2fe;color:#0369a1;padding:4px 10px;border-radius:4px;font-size:0.8rem;font-weight:600">Growth</li>
-                    <li style="background:#e0f2fe;color:#0369a1;padding:4px 10px;border-radius:4px;font-size:0.8rem;font-weight:600">People Empowerment</li>
+                  <ul class="advisory-tags">
+                    <li>Strategy</li>
+                    <li>Growth</li>
+                    <li>People Empowerment</li>
                   </ul>
                   <p class="leader-linkedin">
                     <a href="https://www.linkedin.com/in/stephan-buchli-b6574a/" target="_blank" rel="noopener noreferrer" aria-label="Stephan Buchli on LinkedIn">
@@ -3106,6 +3334,18 @@ footer span { max-width: 64ch; }
           <div class="cxo-cta">
             <p>Discuss your India plans directly with an experienced advisor.</p>
             <a class="cxo-cta-btn" href="contact.html#contact"><span class="cxo-label">Speak With Our Leadership Team</span> <span class="cxo-arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="community section-animate" id="community">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">Our Commitment to the Community</p>
+            <div>
+              <p class="lede">At Jobman Global, we pledge to make community support an ongoing part of our work. We believe that financial hardship should not stand in the way of a child’s education or an adult’s chance to earn a livelihood. Our focus is on supporting initiatives that make education and practical skills training more accessible to people who face those barriers.</p>
+              <p class="lede">Our founder, <strong>Akhil Kedia</strong>, also serves in an unpaid capacity as <strong>Director – Growth and Relations</strong> at <a class="community-link" href="https://ckctrust.org/" target="_blank" rel="noopener noreferrer"><strong>Chaitanya Kuteer Charitable Trust</strong></a> in Kannamangala, Bengaluru. The trust supports underprivileged children’s education and provides tuitions and vocational training, helping them develop skills they can use to earn a living and grow in life.</p>
+            </div>
           </div>
         </div>
       </section>
