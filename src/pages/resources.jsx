@@ -80,10 +80,10 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />{"\n    "}
     <link rel="preconnect" href="https://fonts.googleapis.com" />{"\n    "}
     <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />{"\n    "}
-    <link href={"https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"} rel="stylesheet" />{"\n    "}
+    <link href={"https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"} rel="stylesheet" />{"\n    "}
     <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js");' }} />{"\n    "}
     <style dangerouslySetInnerHTML={{ __html: css }} />{"\n    "}
-    <link rel="stylesheet" href="footer.css%3Fv=20261116.css" />{"\n    "}
+    <link rel="stylesheet" href="footer.css%3Fv=20261206.css" />{"\n    "}
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css" />{"\n  "}
   {"\n  "}

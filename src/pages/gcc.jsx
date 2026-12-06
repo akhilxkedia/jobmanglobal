@@ -80,10 +80,10 @@ export default function GccPage({ css, structuredData, interaction, cloudflare }
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />{"\n    "}
     <link rel="preconnect" href="https://fonts.googleapis.com" />{"\n    "}
     <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />{"\n    "}
-    <link href={"https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"} rel="stylesheet" />{"\n    "}
+    <link href={"https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"} rel="stylesheet" />{"\n    "}
     <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js");' }} />{"\n    "}
     <style dangerouslySetInnerHTML={{ __html: css }} />{"\n    "}
-    <link rel="stylesheet" href="footer.css%3Fv=20261116.css" />{"\n    "}
+    <link rel="stylesheet" href="footer.css%3Fv=20261206.css" />{"\n    "}
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css" />{"\n  "}
   {"\n  "}
@@ -102,7 +102,11 @@ export default function GccPage({ css, structuredData, interaction, cloudflare }
             <p className="eyebrow">GCC as a Service</p>{"\n            "}
             <div>{"\n              "}
               <h1 data-split="">From offshore team to fully owned center — every stage, one partner.</h1>{"\n              "}
-              <p className="lede">The Global Capability Centre used to be a big-enterprise privilege. We make it available to the small &amp; mid-market by building fully or partially owned, compliance-ready centers equipped with complete IT infrastructure, robust governance frameworks, and top-tier staffing. Empowering innovation for global companies in India's Tier 2 &amp; Tier 3 cities.</p>{"\n            "}
+              <p className="lede">The Global Capability Centre used to be a big-enterprise privilege. We make it available to the small &amp; mid-market by building fully or partially owned, compliance-ready centers equipped with complete IT infrastructure, robust governance frameworks, and top-tier staffing. Start with a dedicated team, build a center you own from day one, or plan a transfer when you’re ready.</p>{"\n              "}
+              <div className="cta-actions">
+                <a className="cta-btn" href="contact.html#contact"><span>Discuss Your GCC Roadmap</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
+                <a className="cta-link" href="resources.html#entry-modes"><span>Compare Operating Models</span>{" "}<span aria-hidden="true">→</span></a>
+              </div>{"\n            "}
             </div>{"\n          "}
           </div>{"\n          "}
           <div className="gcc-visual gcc-overview-visual" aria-hidden="true">{"\n            "}
@@ -127,69 +131,74 @@ export default function GccPage({ css, structuredData, interaction, cloudflare }
             <strong><span>India GCC</span></strong>{"\n          "}
           </div>{"\n        "}
         </div>{"\n        "}
-        <div className="metric-strip gcc-tiles" role="group" aria-label="How the India GCC works">{"\n          "}
-          <span><strong>Dedicated, not shared</strong>{" A named team built for you — never a pooled resource."}</span>{"\n          "}
-          <span><strong>You lead, we execute</strong>{" Your SOPs, your reporting cadence, your playbooks always"}</span>{"\n          "}
-          <span><strong>We employ</strong>{" Compliance, payroll, governance"}</span>{"\n        "}
-        </div>{"\n      "}
       </section>{"\n"}
 {"\n      "}
-      <section className="gcc-section alt section-animate" id="gcc-beyond-metros">{"\n        "}
-        <div className="wrap"><div className="section-heading"><p className="eyebrow">Beyond the Metros</p><div><h2 data-split="">GCC setup where the economics actually work.</h2></div></div><p className="gcc-narrative">Most GCC advisory firms default to Bengaluru, Pune or Gurugram. We specialize in India's tier 2–3 cities — deeper talent pools, lower costs, far less competition for the same hires.</p><p className="gcc-narrative">The first wave of GCCs concentrated in four or five metro clusters — and that saturation has quietly eroded the cost advantage that brought companies to India in the first place. Cities like Coimbatore, Kochi, Mysuru, Vizag, Jaipur, Indore, Raipur, and Nagpur now offer the graduate talent depth metros had a decade ago, without the saturation. These cities offer the best mix of talent, cost, stability, and government support — ideal for foreign companies testing India or building 100–500 member GCCs.</p><div className="gcc-grid">{"\n          "}
-          <article className="gcc-card spot"><span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="3" /><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7" /></svg></span><h3>Lower cost, same quality</h3><p>Real estate and comp benchmarks run well below metro equivalents.</p></article>{"\n          "}
-          <article className="gcc-card spot"><span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r=".8" /></svg></span><h3>Far lower attrition</h3><p>Fewer competing GCC employers means retention is structurally easier.</p></article>{"\n          "}
-          <article className="gcc-card spot"><span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3" /><circle cx="17" cy="9" r="2.4" /><path d="M3 21v-1.5C3 16.5 5.7 15 9 15s6 1.5 6 4.5V21" /></svg></span><h3>Underleveraged talent</h3><p>Strong regional colleges, graduates who relocate only because jobs historically weren't local.</p></article>{"\n          "}
-          <article className="gcc-card spot"><span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6l7-3z" /></svg></span><h3>Government incentives</h3><p>State subsidies and tax benefits, factored into your setup from day one.</p></article>{"\n          "}
-          <article className="gcc-card spot"><span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="10" height="18" /><rect x="14" y="9" width="6" height="12" /></svg></span><h3>Faster real estate</h3><p>Commercial space moves faster than oversaturated metro Grade-A markets.</p></article>{"\n          "}
-          <article className="gcc-card spot"><span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M6 7h12M6 7l-3 6a3 3 0 0 0 6 0l-3-6zM18 7l-3 6a3 3 0 0 0 6 0l-3-6z" /></svg></span><h3>Operational stability</h3><p>Cost efficiency and retention reinforce each other, instead of trading off.</p></article>{"\n        "}
-        </div>{"\n"}
-{"\n          "}
-          <div className="gcc-spotlight">{"\n            "}
-            <p className="eyebrow gcc-spotlight-eyebrow">Expansion Options in Tier 2/3 cities in India – check the leading propositions</p>{"\n            "}
-            <h3>Tier-1 Metros or Tier-2 Hubs—Full-Spectrum Delivery Across Both</h3>{"\n            "}
-            <p>Our spotlight on Tier-2 cities highlights their growing edge in cost efficiency and talent retention, yet our execution is completely location-agnostic. Whether you establish your GCC in a Tier-1 metro or an emerging Tier-2 hub, Jobman Global delivers end-to-end entity structuring, state-level statutory compliance, talent acquisition, and workplace setup under one accountable framework.</p>{"\n          "}
+      <section className="gcc-section gcc-four-ways alt section-animate" id="gcc-four-ways">{"\n        "}
+        <div className="wrap">{"\n          "}
+          <div className="section-heading">{"\n            "}
+            <p className="eyebrow">Four ways to establish your GCC in India</p>{"\n            "}
+            <div>{"\n              "}
+              <p className="lede">Start with a focused capability team, have Jobman Global run your centre, plan a transfer to your own entity, or own and operate the centre from day one. The options below show what Jobman Global handles and when, if at all, your team takes over operations.</p>{"\n            "}
+            </div>{"\n          "}
+          </div>{"\n          "}
+          <div className="gcc-way-grid">{"\n"}
+            <article className="gcc-way-card spot"><span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r=".8" /></svg></span><h3>CoE / Micro-GCC</h3><p>Launch a specialist team focused on one capability, with hiring and Employer of Record (EOR) support as needed.</p><p className="gcc-way-engagement"><span>Engagement:</span>{" "}<strong>Project-based or on-demand</strong></p></article>{"\n"}
+            <article className="gcc-way-card spot"><span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5" /><path d="M8 20h8M12 16v4" /></svg></span><h3>Offshore Development Centre (ODC)</h3><p>You direct the work. Jobman manages employment, payroll and facilities on an ongoing basis.</p><p className="gcc-way-engagement"><span>Engagement:</span>{" "}<strong>Hybrid or remote retainer</strong></p></article>{"\n"}
+            <article className="gcc-way-card spot"><span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9" /><path d="M20 4v5h-5" /><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15" /><path d="M4 20v-5h5" /></svg></span><h3>Build–Operate–Transfer (BOT)</h3><p>Jobman builds and runs your centre, then transfers it to your entity at an agreed milestone.</p><p className="gcc-way-engagement"><span>Engagement:</span>{" "}<strong>Dedicated team + hybrid delivery</strong></p></article>{"\n"}
+            <article className="gcc-way-card spot"><span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18" /><path d="M5 21V8l7-4 7 4v13" /><path d="M9 21v-6h6v6" /></svg></span><h3>Captive / Fully Owned</h3><p>Jobman sets up your entity, hires your core team and prepares your workplace. You run the centre after setup.</p><p className="gcc-way-engagement"><span>Engagement:</span>{" "}<strong>Project-based or dedicated team</strong></p></article>{"\n"}
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}
 {"\n      "}
-      <section className="gcc-section section-animate" id="gcc-engagement-models">{"\n        "}
+      <section className="gcc-section gcc-location section-animate" id="gcc-location-advantage">{"\n        "}
         <div className="wrap">{"\n          "}
-          <div className="section-heading"><p className="eyebrow">Our Models</p><h2 data-split="">Structured around how you want to establish.</h2></div>{"\n          "}
-          <div className="gcc-model-table-shell spot">{"\n            "}
-            <table className="gcc-model-table">{"\n              "}
-              <caption>Models</caption>{"\n              "}
-              <colgroup><col className="attr-col" /><col className="role-col" /><col className="engagement-col" /></colgroup>{"\n              "}
-              <thead>{"\n                "}
-                <tr><th scope="col">GCC Model</th><th scope="col">Jobman Global's Role</th><th scope="col">Engagement Type</th></tr>{"\n              "}
-              </thead>{"\n              "}
-              <tbody>{"\n                "}
-                <tr>{"\n                  "}
-                  <th scope="row">CoE (Center Of Excellence) / Micro-GCC</th>{"\n                  "}
-                  <td>Fast, lean launch partner for a focused team (25–150 people) — precision hiring for one capability, EOR-based employment to skip full entity incorporation, lighter workplace footprint</td>{"\n                  "}
-                  <td><strong>Project-Based or On-Demand</strong>, built for fast iteration and low switching cost if the pilot needs to change direction</td>{"\n                "}
-                </tr>{"\n                "}
-                <tr>{"\n                  "}
-                  <th scope="row">ODC (Off-shore Development Center)</th>{"\n                  "}
-                  <td>Permanent operating backbone — no transfer intended. Jobman owns how the center runs (EOR/co-employment, payroll, facilities, statutory filings) while the client retains strategic and functional direction</td>{"\n                  "}
-                  <td><strong>Hybrid or Remote Delivery</strong>, structured as a standing retainer rather than a project</td>{"\n                "}
-                </tr>{"\n                "}
-                <tr>{"\n                  "}
-                  <th scope="row">BOT (Build-Operate-Transfer)</th>{"\n                  "}
-                  <td>Full builder and operator for a defined runway — entity structuring, team build-out, workplace and finance operations kept transfer-ready from day one, employees on Jobman's EOR until the client's entity is ready to receive them</td>{"\n                  "}
-                  <td><strong>Dedicated Team + Hybrid</strong>, with a contractually defined transfer milestone (typically 12–36 months)</td>{"\n                "}
-                </tr>{"\n                "}
-                <tr>{"\n                  "}
-                  <th scope="row">Captive / Fully-Owned</th>{"\n                  "}
-                  <td>Setup enabler, then step back — entity incorporation, statutory registrations, leadership and core team hiring, office and IT setup, all built to the client's own standards, handed off once the client's internal team is self-sufficient</td>{"\n                  "}
-                  <td><strong>Project-Based or Dedicated Team</strong>, front-loaded, with a defined exit once internal capability is established</td>{"\n                "}
-                </tr>{"\n              "}
-              </tbody>{"\n            "}
-            </table>{"\n          "}
+          <div className="section-heading">{"\n            "}
+            <p className="eyebrow">Location advantage</p>{"\n            "}
+            <div>{"\n              "}
+              <h2 data-split="">Choose the city that fits the capability—not a predetermined category.</h2>{"\n              "}
+              <p className="lede">We support GCCs in major metros and selected emerging hubs. We help clients choose the most ideal location after thorough evaluation of talent depth, leadership access, cost, infrastructure &amp; accessibility, retention and planned scale.</p>{"\n            "}
+            </div>{"\n          "}
           </div>{"\n          "}
-          <p className="gcc-model-note spot">The model you pick determines almost everything downstream — legal structure, hiring speed, governance complexity, exit flexibility, and cost. — get this wrong, and you're often re-structuring 12–18 months in, which is expensive and disruptive.</p>{"\n        "}
+          <div className="gcc-loc-grid">{"\n"}
+            <article className="gcc-loc-card spot"><span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18" /><path d="M5 21V10h4v11" /><path d="M9 21V4h6v17" /><path d="M15 21v-8h4v8" /><path d="M11.5 8h1M11.5 12h1M11.5 16h1" /></svg></span><div><h3>Metro Ecosystem.</h3><p>When deep talent markets, mature vendors, established leadership pools and strong global connectivity matter the most.</p></div></article>{"\n"}
+            <article className="gcc-loc-card spot"><span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z" /><circle cx="12" cy="11" r="2.2" /></svg></span><div><h3>Emerging hubs.</h3><p>When potential advantages in cost, retention and specialized local talent—are easily aligned with the idea.</p></div></article>{"\n"}
+            <article className="gcc-loc-card spot"><span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="8" r="2.5" /><circle cx="17" cy="16" r="2.5" /><path d="M9.2 9.3l5.6 5.4" /><path d="M7 10.5V20M17 13.5V4" /></svg></span><div><h3>More than one location.</h3><p>If leadership and specialist roles need a metro base, a second hub may make sense for functions that can scale elsewhere.</p></div></article>{"\n"}
+          </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}
-{"\n      "}
+{"\n"}
+      <section className="gcc-section gcc-evaluate section-animate lit" id="gcc-what-we-evaluate">{"\n        "}
+        <div className="wrap">{"\n          "}
+          <div className="section-heading">{"\n            "}
+            <p className="eyebrow">What we evaluate</p>{"\n          "}
+          </div>{"\n          "}
+          <div className="gcc-eval-grid">{"\n"}
+            <article className="gcc-eval-card"><span className="gcc-eval-num" aria-hidden="true">01</span><h3>Compare the full cost of operating</h3><p>Benchmark salaries, office space and setup costs across shortlisted cities to see where the savings are—and whether the location can support the work you need done.</p></article>{"\n"}
+            <article className="gcc-eval-card"><span className="gcc-eval-num" aria-hidden="true">02</span><h3>Assess talent depth and retention</h3><p>Evaluate the local talent pool for your specific roles, from graduate pipelines to experienced hires. We also look at employer competition and hiring conditions to flag retention risks before you commit.</p></article>{"\n"}
+            <article className="gcc-eval-card"><span className="gcc-eval-num" aria-hidden="true">03</span><h3>Check which government incentives and grants apply</h3><p>Identify relevant state incentives and assess eligibility, conditions and timelines before factoring any benefits into your business case.</p></article>{"\n"}
+            <article className="gcc-eval-card"><span className="gcc-eval-num" aria-hidden="true">04</span><h3>Find a workplace that can scale</h3><p>Shortlist offices based on connectivity, readiness and room to grow. We help match the space and move-in timeline to your hiring plan.</p></article>{"\n"}
+          </div>{"\n        "}
+        </div>{"\n      "}
+      </section>{"\n"}
+{"\n"}
+      <section className="gcc-section gcc-scope section-animate" id="gcc-india-team-scope">{"\n        "}
+        <div className="wrap">{"\n          "}
+          <div className="section-heading">{"\n            "}
+            <p className="eyebrow">What can your India team take on?</p>{"\n            "}
+            <div>{"\n              "}
+              <p className="lede">From building products to running shared services, your Global Capability Centre (GCC) can own work that serves your business worldwide. You define what the team delivers and how success is measured. Jobman Global helps you build the team to deliver it.</p>{"\n            "}
+            </div>{"\n          "}
+          </div>{"\n          "}
+          <div className="gcc-scope-grid">{"\n"}
+            <article className="gcc-scope-card spot"><span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" /></svg></span><h3>Product &amp; Engineering</h3><p>Develop software, test releases and deliver new product features.</p></article>{"\n"}
+            <article className="gcc-scope-card spot"><span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8" /><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6" /><path d="M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6" /></svg></span><h3>Data &amp; Technology</h3><p>Build data pipelines, deliver analytics and run day-to-day technology operations.</p></article>{"\n"}
+            <article className="gcc-scope-card spot"><span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" /></svg></span><h3>Business Operations</h3><p>Run a defined business function, such as customer support or order management.</p></article>{"\n"}
+            <article className="gcc-scope-card spot"><span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1" /><rect x="3" y="16" width="6" height="5" rx="1" /><rect x="15" y="16" width="6" height="5" rx="1" /><path d="M12 8v4M6 16v-4h12v4" /></svg></span><h3>Shared Service Centres (SSCs)</h3><p>Centralise finance, HR, payroll or procurement for multiple business units or regions.</p></article>{"\n"}
+            <article className="gcc-scope-card spot"><span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" /></svg></span><h3>Innovation Centres</h3><p>Explore emerging technologies, build prototypes and test ideas before wider rollout.</p></article>{"\n"}
+          </div>{"\n        "}
+        </div>{"\n      "}
+      </section>{"\n"}
+{"\n"}
       <section className="gcc-roadmap section-animate lit" id="gcc-roadmap">{"\n        "}
         <div className="wrap">{"\n          "}
           <div className="section-heading"><p className="eyebrow">GCC Implementation Framework</p><div><h2 data-split="">Six stages from strategy to continuous operations</h2><p className="lede">A phased, overlapping framework designed to move from blueprint to a stable, scalable GCC.</p></div></div>{"\n          "}
@@ -205,52 +214,33 @@ export default function GccPage({ css, structuredData, interaction, cloudflare }
         </div>{"\n      "}
       </section>{"\n"}
 {"\n      "}
-      <section className="gcc-india-proof section-animate" id="gcc-india-advantage">{"\n        "}
+      <section className="gcc-section gcc-triage section-animate" id="gcc-decision-triage">{"\n        "}
         <div className="wrap">{"\n          "}
           <div className="section-heading">{"\n            "}
-            <p className="eyebrow">The India Advantage</p>{"\n            "}
-            <h2 data-split="">Why India is the Preferred Choice of Global Firms, GCC</h2>{"\n          "}
-          </div>{"\n          "}
-          <div className="gcc-proof-grid" aria-label="Why global firms choose India for GCCs">{"\n            "}
-            <article className="gcc-proof"><span className="gcc-proof-index" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3" /><circle cx="17" cy="9" r="2.5" /><path d="M2.8 20v-1.4c0-3 2.3-4.6 5.2-4.6s5.2 1.6 5.2 4.6V20M14 15c2.8 0 5 1.4 5 4.2V20" /></svg></span><div><h3>1. Talent at scale</h3><p>2.5M+ STEM graduates a year — the world's deepest engineering and technology talent pool.<small style={{ display: "block", fontSize: "11px", opacity: "0.75", marginTop: "4px" }}>(Source: Ministry of Education AISHE Report)</small></p></div></article>{"\n            "}
-            <article className="gcc-proof"><span className="gcc-proof-index" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="5.5" ry="2.7" /><path d="M3.5 7v4.5c0 1.5 2.5 2.7 5.5 2.7s5.5-1.2 5.5-2.7V7M3.5 11.5V16c0 1.5 2.5 2.7 5.5 2.7 1.2 0 2.3-.2 3.2-.5M17 14v6M14.5 17.5 17 20l2.5-2.5" /></svg></span><div><h3>2. Cost without compromise</h3><p>40–60% lower operating costs compared to Western hubs, without trading down on technical capability or output quality.<small style={{ display: "block", fontSize: "11px", opacity: "0.75", marginTop: "4px" }}>(Source: Real estate and comp benchmarks)</small></p></div></article>{"\n            "}
-            <article className="gcc-proof"><span className="gcc-proof-index" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M9 9h6M9 13h6M9 17h4" /></svg></span><div><h3>3. Built for scale, not pilots</h3><p>1,750+ operational GCCs employing 1.9M+ professionals across India, proving long-term structural viability.<small style={{ display: "block", fontSize: "11px", opacity: "0.75", marginTop: "4px" }}>(Source: NASSCOM GCC Landscape)</small></p></div></article>{"\n            "}
-            <article className="gcc-proof"><span className="gcc-proof-index" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg></span><div><h3>4. From cost center to command center</h3><p>GCC leaders now shape AI, core product engineering, and global corporate strategy — not just back-office execution.<small style={{ display: "block", fontSize: "11px", opacity: "0.75", marginTop: "4px" }}>(Source: Zinnov-NASSCOM Report)</small></p></div></article>{"\n            "}
-            <article className="gcc-proof"><span className="gcc-proof-index" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg></span><div><h3>5. Policy that keeps pace</h3><p>Special Economic Zones (SEZs), technology parks, and single-window clearances built specifically for frictionless setup.<small style={{ display: "block", fontSize: "11px", opacity: "0.75", marginTop: "4px" }}>(Source: Ministry of Commerce &amp; Industry)</small></p></div></article>{"\n            "}
-            <article className="gcc-proof"><span className="gcc-proof-index" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg></span><div><h3>6. Room to de-risk</h3><p>Tier-2 hubs (Mysore, Coimbatore, Kochi, Nagpur) cut attrition 30–40% and lower real estate overhead even further.<small style={{ display: "block", fontSize: "11px", opacity: "0.75", marginTop: "4px" }}>(Source: Deloitte Emerging Hubs)</small></p></div></article>{"\n            "}
-            <article className="gcc-proof"><span className="gcc-proof-index" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18" /><polyline points="17 6 23 6 23 12" /></svg></span><div><h3>7. Where the market is headed</h3><p>India's GCC market is on track to cross $100B by 2030, with over 2,200 centers projected nationwide.<small style={{ display: "block", fontSize: "11px", opacity: "0.75", marginTop: "4px" }}>(Source: EY-NASSCOM GCC 4.0 Report)</small></p></div></article>{"\n            "}
-            <article className="gcc-proof"><span className="gcc-proof-index" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg></span><div><h3>8. Policy environment built for GCCs</h3><p>India's government has streamlined GCC regulations, offering streamlined labor compliance and single-window approvals that reduce setup friction.<small style={{ display: "block", fontSize: "11px", opacity: "0.75", marginTop: "4px" }}>(Source: Invest India GCC Portal)</small></p></div></article>{"\n          "}
-          </div>{"\n        "}
-        </div>{"\n      "}
-      </section>{"\n"}
-{"\n      "}
-      <section className="gcc-section section-animate lit" id="gcc-decision-triage" style={{ background: "#f8fafc", paddingTop: "clamp(40px, 4vw, 64px)", paddingBottom: "clamp(40px, 4vw, 64px)", borderTop: "1px solid #e2e8f0" }}>{"\n        "}
-        <div className="wrap">{"\n          "}
-          <div className="section-heading">{"\n            "}
-            <p className="eyebrow" style={{ color: "var(--vermilion)", fontWeight: "700", letterSpacing: "0.16em" }}>CXO Decision Triage</p>{"\n            "}
+            <p className="eyebrow">CXO Decision Triage</p>{"\n            "}
             <div>{"\n              "}
-              <h2 data-split="" style={{ color: "#052d4c", fontSize: "clamp(26px, 3vw, 36px)", fontWeight: "700", margin: "0 0 12px", lineHeight: "1.25" }}>Which GCC Architecture Fits Your Timeline &amp; Capital?</h2>{"\n              "}
-              <p className="lede" style={{ color: "#334155", fontSize: "17.5px", lineHeight: "1.6" }}>Selecting the right operating framework determines your regulatory risk, speed-to-hire, and capital expenditure.</p>{"\n            "}
+              <h2 data-split="">Which GCC Architecture Fits Your Timeline &amp; Capital?</h2>{"\n              "}
+              <p className="lede">Selecting the right operating framework determines your regulatory risk, speed-to-hire, and capital expenditure.</p>{"\n            "}
             </div>{"\n          "}
           </div>{"\n"}
 {"\n          "}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "22px", marginTop: "30px" }}>{"\n            "}
-            <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "10px", padding: "26px", boxShadow: "0 6px 20px rgba(5,45,76,0.05)", borderTop: "3px solid #1d4ed8" }}>{"\n              "}
-              <h3 style={{ color: "#052d4c", fontSize: "18px", margin: "0 0 10px", fontWeight: "700" }}>1. Need a focused engineering team without entity lock-in?</h3>{"\n              "}
-              <p style={{ fontSize: "14px", lineHeight: "1.6", color: "#475569", margin: "0 0 14px" }}>{"Move to an "}<strong>Offshore Development Center (ODC) or Micro-GCC</strong>. A dedicated team that works exclusively on your roadmap, under Jobman infrastructure, with deep continuity and zero entity overhead.</p>{"\n              "}
-              <a href="contact.html#contact" style={{ color: "var(--vermilion)", fontWeight: "700", fontSize: "13.5px" }}>Explore ODC Architecture →</a>{"\n            "}
+          <div className="gcc-triage-grid">{"\n            "}
+            <div className="gcc-triage-card spot">{"\n              "}
+              <h3>1. Need a focused engineering team without entity lock-in?</h3>{"\n              "}
+              <p>{"Move to an "}<strong>Offshore Development Center (ODC) or Micro-GCC</strong>. A dedicated team that works exclusively on your roadmap, under Jobman infrastructure, with deep continuity and zero entity overhead.</p>{"\n              "}
+              <a className="gcc-triage-link" href="contact.html#contact">Explore ODC Architecture →</a>{"\n            "}
             </div>{"\n"}
 {"\n            "}
-            <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "10px", padding: "26px", boxShadow: "0 6px 20px rgba(5,45,76,0.05)", borderTop: "3px solid var(--vermilion)" }}>{"\n              "}
-              <h3 style={{ color: "#052d4c", fontSize: "18px", margin: "0 0 10px", fontWeight: "700" }}>2. Confident in India long-term, but not ready to incorporate yet?</h3>{"\n              "}
-              <p style={{ fontSize: "14px", lineHeight: "1.6", color: "#475569", margin: "0 0 14px" }}>{"Choose a "}<strong>Build-Operate-Transfer (BOT)</strong>{" engagement. Operate compliantly under our umbrella while we build toward a defined transfer milestone (12–36 months), handing over a mature, operating center."}</p>{"\n              "}
-              <a href="contact.html#contact" style={{ color: "var(--vermilion)", fontWeight: "700", fontSize: "13.5px" }}>Explore BOT Framework →</a>{"\n            "}
+            <div className="gcc-triage-card spot">{"\n              "}
+              <h3>2. Confident in India long-term, but not ready to incorporate yet?</h3>{"\n              "}
+              <p>{"Choose a "}<strong>Build-Operate-Transfer (BOT)</strong>{" engagement. Operate compliantly under our umbrella while we build toward a defined transfer milestone (12–36 months), handing over a mature, operating center."}</p>{"\n              "}
+              <a className="gcc-triage-link" href="contact.html#contact">Explore BOT Framework →</a>{"\n            "}
             </div>{"\n"}
 {"\n            "}
-            <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "10px", padding: "26px", boxShadow: "0 6px 20px rgba(5,45,76,0.05)", borderTop: "3px solid #047857" }}>{"\n              "}
-              <h3 style={{ color: "#052d4c", fontSize: "18px", margin: "0 0 10px", fontWeight: "700" }}>3. Ready to fully capitalize and own your India center?</h3>{"\n              "}
-              <p style={{ fontSize: "14px", lineHeight: "1.6", color: "#475569", margin: "0 0 14px" }}>We incorporate your Wholly Owned Subsidiary and manage the complete rollout — from custom Tier-2/3 real estate and dedicated IT infrastructure to leadership hiring, with zero business disruption.</p>{"\n              "}
-              <a href="contact.html#contact" style={{ color: "var(--vermilion)", fontWeight: "700", fontSize: "13.5px" }}>Explore Captive GCC Setup →</a>{"\n            "}
+            <div className="gcc-triage-card spot">{"\n              "}
+              <h3>3. Ready to fully capitalize and own your India center?</h3>{"\n              "}
+              <p>We incorporate your Wholly Owned Subsidiary and manage the complete rollout — from custom Tier-2/3 real estate and dedicated IT infrastructure to leadership hiring, with zero business disruption.</p>{"\n              "}
+              <a className="gcc-triage-link" href="contact.html#contact">Explore Captive GCC Setup →</a>{"\n            "}
             </div>{"\n          "}
           </div>{"\n"}
 {"\n          "}

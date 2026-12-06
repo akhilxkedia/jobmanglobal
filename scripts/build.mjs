@@ -26,7 +26,10 @@ try {
 
   await mkdir(output);
   await cp(join(root, 'public'), output, { recursive: true });
-  const ctaCss = await readFile(join(source, 'styles', 'cta.css'), 'utf8');
+  const [tokensCss, ctaCss] = await Promise.all([
+    readFile(join(source, 'styles', 'tokens.css'), 'utf8'),
+    readFile(join(source, 'styles', 'cta.css'), 'utf8'),
+  ]);
   await Promise.all(files.map(async file => {
     const page = file.slice(0, -4);
     const { default: Page } = await import(pathToFileURL(join(compiled, 'pages', page + '.js')).href);
@@ -36,7 +39,7 @@ try {
       readFile(join(source, 'behavior', page + '.js'), 'utf8'),
       readFile(join(source, 'behavior', page + '.cloudflare.js'), 'utf8'),
     ]);
-    const html = renderToStaticMarkup(createElement(Page, { css: css + "\n" + ctaCss, structuredData, interaction, cloudflare }));
+    const html = renderToStaticMarkup(createElement(Page, { css: tokensCss + "\n" + css + "\n" + ctaCss, structuredData, interaction, cloudflare }));
     await writeFile(join(output, page + '.html'), '<!DOCTYPE html>\n' + html + '\n');
   }));
 
