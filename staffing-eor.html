@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+  <head><script>// Inlined at the very top of <head> by scripts/build.mjs.
+// Applies the saved theme BEFORE first paint, so there is no flash of the
+// wrong theme. Choice: "light" | "dark" | "system" (default).
+(function () {
+  var root = document.documentElement, choice = 'system';
+  try { choice = localStorage.getItem('jg-theme') || 'system'; } catch (e) {}
+  var dark = choice === 'dark' ||
+    (choice === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  root.setAttribute('data-theme-choice', choice);
+})();
+</script>
   <title>Employer of Record (EOR) &amp; Staffing in India | Jobman Global</title>
   <meta name="description" content="Build your team in India without unnecessary complexity. EOR employment administration for international companies and flexible contract staffing for Indian businesses."/>
   <meta name="keywords" content="HR outsourcing services India, Payroll outsourcing India, EOR services in India, Employer of Record India, EOR India, PEO India, hire in India without entity, contract staffing India, third party payroll India, employee compliance India"/>
@@ -354,6 +365,19 @@
   --on-bone-muted:  #5c6773;
   --on-ink:         #eaf0f6;
   --on-ink-muted:   #c9d6e2;
+
+  /* ---- Themeable surfaces (used by inline styles; dark values in theme-dark.css) ---- */
+  --surface-card:   #ffffff;
+  --surface-sunken: #f8fafc;
+  --surface-chip:   #f1f5f9;
+  --text-ink:       #052d4c;
+  --text-strong:    #0f172a;
+  --text-subtle:    #64748b;
+  --accent-text:    #1e74b2;
+  --info-bg:        #eff6ff;
+  --info-bg-2:      #dbeafe;
+  --info-line:      #bfdbfe;
+  --info-text:      #1e40af;
 
   /* ---- Lines ---- */
   --hair:        rgba(5, 45, 76, .14);
@@ -2888,6 +2912,97 @@ footer span { max-width: 64ch; }
    CTA BAND — same design as homepage / company CTA
    ============================================================ */
 
+/* ============================================================
+   SHARED TYPE SYSTEM — matches the home page
+   Injected after each inner page's stylesheet by scripts/build.mjs
+   (not on the home page, which is the reference).
+
+   Every selector is prefixed with `main:not(#_)`. The :not(#_) adds
+   ID-level specificity so these rules win over the older,
+   section-scoped page rules without needing !important.
+   ============================================================ */
+
+/* Dark surfaces inside otherwise light sections */
+/* (kept in one list so headings and body copy treat them the same) */
+
+/* ---- Eyebrows: the home-page chip ---- */
+main:not(#_) .eyebrow {
+  display: flex;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  gap: 12px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: #eaf5f8;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+main:not(#_) .eyebrow::before { background: var(--vermilion); margin-top: .62em; }
+
+/* ---- Page title (hero h1) ---- */
+main:not(#_) h1 {
+  font-family: var(--display);
+  font-size: clamp(32px, 3.4vw, 46px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+
+/* ---- Section titles ---- */
+main:not(#_) h2 {
+  font-family: var(--display);
+  font-size: clamp(28px, 3.2vw, 38px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+
+/* ---- Card titles ---- */
+main:not(#_) h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  color: var(--ink);
+}
+main:not(#_) .advisory h3,
+main:not(#_) .finance-value-grid h3,
+main:not(#_) .workplace-section h3,
+main:not(#_) .market-entry-section h3 { font-size: 20px; line-height: 1.25; }
+main:not(#_) .ecosystem-card h3 { font-size: 17px; line-height: 1.3; }
+
+/* ---- Ledes ---- */
+main:not(#_) .lede {
+  font-family: var(--body);
+  font-size: 18px;
+  font-weight: 450;
+  line-height: 1.6;
+  color: var(--on-bone-strong);
+}
+
+/* ---- Body copy on light surfaces: home-page slate ---- */
+main:not(#_) section:not(.lit):not(.dark) :is(p, li):not([class]):not(:is(
+  .spot-dark, .finance-value-grid .spot, .workplace-value-grid .spot,
+  .talent-sector-card.specialist, .eco-banner, .entry-stage,
+  .edge-panel, .cxo-cta, .eu-desk-card) *) {
+  color: var(--on-bone-soft);
+}
+
+/* ---- Dark surfaces: light headings and ledes ---- */
+main:not(#_) :is(.lit, .dark) :is(h1, h2, h3),
+main:not(#_) :is(.spot-dark, .finance-value-grid .spot, .workplace-value-grid .spot,
+  .talent-sector-card.specialist, .eco-banner, .cxo-cta, .edge-panel-copy) :is(h2, h3) {
+  color: var(--on-ink);
+}
+main:not(#_) :is(.lit, .dark) .lede { color: var(--on-ink-muted); }
+
 .cxo-cta {
   display: flex;
   align-items: center;
@@ -3009,6 +3124,446 @@ footer span { max-width: 64ch; }
     gap: 16px;
   }
 }
+
+/* ============================================================
+   HEADER SETTINGS MENU (theme: Light / Dark / System)
+   Shared by every page; injected by scripts/build.mjs.
+   ============================================================ */
+
+/* Layout: nav + settings sit together on the right */
+.site-header > .main-nav { margin-left: auto; }
+
+.site-settings {
+  position: relative;
+  flex: none;
+}
+
+.settings-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.settings-toggle svg { width: 19px; height: 19px; transition: transform .45s var(--out, ease); }
+.settings-toggle:hover { background: #eaf5f8; border-color: rgba(30, 116, 178, .35); }
+.settings-toggle[aria-expanded="true"] { background: #eaf5f8; border-color: var(--vermilion); }
+.settings-toggle[aria-expanded="true"] svg { transform: rotate(60deg); }
+.settings-toggle:focus-visible,
+.theme-options button:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 2px; }
+
+.settings-panel {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 272px;
+  padding: 14px;
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 18px 48px rgba(5, 45, 76, .16);
+}
+.settings-panel[hidden] { display: none; }
+
+.settings-title {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 9px;
+  background: #eef3f7;
+}
+.theme-options button {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 9px 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #475569;
+  font: 600 12.5px/1 var(--body);
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.theme-options button svg { width: 18px; height: 18px; }
+.theme-options button:hover { color: var(--ink); }
+.theme-options button[aria-checked="true"] {
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(5, 45, 76, .16), 0 0 0 1px rgba(5, 45, 76, .08);
+}
+
+.settings-hint {
+  margin: 10px 2px 0;
+  color: #5c6773;
+  font-family: var(--body);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+/* ---- Dark theme ---- */
+html[data-theme="dark"] .settings-toggle { border-color: rgba(234, 240, 246, .22); color: #eaf0f6; }
+html[data-theme="dark"] .settings-toggle:hover,
+html[data-theme="dark"] .settings-toggle[aria-expanded="true"] { background: rgba(142, 197, 239, .12); border-color: rgba(142, 197, 239, .5); }
+html[data-theme="dark"] .settings-panel {
+  border-color: rgba(234, 240, 246, .14);
+  background: #082c4a;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .45);
+}
+html[data-theme="dark"] .settings-title { color: #8ec5ef; }
+html[data-theme="dark"] .theme-options { background: rgba(4, 25, 44, .7); }
+html[data-theme="dark"] .theme-options button { color: #b4c4d4; }
+html[data-theme="dark"] .theme-options button:hover { color: #ffffff; }
+html[data-theme="dark"] .theme-options button[aria-checked="true"] {
+  background: #0a3d66;
+  color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(142, 197, 239, .35);
+}
+html[data-theme="dark"] .settings-hint { color: #93a7ba; }
+
+/* ---- Mobile: settings sits beside the menu button ---- */
+@media (max-width: 900px) {
+  .site-settings { order: 1; margin-left: auto; z-index: 46; }
+  .site-header > .nav-toggle { order: 2; }
+  .settings-toggle { width: 46px; height: 46px; border-radius: 2px; }
+  .settings-panel { position: fixed; top: 72px; right: 14px; left: 14px; width: auto; }
+}
+
+/* Smooth colour change when the theme is switched (not on page load) */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-anim,
+  html.theme-anim *,
+  html.theme-anim *::before,
+  html.theme-anim *::after {
+    transition: background-color .3s ease, color .3s ease, border-color .3s ease, fill .3s ease !important;
+  }
+}
+
+/* ============================================================
+   DARK THEME — every page
+   Injected last by scripts/build.mjs. Only active when
+   <html data-theme="dark"> (set by the settings menu; see
+   src/behavior/theme-head.js and theme.js), so the light theme is
+   untouched.
+
+   `:not(#_)` lifts specificity above the page rules (many of which
+   use hard-coded colours) without needing !important.
+
+   Palette
+     base surface   #04192c   page + former light sections
+     alt surface    #062641   former off-white "alt" sections
+     dark sections  #052d4c   .lit / .dark — unchanged, keeps the rhythm
+     card           #082c4a   raised / hover #0a3456
+     heading        #eaf0f6   body #c9d6e2   muted #93a7ba
+     accent         #8ec5ef   sky — replaces navy/blue text accents
+     action         #c8411a   orange CTA — unchanged
+   ============================================================ */
+
+/* ---- 1. Tokens ---- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bone: #04192c;
+  --bone-warm: #062641;
+  --sand: #072a47;
+  --on-bone: #eaf0f6;
+  --on-bone-strong: #dbe5ee;
+  --on-bone-body: #c9d6e2;
+  --on-bone-soft: #b4c4d4;
+  --on-bone-muted: #93a7ba;
+  --hair: rgba(234, 240, 246, .14);
+  --hair-soft: rgba(234, 240, 246, .08);
+  --line-card: rgba(234, 240, 246, .16);
+  --line-subtle: rgba(234, 240, 246, .10);
+  --vermilion-text: #8ec5ef;
+  /* themeable surfaces used by inline styles */
+  --surface-card: #082c4a;
+  --surface-sunken: #062641;
+  --surface-chip: rgba(142, 197, 239, .12);
+  --text-ink: #eaf0f6;
+  --text-strong: #eaf0f6;
+  --text-subtle: #93a7ba;
+  --info-bg: rgba(142, 197, 239, .10);
+  --info-bg-2: rgba(142, 197, 239, .16);
+  --info-line: rgba(142, 197, 239, .3);
+  --info-text: #8ec5ef;
+  --accent-text: #8ec5ef;
+}
+html[data-theme="dark"]:not(#_) body { background: #04192c; color: #c9d6e2; }
+
+/* ---- 2. Header + mega menu ---- */
+html[data-theme="dark"]:not(#_) .site-header {
+  background: rgba(4, 25, 44, .94);
+  border-bottom-color: rgba(234, 240, 246, .12);
+}
+html[data-theme="dark"]:not(#_) .brand-logo { filter: grayscale(1) brightness(0) invert(1); opacity: .95; }
+html[data-theme="dark"]:not(#_) .main-nav > a:not(.nav-cta-btn),
+html[data-theme="dark"]:not(#_) .services-toggle { color: #c9d6e2; }
+html[data-theme="dark"]:not(#_) .main-nav > a:not(.nav-cta-btn):hover,
+html[data-theme="dark"]:not(#_) .services-toggle:hover { color: #ffffff; }
+html[data-theme="dark"]:not(#_) .nav-toggle { background: rgba(234, 240, 246, .06); border-color: rgba(234, 240, 246, .22); }
+html[data-theme="dark"]:not(#_) .nav-toggle span { background: #eaf0f6; }
+html[data-theme="dark"]:not(#_) .services-mega {
+  background: rgba(6, 38, 65, .98);
+  border-color: rgba(142, 197, 239, .35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+}
+html[data-theme="dark"]:not(#_) .services-mega a,
+html[data-theme="dark"]:not(#_) .services-mega strong { color: #eaf0f6; }
+html[data-theme="dark"]:not(#_) .services-mega small,
+html[data-theme="dark"]:not(#_) .mega-label { color: #93a7ba; }
+html[data-theme="dark"]:not(#_) .mega-icon { color: #8ec5ef; background: rgba(142, 197, 239, .10); border-color: rgba(142, 197, 239, .25); }
+@media (max-width: 900px) {
+  html[data-theme="dark"]:not(#_) .main-nav { background: #04192c; box-shadow: 0 30px 60px rgba(0, 0, 0, .5); }
+  html[data-theme="dark"]:not(#_) .site-header:has(.main-nav.is-open) { background: #04192c; }
+}
+
+/* ---- 3. Section surfaces ---- */
+html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) {
+  background: #04192c;
+  border-color: rgba(234, 240, 246, .10);
+}
+html[data-theme="dark"]:not(#_) main section:is(.alt, .warm, .sand, .faq, .resources, .client-marquee):not(.lit):not(.dark) {
+  background: #062641;
+}
+/* Sections with inline backgrounds (Resources) */
+html[data-theme="dark"]:not(#_) main section[style*="background"]:not(.lit):not(.dark) { background: var(--surface-sunken) !important; }
+/* Sections nested inside a section (e.g. About leader cards) stay transparent */
+html[data-theme="dark"]:not(#_) main section section:not(.lit):not(.dark) { background: transparent; }
+html[data-theme="dark"]:not(#_) main section.lit { border-block: 1px solid rgba(142, 197, 239, .10); }
+
+/* ---- 4. Type on the former light surfaces ---- */
+html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) :is(h1, h2, h3, h4, h5) { color: #eaf0f6; }
+html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) :is(p, li, td, dd, label, figcaption, summary) { color: #c9d6e2; }
+html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) :is(th, dt) { color: #eaf0f6; }
+html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) .lede,
+html[data-theme="dark"]:not(#_) main .hero-copy { color: #dbe5ee; }
+html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) :is(strong, b) { color: #eaf0f6; }
+
+/* Eyebrow chip — one dark style everywhere */
+html[data-theme="dark"]:not(#_) main .eyebrow {
+  background: rgba(142, 197, 239, .12);
+  color: #8ec5ef;
+}
+html[data-theme="dark"]:not(#_) main .eyebrow::before { background: #8ec5ef; }
+
+/* Mono labels, kickers, footnotes → sky / muted */
+html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) :is(
+  [class*="kicker"], [class*="-label"], [class*="-sub"], [class*="-role"], [class*="-step"]:not(article),
+  .market-entry-lead, .market-entry-sublead, .gcc-way-engagement, .gcc-way-engagement *, .model-best-for
+):not([class*="btn"] *):not(.cxo-group-step) { color: #8ec5ef; }
+html[data-theme="dark"]:not(#_) main :is(.hero-footnote, .client-proof-label, .hero-assurance, .contact-form-note, .faq-note, .gcc-source) { color: #93a7ba; }
+
+/* Text links (not buttons) */
+html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) a:not(.cta-btn):not(.cxo-cta-btn):not(.button):not([class*="btn"]) { color: #8ec5ef; }
+html[data-theme="dark"]:not(#_) .cta-link { color: #8ec5ef; }
+html[data-theme="dark"]:not(#_) main .button.ghost { color: #eaf0f6; border-color: rgba(234, 240, 246, .3); background: transparent; }
+
+/* ---- 5. Cards and panels ---- */
+html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) :is(
+  .spot, .journey-note, .model-card, .cxo-group, .cxo-closing, .implementation-roadmap-steps,
+  .leader-card, .leader-principles, .contact-enquiry-form, .career-checklist,
+  .eu-bridge-card, .edge-profile, .eco-orbit-panel,
+  .provider-table-shell, .path-compare-table-shell, .city-table-shell,
+  .eor-diagram, .eor-step, .talent-process-diagram, .market-entry-transition, .struggle-flow
+):not(.spot-dark):not(.specialist):not(.finance-value-grid > *):not(.workplace-value-grid > *) {
+  background: #082c4a;
+  border-color: rgba(234, 240, 246, .14);
+  box-shadow: none;
+}
+html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) :is(.spot, .model-card, .eor-step):not(.spot-dark):not(.specialist):not(.finance-value-grid > *):not(.workplace-value-grid > *):hover {
+  background: #0a3456;
+}
+/* Small raised chips inside cards */
+html[data-theme="dark"]:not(#_) main :is(.scenario-meta, .glossary-badge, .cxo-group-head, .struggle-vendor) {
+  background: #0a3456;
+  border-color: rgba(234, 240, 246, .12);
+  color: #c9d6e2;
+}
+html[data-theme="dark"]:not(#_) main .cxo-group-step { background: #8ec5ef; color: #04192c; }
+/* Highlight cards that were navy on light keep a deeper navy + sky edge */
+html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) :is(.spot-dark, .specialist, .finance-value-grid > *, .workplace-value-grid > *) {
+  background: #031526;
+  border-color: rgba(142, 197, 239, .22);
+}
+
+/* Icon tiles: sky strokes on navy */
+html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) :is(
+  [class*="-icon"]:not(svg), .engagement-icon, .service-icon
+) {
+  color: #8ec5ef;
+  background-color: rgba(142, 197, 239, .10);
+  border-color: rgba(142, 197, 239, .28);
+}
+
+/* Tables */
+html[data-theme="dark"]:not(#_) main table { background: transparent; }
+html[data-theme="dark"]:not(#_) main :is(th, td) { border-color: rgba(234, 240, 246, .12); }
+html[data-theme="dark"]:not(#_) main thead th,
+html[data-theme="dark"]:not(#_) main thead td { background: #0a3456; }
+html[data-theme="dark"]:not(#_) main tbody th { background: #062641; }
+html[data-theme="dark"]:not(#_) main tbody td { background: #082c4a; }
+
+/* Forms */
+html[data-theme="dark"]:not(#_) main :is(input, select, textarea) {
+  background: #04192c;
+  border-color: rgba(234, 240, 246, .22);
+  color: #eaf0f6;
+}
+html[data-theme="dark"]:not(#_) main :is(input, textarea)::placeholder { color: #7f94a8; }
+html[data-theme="dark"]:not(#_) main :is(input, select, textarea):focus { border-color: #8ec5ef; }
+
+/* ---- 6. Home specifics ---- */
+/* Client logos: soft light tiles keep every logo legible in brand colours
+   (the PNGs mix white and transparent backgrounds). */
+html[data-theme="dark"]:not(#_) .client-logo-item {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #e9eff5;
+  box-shadow: 0 0 0 1px rgba(234, 240, 246, .08);
+}
+html[data-theme="dark"]:not(#_) .client-logo-item img { filter: none; mix-blend-mode: multiply; opacity: 1; }
+html[data-theme="dark"]:not(#_) .client-marquee :is(::before, ::after) { display: none; }
+/* Hero glow: the light theme's near-white blob (invisible on the light
+   background) shows as an off-centre grey haze on navy. Hide it and centre a
+   blue glow on the iJ hub instead. The hub sits at (510, 260) in the
+   900x520 diagram, i.e. 56.67% / 50% of .aflow, at every screen size. */
+html[data-theme="dark"]:not(#_) .hero-media i:nth-child(2) { display: none; }
+/* Hub diagram lines: the light theme strokes them in faint navy, which
+   vanishes on navy. Sky strokes keep the label → hub connections visible. */
+html[data-theme="dark"]:not(#_) .aflow .wire { stroke: rgba(142, 197, 239, .38); stroke-width: 1.2; }
+html[data-theme="dark"]:not(#_) .aflow .ring { stroke: rgba(142, 197, 239, .32); }
+html[data-theme="dark"]:not(#_) .aflow .pulse { stroke: #8ec5ef; filter: drop-shadow(0 0 6px rgba(142, 197, 239, .75)); }
+html[data-theme="dark"]:not(#_) .aflow .tap { fill: #04192c; stroke: #8ec5ef; }
+html[data-theme="dark"]:not(#_) .aflow { isolation: isolate; }
+html[data-theme="dark"]:not(#_) .aflow::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 56.67%;
+  top: 50%;
+  /* Sized to the whole diagram (labels included): `closest-side` makes the
+     glow fade out exactly at this box's edge. */
+  width: 165%;
+  height: 205%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(90, 159, 212, .48) 0%, rgba(30, 116, 178, .32) 30%, rgba(30, 116, 178, .16) 58%, rgba(30, 116, 178, .05) 80%, transparent 100%);
+  filter: blur(22px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme="dark"]:not(#_) .aflow::after { animation: hubGlow 6s ease-in-out infinite alternate; }
+}
+@keyframes hubGlow {
+  from { opacity: .8; transform: translate(-50%, -50%) scale(.94); }
+  to   { opacity: 1;  transform: translate(-50%, -50%) scale(1.04); }
+}
+html[data-theme="dark"]:not(#_) .struggle-lines { color: #8ec5ef; }
+/* Global Desk journey cards: lift them off the navy page with a sky edge */
+html[data-theme="dark"]:not(#_) main .eu-desk-card {
+  border-color: rgba(142, 197, 239, .32);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .4), 0 0 40px rgba(90, 159, 212, .10);
+}
+html[data-theme="dark"]:not(#_) main .eu-desk-card :is(h3) { color: #ffffff; }
+html[data-theme="dark"]:not(#_) main .eu-desk-link {
+  background: #0a3456;
+  border-color: rgba(142, 197, 239, .45);
+  color: #8ec5ef;
+}
+/* "Jobman model" diagram lines: faint navy in the light theme → sky on navy */
+html[data-theme="dark"]:not(#_) .struggle-lines .base { stroke: rgba(142, 197, 239, .36); }
+html[data-theme="dark"]:not(#_) .struggle-lines .flow { stroke: #8ec5ef; filter: drop-shadow(0 0 5px rgba(142, 197, 239, .7)); }
+html[data-theme="dark"]:not(#_) .struggle-split-ring { border-color: #8ec5ef; }
+html[data-theme="dark"]:not(#_) .struggle-vendor::after,
+html[data-theme="dark"]:not(#_) .struggle-vendor::before { border-color: #8ec5ef; }
+html[data-theme="dark"]:not(#_) .struggle-node.client {
+  background: #0d4370;
+  border: 1.5px solid rgba(142, 197, 239, .55);
+  color: #eaf0f6;
+  box-shadow: 0 0 0 6px rgba(142, 197, 239, .08), 0 0 34px rgba(90, 159, 212, .35);
+}
+html[data-theme="dark"]:not(#_) .struggle-node.client * { color: #eaf0f6; }
+
+/* ---- 7. Photos keep a light backdrop (portraits are shot on white) ---- */
+html[data-theme="dark"]:not(#_) main :is(.leader-photo, .edge-profile-photo) { background: #e9eff5; }
+
+/* ---- 8. Closing CTA boxes and footer ---- */
+/* Text that sits on an always-dark fill but was coloured with --bone
+   (which turns navy in dark mode) — keep it light. */
+html[data-theme="dark"]:not(#_) :is(
+  .button.secondary:hover, .ecosystem-orbit strong, .provider-table tfoot td,
+  .struggle-node.client, .operating-checks li, .eor-flow-node.you,
+  .gcc-model-table caption, .path-compare-table caption, .footer-submit
+) { color: #eaf0f6; }
+
+/* Accent text that was mid-blue / navy: too dim on navy → sky */
+html[data-theme="dark"]:not(#_) main :is(.struggle-status, .insight-stat, .implementation-roadmap-steps li > span) { color: #8ec5ef; }
+html[data-theme="dark"]:not(#_) main .insight-stat strong { color: #eaf0f6; }
+html[data-theme="dark"]:not(#_) main .coverage-state.yes { color: #6fcf9e; }
+html[data-theme="dark"]:not(#_) main .coverage-state.na { color: rgba(234, 240, 246, .45); }
+
+/* About: leader tag chips */
+html[data-theme="dark"]:not(#_) main .leader-card .advisory-tags li,
+html[data-theme="dark"]:not(#_) main .leader-card [class*="tags"] li {
+  background: rgba(142, 197, 239, .12);
+  border-color: rgba(142, 197, 239, .28);
+  color: #8ec5ef;
+}
+
+html[data-theme="dark"]:not(#_) main .cxo-cta { border-color: rgba(142, 197, 239, .22); }
+html[data-theme="dark"]:not(#_) main .cxo-cta :is(p, h2, h3, strong) { color: #ffffff; }
+html[data-theme="dark"]:not(#_) .site-footer { background: #031526; border-top-color: rgba(142, 197, 239, .14); }
+
+/* ---- 9. Mobile menu: last link is a navy button with --bone text ---- */
+@media (max-width: 900px) {
+  html[data-theme="dark"]:not(#_) .main-nav a:last-child:not(.nav-cta-btn) {
+    border-color: rgba(142, 197, 239, .45);
+    background: #0a3456;
+    color: #eaf0f6;
+  }
+}
+
+/* Global Desk journey cards: icon stays white on its gradient circle */
+html[data-theme="dark"]:not(#_) main section.eu-desk:not(.lit):not(.dark) .eu-desk-card .eu-desk-icon {
+  color: #ffffff;
+  background-color: transparent;
+}
+
+/* Contact page: keep accent edges, office cards and select chevrons in dark */
+html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) :is(.contact-enquiry-form, .career-spotlight-card) { border-top-color: #8ec5ef; }
+html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) .contact-legal-card { background: #082c4a; border-color: rgba(234, 240, 246, .14); border-left-color: #8ec5ef; }
+html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) .career-checklist { background: #0a3456; border-color: rgba(142, 197, 239, .22); }
+html[data-theme="dark"]:not(#_) main .career-checklist li::before { background-color: #1e74b2; }
+html[data-theme="dark"]:not(#_) main .career-sla-banner { background: #062641; border-color: rgba(234, 240, 246, .12); border-left-color: #8ec5ef; }
+html[data-theme="dark"]:not(#_) main .contact-info-item { border-color: rgba(142, 197, 239, .3); box-shadow: 0 18px 44px rgba(0, 0, 0, .4); }
+html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) .contact-info-item .contact-info-icon { color: #ffffff; border-color: transparent; }
+html[data-theme="dark"]:not(#_) main .contact-field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='m1 1 6 6 6-6' fill='none' stroke='%238ec5ef' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 20px center;
+  background-size: 14px 9px;
+}
+html[data-theme="dark"]:not(#_) main .contact-form-status { background: #0a3456; border-color: rgba(142, 197, 239, .28); border-left-color: #8ec5ef; color: #eaf0f6; }
+html[data-theme="dark"]:not(#_) main .contact-form-status[data-state="error"] { background: rgba(200, 65, 26, .14); border-color: rgba(240, 140, 110, .4); border-left-color: #f08c6e; }
+html[data-theme="dark"]:not(#_) main .contact-form-status a { color: #8ec5ef; }
 </style>
     <link rel="stylesheet" href="footer.css%3Fv=20261206.css"/>
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation"/>
@@ -3058,6 +3613,29 @@ footer span { max-width: 64ch; }
         <a href="contact.html#contact">Contact</a>
         <a class="nav-cta-btn" href="contact.html#contact">Book a 15-Min Scoping Call</a>
       </nav>
+      <div class="site-settings">
+        <button class="settings-toggle" type="button" aria-label="Settings" aria-haspopup="true" aria-expanded="false" aria-controls="site-settings-panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+        <div class="settings-panel" id="site-settings-panel" role="dialog" aria-label="Site settings" hidden="">
+          <p class="settings-title" id="settings-theme-label">Appearance</p>
+          <div class="theme-options" role="radiogroup" aria-labelledby="settings-theme-label">
+            <button type="button" role="radio" aria-checked="false" data-theme-choice="light">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+              <span>Light</span>
+            </button>
+            <button type="button" role="radio" aria-checked="false" data-theme-choice="dark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+              <span>Dark</span>
+            </button>
+            <button type="button" role="radio" aria-checked="false" data-theme-choice="system">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>
+              <span>System</span>
+            </button>
+          </div>
+          <p class="settings-hint">System follows your device’s light or dark setting.</p>
+        </div>
+      </div>
     </header>
 
     <main id="top">
@@ -3197,7 +3775,7 @@ footer span { max-width: 64ch; }
             </article>
           </div>
           <div style="text-align:center;margin-top:28px"><a href="resources.html#provider-table" style="font-weight:700;font-size:15px;color:#d84315;display:inline-flex;align-items:center;gap:6px;text-decoration:none">Want to know what activities are covered in EOR →</a></div>
-          <div style="margin-top:28px;padding:20px 24px;border-radius:8px;background:rgba(255,87,34,0.06);border:1px solid rgba(255,87,34,0.24);box-shadow:0 4px 14px rgba(5,45,76,0.04)"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="font-size:18px" aria-hidden="true">⚖️</span><h4 style="margin:0;font-size:16.5px;font-weight:700;color:#052d4c">Statutory Clarity: EOR vs. Agent of Record (AOR)</h4></div><div style="font-size:14.5px;line-height:1.65;color:#334155"><p style="margin:0">It is vital to distinguish employees from independent contractors to avoid severe statutory misclassification penalties under Indian law:</p><p style="margin:8px 0 0"><strong>EOR (For Statutory Employees):</strong> Full legal employment under Indian labour law. Includes statutory benefits, PF, ESI, gratuity, paid leave, and income tax deduction at source (Section 192). Best for full-time core contributors.</p><p style="margin:8px 0 0"><strong>AOR (For Independent Contractors):</strong> Commercial service contracts under Section 194J. Jobman verifies contractor autonomy, executes vendor agreements, processes invoices, and handles tax deductions without employment relationship or co-employment liabilities.</p></div></div>
+          <div style="margin-top:28px;padding:20px 24px;border-radius:8px;background:rgba(255,87,34,0.06);border:1px solid rgba(255,87,34,0.24);box-shadow:0 4px 14px rgba(5,45,76,0.04)"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="font-size:18px" aria-hidden="true">⚖️</span><h4 style="margin:0;font-size:16.5px;font-weight:700;color:var(--text-ink)">Statutory Clarity: EOR vs. Agent of Record (AOR)</h4></div><div style="font-size:14.5px;line-height:1.65;color:var(--on-bone-body)"><p style="margin:0">It is vital to distinguish employees from independent contractors to avoid severe statutory misclassification penalties under Indian law:</p><p style="margin:8px 0 0"><strong>EOR (For Statutory Employees):</strong> Full legal employment under Indian labour law. Includes statutory benefits, PF, ESI, gratuity, paid leave, and income tax deduction at source (Section 192). Best for full-time core contributors.</p><p style="margin:8px 0 0"><strong>AOR (For Independent Contractors):</strong> Commercial service contracts under Section 194J. Jobman verifies contractor autonomy, executes vendor agreements, processes invoices, and handles tax deductions without employment relationship or co-employment liabilities.</p></div></div>
         </div>
       </section>
 
@@ -3282,7 +3860,7 @@ footer span { max-width: 64ch; }
             <article class="eor-step"><b>4</b><strong>We run payroll &amp; HR</strong><span>Salary, PF/ESIC and leave.</span></article>
           </div>
 
-          <div style="margin-top:28px;padding:20px 24px;border-radius:8px;background:rgba(255,87,34,0.06);border:1px solid rgba(255,87,34,0.24);box-shadow:0 4px 14px rgba(5,45,76,0.04)"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="font-size:18px" aria-hidden="true">⚖️</span><h4 style="margin:0;font-size:16.5px;font-weight:700;color:#052d4c">Statutory Clarity: Primary vs. Principal Employer</h4></div><div style="font-size:14.5px;line-height:1.65;color:#334155"><p style="margin:0">Under Indian labor jurisprudence, <strong>Jobman Global acts as the Primary Employer</strong> — assuming 100% legal accountability for employment agreements, PF/ESI/PT statutory contributions, labor code compliance, and termination protocols. <strong>Your company operates as the Principal Employer</strong> — retaining complete operational command over daily tasks, sprint deliverables, performance KPIs, and intellectual property (IP) assignment.</p></div></div>
+          <div style="margin-top:28px;padding:20px 24px;border-radius:8px;background:rgba(255,87,34,0.06);border:1px solid rgba(255,87,34,0.24);box-shadow:0 4px 14px rgba(5,45,76,0.04)"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="font-size:18px" aria-hidden="true">⚖️</span><h4 style="margin:0;font-size:16.5px;font-weight:700;color:var(--text-ink)">Statutory Clarity: Primary vs. Principal Employer</h4></div><div style="font-size:14.5px;line-height:1.65;color:var(--on-bone-body)"><p style="margin:0">Under Indian labor jurisprudence, <strong>Jobman Global acts as the Primary Employer</strong> — assuming 100% legal accountability for employment agreements, PF/ESI/PT statutory contributions, labor code compliance, and termination protocols. <strong>Your company operates as the Principal Employer</strong> — retaining complete operational command over daily tasks, sprint deliverables, performance KPIs, and intellectual property (IP) assignment.</p></div></div>
         </div>
       </section>
 
@@ -3691,5 +4269,89 @@ document.querySelectorAll(".accordion-grid, .faq-list").forEach((group) => {
 });
 </script>
   <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5a6a2ec2af1449e',t:'MTc5NDY2NTgxMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5a6a2ec2af1449e',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();
+</script><script>// Header settings menu: theme selection (Light / Dark / System).
+// Inlined before </body> on every page by scripts/build.mjs.
+(function () {
+  var root = document.documentElement;
+  var toggle = document.querySelector('.settings-toggle');
+  var panel = document.getElementById('site-settings-panel');
+  if (!toggle || !panel) return;
+  var options = Array.prototype.slice.call(panel.querySelectorAll('[data-theme-choice]'));
+  var media = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function stored() {
+    try { return localStorage.getItem('jg-theme') || 'system'; } catch (e) { return 'system'; }
+  }
+
+  function apply(choice, animate) {
+    var dark = choice === 'dark' || (choice === 'system' && media && media.matches);
+    if (animate) {
+      root.classList.add('theme-anim');
+      setTimeout(function () { root.classList.remove('theme-anim'); }, 350);
+    }
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    root.setAttribute('data-theme-choice', choice);
+    options.forEach(function (btn) {
+      var on = btn.getAttribute('data-theme-choice') === choice;
+      btn.setAttribute('aria-checked', String(on));
+      btn.tabIndex = on ? 0 : -1;
+    });
+  }
+
+  function choose(choice) {
+    try { localStorage.setItem('jg-theme', choice); } catch (e) {}
+    apply(choice, true);
+  }
+
+  function open() {
+    panel.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
+    var current = panel.querySelector('[aria-checked="true"]') || options[0];
+    current.focus();
+  }
+  function close(returnFocus) {
+    if (panel.hidden) return;
+    panel.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    if (returnFocus) toggle.focus();
+  }
+
+  toggle.addEventListener('click', function (e) {
+    e.stopPropagation();
+    panel.hidden ? open() : close(false);
+  });
+
+  options.forEach(function (btn, i) {
+    btn.addEventListener('click', function () { choose(btn.getAttribute('data-theme-choice')); });
+    // Radio-group keyboard pattern: arrows move + select.
+    btn.addEventListener('keydown', function (e) {
+      var step = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1
+               : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      var next = options[(i + step + options.length) % options.length];
+      choose(next.getAttribute('data-theme-choice'));
+      next.focus();
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) && e.target !== toggle) close(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close(true);
+  });
+
+  // While on "System", follow live OS changes.
+  if (media) {
+    var onChange = function () { if (stored() === 'system') apply('system', true); };
+    media.addEventListener ? media.addEventListener('change', onChange) : media.addListener(onChange);
+  }
+
+  // Keep tabs in sync.
+  window.addEventListener('storage', function (e) { if (e.key === 'jg-theme') apply(stored(), true); });
+
+  apply(stored(), false);
+})();
 </script></body>
 </html>
