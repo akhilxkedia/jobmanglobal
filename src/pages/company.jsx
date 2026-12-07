@@ -122,13 +122,17 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
             </div>{"\n          "}
           </div>{"\n          "}
           <div className="company-hero-visual" aria-hidden="true">{"\n            "}
-            <span className="co-mark">{"\n              "}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{"\n                "}
-                <circle cx="12" cy="9.4" r="5.6" /><path d="m8.4 14.2-1.6 6.4 5.2-2.8 5.2 2.8-1.6-6.4" />{"\n              "}
-              </svg>{"\n            "}
-            </span>{"\n            "}
-            <strong>Est. 2022</strong>{"\n            "}
-            <small>Incorporated 2024</small>{"\n          "}
+            <div className="co-emblem">{"\n              "}
+              <span className="co-emblem-ring outer"></span>{"\n              "}
+              <span className="co-emblem-ring dashed"></span>{"\n              "}
+              <span className="co-emblem-ring inner"></span>{"\n              "}
+              <span className="co-emblem-dot d1"></span><span className="co-emblem-dot d2"></span><span className="co-emblem-dot d3"></span>{"\n              "}
+              <span className="co-emblem-core"><img src="jobman-mark.png" alt="" width="198" height="198" /></span>{"\n            "}
+            </div>{"\n            "}
+            <div className="co-badge">{"\n              "}
+              <strong>Est. 2022</strong>{"\n              "}
+              <small>Incorporated 2024</small>{"\n            "}
+            </div>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}
@@ -291,11 +295,6 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
               <p>Ex-CEO of the NIT Raipur Foundation for Innovation &amp; Entrepreneurship, and Ex-COO at Kalinga Incubation Foundation. Supported over 250 startups and handled government projects valued at over INR 100 Billion.</p>{"\n              "}
               <ul className="advisory-tags"><li>Startups</li><li>Incubation</li></ul>{"\n            "}
             </article>{"\n          "}
-          </div>{"\n"}
-{"\n          "}
-          <div className="cxo-cta">{"\n            "}
-            <p>Discuss your India plans directly with an experienced advisor.</p>{"\n            "}
-            <a className="cxo-cta-btn" href="contact.html#contact"><span className="cxo-label">Speak With Our Leadership Team</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}
@@ -308,6 +307,10 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
               <p className="lede">At Jobman Global, we pledge to make community support an ongoing part of our work. We believe that financial hardship should not stand in the way of a child’s education or an adult’s chance to earn a livelihood. Our focus is on supporting initiatives that make education and practical skills training more accessible to people who face those barriers.</p>{"\n              "}
               <p className="lede">Our founder, <strong>Akhil Kedia</strong>, also serves in an unpaid capacity as <strong>Director – Growth and Relations</strong> at <a className="community-link" href="https://ckctrust.org/" target="_blank" rel="noopener noreferrer"><strong>Chaitanya Kuteer Charitable Trust</strong></a> in Kannamangala, Bengaluru. The trust supports underprivileged children’s education and provides tuitions and vocational training, helping them develop skills they can use to earn a living and grow in life.</p>{"\n            "}
             </div>{"\n          "}
+          </div>{"\n          "}
+          <div className="cxo-cta">{"\n            "}
+            <p>Discuss your India plans directly with an experienced advisor.</p>{"\n            "}
+            <a className="cxo-cta-btn" href="contact.html#contact"><span className="cxo-label">Speak With Our Leadership Team</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}

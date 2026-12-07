@@ -26,9 +26,14 @@ try {
 
   await mkdir(output);
   await cp(join(root, 'public'), output, { recursive: true });
-  const [tokensCss, ctaCss] = await Promise.all([
+  const [tokensCss, ctaCss, typeCss, settingsCss, darkCss, themeHeadJs, themeJs] = await Promise.all([
     readFile(join(source, 'styles', 'tokens.css'), 'utf8'),
     readFile(join(source, 'styles', 'cta.css'), 'utf8'),
+    readFile(join(source, 'styles', 'type.css'), 'utf8'),
+    readFile(join(source, 'styles', 'settings.css'), 'utf8'),
+    readFile(join(source, 'styles', 'theme-dark.css'), 'utf8'),
+    readFile(join(source, 'behavior', 'theme-head.js'), 'utf8'),
+    readFile(join(source, 'behavior', 'theme.js'), 'utf8'),
   ]);
   await Promise.all(files.map(async file => {
     const page = file.slice(0, -4);
@@ -39,7 +44,13 @@ try {
       readFile(join(source, 'behavior', page + '.js'), 'utf8'),
       readFile(join(source, 'behavior', page + '.cloudflare.js'), 'utf8'),
     ]);
-    const html = renderToStaticMarkup(createElement(Page, { css: tokensCss + "\n" + css + "\n" + ctaCss, structuredData, interaction, cloudflare }));
+    const pageCss = [tokensCss, css, page === 'index' ? '' : typeCss, ctaCss, settingsCss, darkCss].join("\n");
+    let html = renderToStaticMarkup(createElement(Page, { css: pageCss, structuredData, interaction, cloudflare }));
+    // Theme: apply the saved choice before first paint, then wire the settings menu.
+    for (const [marker, add, before] of [['<head>', '<script>' + themeHeadJs + '</script>', false], ['</body>', '<script>' + themeJs + '</script>', true]]) {
+      if (!html.includes(marker)) throw new Error(page + ': missing ' + marker);
+      html = html.replace(marker, before ? add + marker : marker + add);
+    }
     await writeFile(join(output, page + '.html'), '<!DOCTYPE html>\n' + html + '\n');
   }));
 

@@ -219,16 +219,16 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
               </svg>{"\n              "}
               <div className="eco-orbit-center" style={{ width: "78px", height: "78px", borderRadius: "50%", fontSize: "12px", fontWeight: "800", background: "#052d4c", boxShadow: "0 0 16px rgba(5,45,76,0.25)" }}>Jobman<br />Global</div>{"\n              "}
               {/* 10 Nodes matching Excel IMAGE & Changes to new website */}{"\n              "}
-              <div className="eco-orbit-node" style={{ top: "13%", left: "50%", fontSize: "10px", fontWeight: "700", width: "64px", height: "64px", background: "#ffffff", border: "1.5px solid #ff5722", color: "#052d4c" }}>Recruitment</div>{"\n              "}
-              <div className="eco-orbit-node" style={{ top: "20%", left: "72%", fontSize: "9.5px", fontWeight: "700", width: "64px", height: "64px", background: "#ffffff", border: "1.5px solid #052d4c", color: "#052d4c" }}>HR Policies<br />&amp; Manuals</div>{"\n              "}
-              <div className="eco-orbit-node" style={{ top: "38%", left: "85%", fontSize: "9.5px", fontWeight: "700", width: "64px", height: "64px", background: "#ffffff", border: "1.5px solid #ff5722", color: "#052d4c" }}>Payroll &amp;<br />Statutory</div>{"\n              "}
-              <div className="eco-orbit-node" style={{ top: "62%", left: "85%", fontSize: "9.5px", fontWeight: "700", width: "64px", height: "64px", background: "#ffffff", border: "1.5px solid #052d4c", color: "#052d4c" }}>Incorporation<br />&amp; MCA</div>{"\n              "}
-              <div className="eco-orbit-node" style={{ top: "80%", left: "72%", fontSize: "9.5px", fontWeight: "700", width: "64px", height: "64px", background: "#ffffff", border: "1.5px solid #ff5722", color: "#052d4c" }}>Accounting<br />&amp; Finance</div>{"\n              "}
-              <div className="eco-orbit-node" style={{ top: "87%", left: "50%", fontSize: "10px", fontWeight: "700", width: "64px", height: "64px", background: "#ffffff", border: "1.5px solid #052d4c", color: "#052d4c" }}>Legal &amp;<br />Contracts</div>{"\n              "}
-              <div className="eco-orbit-node" style={{ top: "80%", left: "28%", fontSize: "9.5px", fontWeight: "700", width: "64px", height: "64px", background: "#ffffff", border: "1.5px solid #ff5722", color: "#052d4c" }}>Workspace<br />&amp; IT</div>{"\n              "}
-              <div className="eco-orbit-node" style={{ top: "62%", left: "15%", fontSize: "10px", fontWeight: "700", width: "64px", height: "64px", background: "#ffffff", border: "1.5px solid #052d4c", color: "#052d4c" }}>Expat<br />Support</div>{"\n              "}
-              <div className="eco-orbit-node" style={{ top: "38%", left: "15%", fontSize: "10px", fontWeight: "700", width: "64px", height: "64px", background: "#ffffff", border: "1.5px solid #ff5722", color: "#052d4c" }}>Corporate<br />Insurance</div>{"\n              "}
-              <div className="eco-orbit-node" style={{ top: "20%", left: "28%", fontSize: "10px", fontWeight: "700", width: "64px", height: "64px", background: "#ffffff", border: "1.5px solid #052d4c", color: "#052d4c" }}>Strategic<br />Advisory</div>{"\n            "}
+              <div className="eco-orbit-node" style={{ top: "13%", left: "50%", fontSize: "10px", fontWeight: "700", width: "64px", height: "64px", background: "var(--surface-card)", border: "1.5px solid #ff5722", color: "var(--text-ink)" }}>Recruitment</div>{"\n              "}
+              <div className="eco-orbit-node" style={{ top: "20%", left: "72%", fontSize: "9.5px", fontWeight: "700", width: "64px", height: "64px", background: "var(--surface-card)", border: "1.5px solid var(--text-ink)", color: "var(--text-ink)" }}>HR Policies<br />&amp; Manuals</div>{"\n              "}
+              <div className="eco-orbit-node" style={{ top: "38%", left: "85%", fontSize: "9.5px", fontWeight: "700", width: "64px", height: "64px", background: "var(--surface-card)", border: "1.5px solid #ff5722", color: "var(--text-ink)" }}>Payroll &amp;<br />Statutory</div>{"\n              "}
+              <div className="eco-orbit-node" style={{ top: "62%", left: "85%", fontSize: "9.5px", fontWeight: "700", width: "64px", height: "64px", background: "var(--surface-card)", border: "1.5px solid var(--text-ink)", color: "var(--text-ink)" }}>Incorporation<br />&amp; MCA</div>{"\n              "}
+              <div className="eco-orbit-node" style={{ top: "80%", left: "72%", fontSize: "9.5px", fontWeight: "700", width: "64px", height: "64px", background: "var(--surface-card)", border: "1.5px solid #ff5722", color: "var(--text-ink)" }}>Accounting<br />&amp; Finance</div>{"\n              "}
+              <div className="eco-orbit-node" style={{ top: "87%", left: "50%", fontSize: "10px", fontWeight: "700", width: "64px", height: "64px", background: "var(--surface-card)", border: "1.5px solid var(--text-ink)", color: "var(--text-ink)" }}>Legal &amp;<br />Contracts</div>{"\n              "}
+              <div className="eco-orbit-node" style={{ top: "80%", left: "28%", fontSize: "9.5px", fontWeight: "700", width: "64px", height: "64px", background: "var(--surface-card)", border: "1.5px solid #ff5722", color: "var(--text-ink)" }}>Workspace<br />&amp; IT</div>{"\n              "}
+              <div className="eco-orbit-node" style={{ top: "62%", left: "15%", fontSize: "10px", fontWeight: "700", width: "64px", height: "64px", background: "var(--surface-card)", border: "1.5px solid var(--text-ink)", color: "var(--text-ink)" }}>Expat<br />Support</div>{"\n              "}
+              <div className="eco-orbit-node" style={{ top: "38%", left: "15%", fontSize: "10px", fontWeight: "700", width: "64px", height: "64px", background: "var(--surface-card)", border: "1.5px solid #ff5722", color: "var(--text-ink)" }}>Corporate<br />Insurance</div>{"\n              "}
+              <div className="eco-orbit-node" style={{ top: "20%", left: "28%", fontSize: "10px", fontWeight: "700", width: "64px", height: "64px", background: "var(--surface-card)", border: "1.5px solid var(--text-ink)", color: "var(--text-ink)" }}>Strategic<br />Advisory</div>{"\n            "}
             </div>{"\n          "}
           </div>{"\n          "}
           </div>{"\n          "}
@@ -250,7 +250,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
           <div className="jobman-way">{"\n            "}
             {"\n          "}
           {/* 8 to 12 Vendors Replaced Banner */}{"\n          "}
-          <div style={{ marginBottom: "24px", padding: "16px 24px", borderRadius: "8px", background: "#eff6ff", border: "1px solid #bfdbfe", color: "#1e40af", fontWeight: "700", fontSize: "16.5px", display: "flex", alignItems: "center", gap: "12px", boxShadow: "0 4px 14px rgba(30,58,138,0.06)" }}>{"\n            "}
+          <div style={{ marginBottom: "24px", padding: "16px 24px", borderRadius: "8px", background: "var(--info-bg)", border: "1px solid var(--info-line)", color: "var(--info-text)", fontWeight: "700", fontSize: "16.5px", display: "flex", alignItems: "center", gap: "12px", boxShadow: "0 4px 14px rgba(30,58,138,0.06)" }}>{"\n            "}
             <span style={{ fontSize: "22px" }} aria-hidden="true">🛡️</span>{"\n            "}
             <span>One Accountable Partner Replacing 8 to 12 Fragmented External Vendors</span>{"\n          "}
           </div>{"\n          "}
@@ -281,8 +281,8 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
                   <tr style={{ "--row": "11" }}><th scope="row">Other Vendors and consultants</th><td>10. Miscellaneous Consultants</td><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state yes">Yes</span></td></tr>{"\n                "}
                 </tbody>{"\n                "}
                 <tfoot>{"\n                  "}
-                  <tr style={{ background: "#f8fafc", borderTop: "2px solid #cbd5e1" }}><td colSpan="4" style={{ fontSize: "13px", color: "#64748b", fontStyle: "italic", padding: "12px 18px", textAlign: "left" }}>*These are required; however, the EOR agency ideally covers them.</td></tr>{"\n                  "}
-                  <tr style={{ background: "linear-gradient(90deg, #eff6ff 0%, #dbeafe 100%)" }}><td colSpan="4" style={{ padding: "16px 20px", textAlign: "center", fontSize: "15px", fontWeight: "800", color: "#1e40af", letterSpacing: "0.02em", borderTop: "1px solid #bfdbfe" }}><span style={{ color: "#d84315", fontSize: "18px", marginRight: "6px" }}>★</span>{" # 8 TO 12 MAJOR VENDORS REPLACED BY JOBMAN GLOBAL"}</td></tr>{"\n                "}
+                  <tr style={{ background: "var(--surface-sunken)", borderTop: "2px solid var(--line-card)" }}><td colSpan="4" style={{ fontSize: "13px", color: "var(--text-subtle)", fontStyle: "italic", padding: "12px 18px", textAlign: "left" }}>*These are required; however, the EOR agency ideally covers them.</td></tr>{"\n                  "}
+                  <tr style={{ background: "linear-gradient(90deg, var(--info-bg) 0%, var(--info-bg-2) 100%)" }}><td colSpan="4" style={{ padding: "16px 20px", textAlign: "center", fontSize: "15px", fontWeight: "800", color: "var(--info-text)", letterSpacing: "0.02em", borderTop: "1px solid #bfdbfe" }}><span style={{ color: "#d84315", fontSize: "18px", marginRight: "6px" }}>★</span>{" # 8 TO 12 MAJOR VENDORS REPLACED BY JOBMAN GLOBAL"}</td></tr>{"\n                "}
                 </tfoot>{"\n              "}
               </table>{"\n            "}
             </div>{"\n          "}
@@ -573,119 +573,119 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
       </section>{"\n"}
 {"\n      "}
       {/* Growth Corridors */}{"\n      "}
-      <section className="section-animate growth-corridors-section" id="growth-corridors" style={{ background: "#f8fafc", paddingTop: "clamp(44px, 4.5vw, 70px)", paddingBottom: "clamp(44px, 4.5vw, 70px)", borderTop: "1px solid #e2e8f0", borderBottom: "1px solid #e2e8f0" }}>{"\n              "}
+      <section className="section-animate growth-corridors-section" id="growth-corridors" style={{ background: "var(--surface-sunken)", paddingTop: "clamp(44px, 4.5vw, 70px)", paddingBottom: "clamp(44px, 4.5vw, 70px)", borderTop: "1px solid var(--line-subtle)", borderBottom: "1px solid var(--line-subtle)" }}>{"\n              "}
               <div className="wrap">{"\n                "}
                 <div className="section-heading">{"\n                  "}
-                  <p className="eyebrow" style={{ color: "var(--vermilion)", fontWeight: "700", letterSpacing: "0.16em" }}>Growth Corridors</p>{"\n                  "}
+                  <p className="eyebrow">Growth Corridors</p>{"\n                  "}
                   <div>{"\n                    "}
-                    <h2 data-split="" style={{ color: "#052d4c", fontSize: "clamp(26px, 3vw, 36px)", fontWeight: "700", margin: "0 0 12px", lineHeight: "1.25" }}>Four Strategic Growth Corridors Bridging Key Markets to India</h2>{"\n                    "}
-                    <p className="lede" style={{ color: "#334155", fontSize: "17.5px", lineHeight: "1.6", maxWidth: "none" }}>While European enterprises benefit from our anchored Swiss presence in Basel, Jobman Global facilitates structured, compliant cross-border market entry, EOR hiring, and GCC delivery across four primary global corridors.</p>{"\n                  "}
+                    <h2 data-split="" style={{ margin: "0 0 12px" }}>Four Strategic Growth Corridors Bridging Key Markets to India</h2>{"\n                    "}
+                    <p className="lede" style={{ maxWidth: "none" }}>While European enterprises benefit from our anchored Swiss presence in Basel, Jobman Global facilitates structured, compliant cross-border market entry, EOR hiring, and GCC delivery across four primary global corridors.</p>{"\n                  "}
                   </div>{"\n                "}
                 </div>{"\n"}
 {"\n                "}
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "24px", marginTop: "32px" }}>{"\n                  "}
                   {/* Corridor 1: EMEA */}{"\n                  "}
-                  <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "10px", padding: "28px 24px", boxShadow: "0 8px 24px rgba(5,45,76,0.06)", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>{"\n                    "}
+                  <div style={{ background: "var(--surface-card)", border: "1px solid var(--line-card)", borderRadius: "10px", padding: "28px 24px", boxShadow: "0 8px 24px rgba(5,45,76,0.06)", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>{"\n                    "}
                     <div>{"\n                      "}
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>{"\n                        "}
                         <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: "4px", background: "#eff6ff", color: "#1d4ed8", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700", letterSpacing: "0.08em", textTransform: "uppercase" }}>EMEA Corridor</span>{"\n                        "}
-                        <span style={{ fontSize: "12px", color: "#64748b", fontFamily: "var(--mono)", fontWeight: "600" }}>Basel Anchor</span>{"\n                      "}
+                        <span style={{ fontSize: "12px", color: "var(--text-subtle)", fontFamily: "var(--mono)", fontWeight: "600" }}>Basel Anchor</span>{"\n                      "}
                       </div>{"\n                      "}
-                      <h3 style={{ color: "#052d4c", fontSize: "19px", margin: "0 0 10px", fontWeight: "700" }}>Europe &amp; Middle East</h3>{"\n                      "}
-                      <p style={{ fontSize: "14px", lineHeight: "1.65", color: "#475569", margin: "0 0 14px" }}>{"Anchored by Stephan Buchli in Basel, Switzerland, leveraging the landmark "}<strong>India–EFTA TEPA</strong>{" and UAE CEPA for zero-duty industrial access and seamless Swiss-Indian collaboration."}</p>{"\n                "}
+                      <h3 style={{ color: "var(--text-ink)", fontSize: "19px", margin: "0 0 10px", fontWeight: "700" }}>Europe &amp; Middle East</h3>{"\n                      "}
+                      <p style={{ fontSize: "14px", lineHeight: "1.65", color: "var(--on-bone-soft)", margin: "0 0 14px" }}>{"Anchored by Stephan Buchli in Basel, Switzerland, leveraging the landmark "}<strong>India–EFTA TEPA</strong>{" and UAE CEPA for zero-duty industrial access and seamless Swiss-Indian collaboration."}</p>{"\n                "}
                 {"\n                      "}
                       {/* Verified Data Chips */}{"\n                      "}
                       <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "16px" }}>{"\n                        "}
-                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "#f1f5f9", color: "#0f172a", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>$100B TEPA Commitment</span>{"\n                        "}
-                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "#f1f5f9", color: "#0f172a", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>1M Direct Jobs</span>{"\n                        "}
-                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "#f1f5f9", color: "#0f172a", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>$100.06B UAE CEPA</span>{"\n                      "}
+                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "var(--surface-chip)", color: "var(--text-strong)", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>$100B TEPA Commitment</span>{"\n                        "}
+                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "var(--surface-chip)", color: "var(--text-strong)", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>1M Direct Jobs</span>{"\n                        "}
+                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "var(--surface-chip)", color: "var(--text-strong)", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>$100.06B UAE CEPA</span>{"\n                      "}
                       </div>{"\n"}
 {"\n                      "}
-                      <ul style={{ margin: "0 0 16px", paddingLeft: "18px", fontSize: "13px", lineHeight: "1.6", color: "#475569" }}>{"\n                        "}
+                      <ul style={{ margin: "0 0 16px", paddingLeft: "18px", fontSize: "13px", lineHeight: "1.6", color: "var(--on-bone-soft)" }}>{"\n                        "}
                         <li>Dedicated European advisory contact (Basel)</li>{"\n                        "}
                         <li>100% full-day synchronous working overlap (15h shift)</li>{"\n                        "}
                         <li>TEPA investment &amp; services compliance</li>{"\n                      "}
                       </ul>{"\n                    "}
                     </div>{"\n                    "}
-                    <a href="global-india.html#how-it-works" style={{ color: "var(--vermilion)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>How Europe–India Works →</a>{"\n                  "}
+                    <a href="global-india.html#how-it-works" style={{ color: "var(--accent-text)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>How Europe–India Works →</a>{"\n                  "}
                   </div>{"\n"}
 {"\n                  "}
                   {/* Corridor 2: North America */}{"\n                  "}
-                  <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "10px", padding: "28px 24px", boxShadow: "0 8px 24px rgba(5,45,76,0.06)", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>{"\n                    "}
+                  <div style={{ background: "var(--surface-card)", border: "1px solid var(--line-card)", borderRadius: "10px", padding: "28px 24px", boxShadow: "0 8px 24px rgba(5,45,76,0.06)", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>{"\n                    "}
                     <div>{"\n                      "}
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>{"\n                        "}
                         <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: "4px", background: "#fef2f2", color: "#b91c1c", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700", letterSpacing: "0.08em", textTransform: "uppercase" }}>North America</span>{"\n                        "}
-                        <span style={{ fontSize: "12px", color: "#64748b", fontFamily: "var(--mono)", fontWeight: "600" }}>$239.6B Bilateral</span>{"\n                      "}
+                        <span style={{ fontSize: "12px", color: "var(--text-subtle)", fontFamily: "var(--mono)", fontWeight: "600" }}>$239.6B Bilateral</span>{"\n                      "}
                       </div>{"\n                      "}
-                      <h3 style={{ color: "#052d4c", fontSize: "19px", margin: "0 0 10px", fontWeight: "700" }}>US &amp; Canada Tech Scale</h3>{"\n                      "}
-                      <p style={{ fontSize: "14px", lineHeight: "1.65", color: "#475569", margin: "0 0 14px" }}>Supporting fast-scaling US tech firms, healthcare innovators, and enterprise SaaS companies with rapid 5–10 day EOR team deployments and captive engineering centers.</p>{"\n                "}
+                      <h3 style={{ color: "var(--text-ink)", fontSize: "19px", margin: "0 0 10px", fontWeight: "700" }}>US &amp; Canada Tech Scale</h3>{"\n                      "}
+                      <p style={{ fontSize: "14px", lineHeight: "1.65", color: "var(--on-bone-soft)", margin: "0 0 14px" }}>Supporting fast-scaling US tech firms, healthcare innovators, and enterprise SaaS companies with rapid 5–10 day EOR team deployments and captive engineering centers.</p>{"\n                "}
                 {"\n                      "}
                       {/* Verified Data Chips */}{"\n                      "}
                       <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "16px" }}>{"\n                        "}
-                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "#f1f5f9", color: "#0f172a", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>$239.6B Goods &amp; Services</span>{"\n                        "}
-                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "#f1f5f9", color: "#0f172a", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>$90.4B Services Trade</span>{"\n                        "}
-                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "#f1f5f9", color: "#0f172a", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>+12.1% YoY Expansion</span>{"\n                      "}
+                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "var(--surface-chip)", color: "var(--text-strong)", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>$239.6B Goods &amp; Services</span>{"\n                        "}
+                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "var(--surface-chip)", color: "var(--text-strong)", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>$90.4B Services Trade</span>{"\n                        "}
+                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "var(--surface-chip)", color: "var(--text-strong)", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>+12.1% YoY Expansion</span>{"\n                      "}
                       </div>{"\n"}
 {"\n                      "}
-                      <ul style={{ margin: "0 0 16px", paddingLeft: "18px", fontSize: "13px", lineHeight: "1.6", color: "#475569" }}>{"\n                        "}
+                      <ul style={{ margin: "0 0 16px", paddingLeft: "18px", fontSize: "13px", lineHeight: "1.6", color: "var(--on-bone-soft)" }}>{"\n                        "}
                         <li>3.5h live morning sync (EST) for standups</li>{"\n                        "}
                         <li>24/7 Follow-the-Sun engineering sprints</li>{"\n                        "}
                         <li>Turnkey captive engineering GCCs</li>{"\n                      "}
                       </ul>{"\n                    "}
                     </div>{"\n                    "}
-                    <a href="staffing-eor.html#staffing-eor-overview" style={{ color: "var(--vermilion)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>Explore EOR Deployment →</a>{"\n                  "}
+                    <a href="staffing-eor.html#staffing-eor-overview" style={{ color: "var(--accent-text)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>Explore EOR Deployment →</a>{"\n                  "}
                   </div>{"\n"}
 {"\n                  "}
                   {/* Corridor 3: APAC */}{"\n                  "}
-                  <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "10px", padding: "28px 24px", boxShadow: "0 8px 24px rgba(5,45,76,0.06)", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>{"\n                    "}
+                  <div style={{ background: "var(--surface-card)", border: "1px solid var(--line-card)", borderRadius: "10px", padding: "28px 24px", boxShadow: "0 8px 24px rgba(5,45,76,0.06)", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>{"\n                    "}
                     <div>{"\n                      "}
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>{"\n                        "}
                         <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: "4px", background: "#ecfdf5", color: "#047857", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700", letterSpacing: "0.08em", textTransform: "uppercase" }}>APAC Corridor</span>{"\n                        "}
-                        <span style={{ fontSize: "12px", color: "#64748b", fontFamily: "var(--mono)", fontWeight: "600" }}>ECTA &amp; ASEAN</span>{"\n                      "}
+                        <span style={{ fontSize: "12px", color: "var(--text-subtle)", fontFamily: "var(--mono)", fontWeight: "600" }}>ECTA &amp; ASEAN</span>{"\n                      "}
                       </div>{"\n                      "}
-                      <h3 style={{ color: "#052d4c", fontSize: "19px", margin: "0 0 10px", fontWeight: "700" }}>Australia, Singapore &amp; Asia</h3>{"\n                      "}
-                      <p style={{ fontSize: "14px", lineHeight: "1.65", color: "#475569", margin: "0 0 14px" }}>{"Strengthened by the "}<strong>India–Australia ECTA</strong>{" and ASEAN bilateral agreements. We assist regional APAC HQs in Singapore, Sydney, and Tokyo with dual-shore talent architecture."}</p>{"\n                "}
+                      <h3 style={{ color: "var(--text-ink)", fontSize: "19px", margin: "0 0 10px", fontWeight: "700" }}>Australia, Singapore &amp; Asia</h3>{"\n                      "}
+                      <p style={{ fontSize: "14px", lineHeight: "1.65", color: "var(--on-bone-soft)", margin: "0 0 14px" }}>{"Strengthened by the "}<strong>India–Australia ECTA</strong>{" and ASEAN bilateral agreements. We assist regional APAC HQs in Singapore, Sydney, and Tokyo with dual-shore talent architecture."}</p>{"\n                "}
                 {"\n                      "}
                       {/* Verified Data Chips */}{"\n                      "}
                       <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "16px" }}>{"\n                        "}
-                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "#f1f5f9", color: "#0f172a", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>100% Duty-Free Tariff Lines</span>{"\n                        "}
-                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "#f1f5f9", color: "#0f172a", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>135 Service Sub-Sectors</span>{"\n                        "}
-                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "#f1f5f9", color: "#0f172a", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>$24.1B Trade</span>{"\n                      "}
+                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "var(--surface-chip)", color: "var(--text-strong)", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>100% Duty-Free Tariff Lines</span>{"\n                        "}
+                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "var(--surface-chip)", color: "var(--text-strong)", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>135 Service Sub-Sectors</span>{"\n                        "}
+                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "var(--surface-chip)", color: "var(--text-strong)", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>$24.1B Trade</span>{"\n                      "}
                       </div>{"\n"}
 {"\n                      "}
-                      <ul style={{ margin: "0 0 16px", paddingLeft: "18px", fontSize: "13px", lineHeight: "1.6", color: "#475569" }}>{"\n                        "}
+                      <ul style={{ margin: "0 0 16px", paddingLeft: "18px", fontSize: "13px", lineHeight: "1.6", color: "var(--on-bone-soft)" }}>{"\n                        "}
                         <li>7.5h aligned synchronous working window</li>{"\n                        "}
                         <li>ECTA preferential market access &amp; mobility</li>{"\n                        "}
                         <li>Singapore holding company &amp; FDI structuring</li>{"\n                      "}
                       </ul>{"\n                    "}
                     </div>{"\n                    "}
-                    <a href="marketing-advisory.html#market-entry-advisory" style={{ color: "var(--vermilion)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>Explore Entity Advisory →</a>{"\n                  "}
+                    <a href="marketing-advisory.html#market-entry-advisory" style={{ color: "var(--accent-text)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>Explore Entity Advisory →</a>{"\n                  "}
                   </div>{"\n"}
 {"\n                  "}
                   {/* Corridor 4: Growth Markets */}{"\n                  "}
-                  <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "10px", padding: "28px 24px", boxShadow: "0 8px 24px rgba(5,45,76,0.06)", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>{"\n                    "}
+                  <div style={{ background: "var(--surface-card)", border: "1px solid var(--line-card)", borderRadius: "10px", padding: "28px 24px", boxShadow: "0 8px 24px rgba(5,45,76,0.06)", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>{"\n                    "}
                     <div>{"\n                      "}
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>{"\n                        "}
                         <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: "4px", background: "#faf5ff", color: "#7e22ce", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700", letterSpacing: "0.08em", textTransform: "uppercase" }}>Growth Markets</span>{"\n                        "}
-                        <span style={{ fontSize: "12px", color: "#64748b", fontFamily: "var(--mono)", fontWeight: "600" }}>DTAA Treaties</span>{"\n                      "}
+                        <span style={{ fontSize: "12px", color: "var(--text-subtle)", fontFamily: "var(--mono)", fontWeight: "600" }}>DTAA Treaties</span>{"\n                      "}
                       </div>{"\n                      "}
-                      <h3 style={{ color: "#052d4c", fontSize: "19px", margin: "0 0 10px", fontWeight: "700" }}>Global South &amp; Emerging Hubs</h3>{"\n                      "}
-                      <p style={{ fontSize: "14px", lineHeight: "1.65", color: "#475569", margin: "0 0 14px" }}>Cross-border structuring for enterprises entering India's massive domestic consumer market from Latin America, Africa, and Central Asia via optimized Double Taxation Avoidance Agreements (DTAA).</p>{"\n                "}
+                      <h3 style={{ color: "var(--text-ink)", fontSize: "19px", margin: "0 0 10px", fontWeight: "700" }}>Global South &amp; Emerging Hubs</h3>{"\n                      "}
+                      <p style={{ fontSize: "14px", lineHeight: "1.65", color: "var(--on-bone-soft)", margin: "0 0 14px" }}>Cross-border structuring for enterprises entering India's massive domestic consumer market from Latin America, Africa, and Central Asia via optimized Double Taxation Avoidance Agreements (DTAA).</p>{"\n                "}
                 {"\n                      "}
                       {/* Verified Data Chips */}{"\n                      "}
                       <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "16px" }}>{"\n                        "}
-                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "#f1f5f9", color: "#0f172a", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>43 LatAm &amp; Caribbean Nations</span>{"\n                        "}
-                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "#f1f5f9", color: "#0f172a", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>$39.19B Bilateral Trade</span>{"\n                        "}
-                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "#f1f5f9", color: "#0f172a", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>Mauritius / DTAA Routing</span>{"\n                      "}
+                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "var(--surface-chip)", color: "var(--text-strong)", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>43 LatAm &amp; Caribbean Nations</span>{"\n                        "}
+                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "var(--surface-chip)", color: "var(--text-strong)", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>$39.19B Bilateral Trade</span>{"\n                        "}
+                        <span style={{ padding: "3px 8px", borderRadius: "4px", background: "var(--surface-chip)", color: "var(--text-strong)", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700" }}>Mauritius / DTAA Routing</span>{"\n                      "}
                       </div>{"\n"}
 {"\n                      "}
-                      <ul style={{ margin: "0 0 16px", paddingLeft: "18px", fontSize: "13px", lineHeight: "1.6", color: "#475569" }}>{"\n                        "}
+                      <ul style={{ margin: "0 0 16px", paddingLeft: "18px", fontSize: "13px", lineHeight: "1.6", color: "var(--on-bone-soft)" }}>{"\n                        "}
                         <li>DTAA &amp; cross-border tax advisory</li>{"\n                        "}
                         <li>Import-Export (IEC) &amp; customs governance</li>{"\n                        "}
                         <li>Consumer market testing via EOR models</li>{"\n                      "}
                       </ul>{"\n                    "}
                     </div>{"\n                    "}
-                    <a href="contact.html#contact" style={{ color: "var(--vermilion)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>Discuss Corridor Scoping →</a>{"\n                  "}
+                    <a href="contact.html#contact" style={{ color: "var(--accent-text)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>Discuss Corridor Scoping →</a>{"\n                  "}
                   </div>{"\n                "}
                 </div>{"\n              "}
               </div>{"\n            "}

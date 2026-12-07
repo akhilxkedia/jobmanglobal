@@ -179,7 +179,7 @@ if (metricStrip) {
 
 /* ---------- cursor spotlight ---------- */
 if (!reduce && window.matchMedia("(hover: hover)").matches) {
-  document.querySelectorAll(".spot").forEach((el) => {
+  document.querySelectorAll(".spot, .eu-corridor-card").forEach((el) => {
     el.addEventListener("pointermove", (event) => {
       const rect = el.getBoundingClientRect();
       el.style.setProperty("--mx", `${event.clientX - rect.left}px`);

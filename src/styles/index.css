@@ -1040,7 +1040,10 @@ section.services + section.why { padding-top: 0; }
   grid-template-columns: 52px minmax(0, 1fr);
   column-gap: 14px;
   row-gap: 6px;
-  align-content: start;
+  /* icon+title / description (takes spare height) / link pinned to the
+     bottom, so dividers and links line up across each row of cards */
+  grid-template-rows: auto 1fr auto;
+  align-content: stretch;
   padding: clamp(10px, 1vw, 12px);
   background: var(--ink);
   transition: background .45s var(--ease), transform .5s var(--out);
@@ -1090,7 +1093,7 @@ section.services + section.why { padding-top: 0; }
   display: block;
   grid-column: 1 / -1;
   width: 100%;
-  margin-top: auto;
+  align-self: end;
   padding-top: 6px;
   border-top: 1px solid var(--hair-ink);
   color: rgba(234, 240, 246, .55);
