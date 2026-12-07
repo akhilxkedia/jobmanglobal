@@ -1,0 +1,90 @@
+/* ============================================================
+   SHARED TYPE SYSTEM — matches the home page
+   Injected after each inner page's stylesheet by scripts/build.mjs
+   (not on the home page, which is the reference).
+
+   Every selector is prefixed with `main:not(#_)`. The :not(#_) adds
+   ID-level specificity so these rules win over the older,
+   section-scoped page rules without needing !important.
+   ============================================================ */
+
+/* Dark surfaces inside otherwise light sections */
+/* (kept in one list so headings and body copy treat them the same) */
+
+/* ---- Eyebrows: the home-page chip ---- */
+main:not(#_) .eyebrow {
+  display: flex;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  gap: 12px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: #eaf5f8;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+main:not(#_) .eyebrow::before { background: var(--vermilion); margin-top: .62em; }
+
+/* ---- Page title (hero h1) ---- */
+main:not(#_) h1 {
+  font-family: var(--display);
+  font-size: clamp(32px, 3.4vw, 46px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+
+/* ---- Section titles ---- */
+main:not(#_) h2 {
+  font-family: var(--display);
+  font-size: clamp(28px, 3.2vw, 38px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+
+/* ---- Card titles ---- */
+main:not(#_) h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  color: var(--ink);
+}
+main:not(#_) .advisory h3,
+main:not(#_) .finance-value-grid h3,
+main:not(#_) .workplace-section h3,
+main:not(#_) .market-entry-section h3 { font-size: 20px; line-height: 1.25; }
+main:not(#_) .ecosystem-card h3 { font-size: 17px; line-height: 1.3; }
+
+/* ---- Ledes ---- */
+main:not(#_) .lede {
+  font-family: var(--body);
+  font-size: 18px;
+  font-weight: 450;
+  line-height: 1.6;
+  color: var(--on-bone-strong);
+}
+
+/* ---- Body copy on light surfaces: home-page slate ---- */
+main:not(#_) section:not(.lit):not(.dark) :is(p, li):not([class]):not(:is(
+  .spot-dark, .finance-value-grid .spot, .workplace-value-grid .spot,
+  .talent-sector-card.specialist, .eco-banner, .entry-stage,
+  .edge-panel, .cxo-cta, .eu-desk-card) *) {
+  color: var(--on-bone-soft);
+}
+
+/* ---- Dark surfaces: light headings and ledes ---- */
+main:not(#_) :is(.lit, .dark) :is(h1, h2, h3),
+main:not(#_) :is(.spot-dark, .finance-value-grid .spot, .workplace-value-grid .spot,
+  .talent-sector-card.specialist, .eco-banner, .cxo-cta, .edge-panel-copy) :is(h2, h3) {
+  color: var(--on-ink);
+}
+main:not(#_) :is(.lit, .dark) .lede { color: var(--on-ink-muted); }

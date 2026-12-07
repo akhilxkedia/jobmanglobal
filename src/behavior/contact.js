@@ -69,25 +69,90 @@ document.addEventListener("keydown", (event) => {
 });
 
 /* ---------- form ---------- */
-form?.addEventListener("submit", (event) => {
+// Enquiries are delivered by Web3Forms (https://web3forms.com) — no server needed.
+// Each access key delivers to the inbox it was created for. To add another
+// recipient, create a key for that inbox at https://web3forms.com and add an
+// entry below; the form posts to every entry in parallel. Keys are public by design.
+const ENQUIRY_RECIPIENTS = [
+  { inbox: "akhil.kedia@jobmanglobal.com", accessKey: "32424534-2b21-4e8d-a97f-bbdfe8f42d44" }
+];
+const ENQUIRY_ENDPOINT = "https://api.web3forms.com/submit";
+const ENQUIRY_FALLBACK = ENQUIRY_RECIPIENTS.map((r) => r.inbox).join(",");
+
+const sendToRecipient = async (recipient, payload) => {
+  if (!recipient.accessKey || recipient.accessKey.startsWith("PASTE_")) throw new Error(`No Web3Forms key for ${recipient.inbox}`);
+  const response = await fetch(ENQUIRY_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ access_key: recipient.accessKey, ...payload })
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || result.success !== true) throw new Error(result.message || `Send failed for ${recipient.inbox}`);
+  return recipient.inbox;
+};
+
+form?.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (form.dataset.sending === "true") return;
   const data = new FormData(form);
-  const subject = `Jobman Global enquiry — ${data.get("interest") || "General"}`;
-  const body = [
-    `Full Name: ${data.get("fullName") || ""}`,
-    `Company: ${data.get("company") || ""}`,
-    `Email: ${data.get("email") || ""}`,
-    `Enquiring from: ${data.get("region") || ""}`,
-    `Interested in: ${data.get("interest") || ""}`,
-    "",
-    String(data.get("message") || "")
-  ].join("\n");
-  const label = form.querySelector("button span");
-  if (label) label.textContent = "Opening email app…";
-  window.location.href = `mailto:info@jobmanglobal.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  window.setTimeout(() => {
-    if (label) label.innerHTML = 'Request a scoping call <b class="arw">→</b>';
-  }, 1200);
+  if (data.get("_honey")) return; // bot filled the hidden trap field
+
+  const fields = {
+    "Full name": data.get("fullName") || "",
+    "Company": data.get("company") || "",
+    "Phone": data.get("phone") || "",
+    "Work email": data.get("email") || "",
+    "Enquiring from": data.get("region") || "",
+    "What they need": data.get("interest") || "",
+    "Context": data.get("message") || ""
+  };
+  const subject = `Jobman Global enquiry — ${fields["What they need"] || "General"} — ${fields["Full name"]}`;
+
+  const button = form.querySelector('button[type="submit"]');
+  const label = button?.querySelector("span");
+  const status = form.querySelector(".contact-form-status");
+  const original = label?.innerHTML;
+  const setStatus = (text, state) => {
+    if (!status) return;
+    status.textContent = text;
+    status.dataset.state = state || "";
+  };
+
+  form.dataset.sending = "true";
+  button?.setAttribute("disabled", "");
+  if (label) label.textContent = "Sending…";
+  setStatus("", "");
+
+  const payload = {
+    ...fields,
+    subject,
+    from_name: "Jobman Global website",
+    replyto: fields["Work email"]
+  };
+
+  try {
+    const results = await Promise.allSettled(ENQUIRY_RECIPIENTS.map((r) => sendToRecipient(r, payload)));
+    results.forEach((r) => { if (r.status === "rejected") console.warn("[enquiry]", r.reason?.message || r.reason); });
+    // The enquiry counts as delivered if at least one inbox received it.
+    if (!results.some((r) => r.status === "fulfilled")) throw new Error("No inbox received the enquiry");
+    form.reset();
+    setStatus("Thank you — your enquiry has been sent. Our team will get back to you shortly.", "success");
+  } catch (error) {
+    const body = Object.entries(fields).map(([k, v]) => `${k}: ${v}`).join("\n");
+    const mailto = `mailto:${ENQUIRY_FALLBACK}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setStatus("", "error");
+    if (status) {
+      status.append("We couldn’t send your enquiry just now. Please try again, or ");
+      const link = document.createElement("a");
+      link.href = mailto;
+      link.textContent = "send it by email";
+      status.append(link, ".");
+    }
+  } finally {
+    form.dataset.sending = "false";
+    button?.removeAttribute("disabled");
+    if (label && original) label.innerHTML = original;
+  }
 });
 
 careerForm?.addEventListener("submit", (event) => {

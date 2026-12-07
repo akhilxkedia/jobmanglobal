@@ -3226,7 +3226,7 @@ main.resources-page > section:not(.resources-intro):not(#jobman-ecosystem) {
   margin-bottom: clamp(12px, 1.6vw, 20px);
 }
 .resources-page #faq .section-heading h2 {
-  font-size: clamp(19px, 2.15vw, 30px);
+  font-size: clamp(28px, 3.2vw, 38px); /* home section-title scale */
 }
 .resources-page #faq summary {
   padding-block: 12px;
@@ -3587,7 +3587,7 @@ main .section-heading h2 {
   margin-bottom: 12px;
 }
 main section:not(.resources-intro) .section-heading h2 { color: var(--ink); }
-.resources-page #faq .section-heading h2 { font-size: clamp(26px, 3vw, 36px); }
+.resources-page #faq .section-heading h2 { font-size: clamp(28px, 3.2vw, 38px); }
 /* ============================================================
    CTA BAND — same design as homepage / company CTA
    ============================================================ */

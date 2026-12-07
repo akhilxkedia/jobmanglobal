@@ -220,6 +220,14 @@
   letter-spacing: .1em;
   text-transform: uppercase;
 }
+/* Older page stylesheets carry a generic `footer strong` rule (21px serif);
+   keep the coordinate labels as small mono labels on every page. */
+.footer-coord-head strong {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
 .footer-coord-icon {
   display: grid;
   place-items: center;

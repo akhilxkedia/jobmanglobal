@@ -37,6 +37,19 @@
   --on-ink:         #eaf0f6;
   --on-ink-muted:   #c9d6e2;
 
+  /* ---- Themeable surfaces (used by inline styles; dark values in theme-dark.css) ---- */
+  --surface-card:   #ffffff;
+  --surface-sunken: #f8fafc;
+  --surface-chip:   #f1f5f9;
+  --text-ink:       #052d4c;
+  --text-strong:    #0f172a;
+  --text-subtle:    #64748b;
+  --accent-text:    #1e74b2;
+  --info-bg:        #eff6ff;
+  --info-bg-2:      #dbeafe;
+  --info-line:      #bfdbfe;
+  --info-text:      #1e40af;
+
   /* ---- Lines ---- */
   --hair:        rgba(5, 45, 76, .14);
   --hair-soft:   rgba(5, 45, 76, .08);

@@ -105,7 +105,7 @@ export default function ContactPage({ css, structuredData, interaction, cloudfla
     <SiteHeader />{"\n"}
 {"\n    "}
     <main id="top">{"\n      "}
-      <section className="contact-intro section-animate" id="contact">{"\n        "}
+      <section className="contact-intro section-animate lit" id="contact">{"\n        "}
         <div className="wrap">{"\n          "}
           <div className="section-heading">{"\n            "}
             <p className="eyebrow">Contact Jobman Global</p>{"\n            "}
@@ -113,6 +113,12 @@ export default function ContactPage({ css, structuredData, interaction, cloudfla
               <h1 data-split="">Let’s build your India operation — the simple way.</h1>{"\n              "}
               <p className="lede">A 30-minute scoping call, a clear roadmap, and — if it fits — a single pilot to prove it. Reach the India team, or our Switzerland-based lead for European enquiries.</p>{"\n            "}
             </div>{"\n          "}
+          </div>{"\n        "}
+        <div className="contact-hero-visual" aria-hidden="true">{"\n            "}
+            <svg className="chv-map" viewBox="0 0 420 300"><circle className="chv-ring" cx="210" cy="150" r="128" /><circle className="chv-ring dashed" cx="210" cy="150" r="92" /><path className="chv-arc" id="chv-arc" d="M96 214 C 150 70, 270 70, 324 112" /><path className="chv-arc flow" d="M96 214 C 150 70, 270 70, 324 112" /><circle className="chv-dot" r="4.5"><animateMotion dur="3.6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#chv-arc" /></animateMotion></circle></svg>{"\n            "}
+            <span className="chv-node basel"><i /><b>Basel</b><small>Europe Desk</small></span>{"\n            "}
+            <span className="chv-node india"><i /><b>Bengaluru</b><small>India Delivery</small></span>{"\n            "}
+            <span className="chv-core"><img src="jobman-mark.png" alt="" width="64" height="64" /></span>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}
@@ -128,7 +134,7 @@ export default function ContactPage({ css, structuredData, interaction, cloudfla
               <div className="contact-field"><label htmlFor="cf-region">Enquiring from</label><select id="cf-region" name="region"><option>India</option><option>Switzerland / EU</option><option>United Kingdom</option><option>Other</option></select></div>{"\n              "}
               <div className="contact-field contact-field--full"><label htmlFor="cf-interest">What do you need?</label><select id="cf-interest" name="interest"><option>EOR / Staffing</option><option>Incorporation &amp; registrations</option><option>Accounting &amp; finance</option><option>Recruitment / talent</option><option>HR, legal &amp; compliance</option><option>GCC-as-a-Service</option><option>Not sure yet</option></select></div>{"\n              "}
               <div className="contact-field contact-field--full"><label htmlFor="cf-msg">A little context</label><textarea id="cf-msg" name="message" placeholder="Timeline, headcount, or the problem you’re solving…"></textarea></div>{"\n              "}
-              <div className="contact-form-action"><button className="button primary" type="submit"><span>{"Request a scoping call "}<b className="arw">→</b></span></button><p className="contact-form-note">{"Submitting opens your email app and routes your enquiry to "}<a href="https://jg.aryanservices.com/cdn-cgi/l/email-protection" className="__cf_email__" data-cfemail="a1c8cfc7cee1cbcec3ccc0cfc6cdcec3c0cd8fc2cecc">[email protected]</a>.</p></div>{"\n            "}
+              <input className="contact-honey" type="text" name="_honey" tabIndex="-1" autoComplete="off" aria-hidden="true" />{"\n              "}<div className="contact-form-action"><button className="button primary" type="submit"><span>{"Request a scoping call "}<b className="arw">→</b></span></button><p className="contact-form-status" role="status" aria-live="polite"></p><p className="contact-form-note">Submitting sends your enquiry directly to the Jobman Global team.</p></div>{"\n            "}
             </form>{"\n"}
 {"\n            "}
             <aside className="contact-enquiry-info" aria-label="Jobman Global contact details">{"\n              "}
@@ -189,19 +195,19 @@ export default function ContactPage({ css, structuredData, interaction, cloudfla
         </div>{"\n      "}
       </section>{"\n"}
 {"\n    "}
-    <section className="section-animate" id="privacy" style={{ padding: "60px var(--gut)", borderTop: "1px solid var(--hair)" }}>{"\n        "}
-        <div className="wrap" style={{ maxWidth: "840px" }}>{"\n          "}
+    <section className="contact-legal section-animate" id="privacy">{"\n        "}
+        <div className="wrap">{"\n          "}
           <div className="section-heading">{"\n            "}
             <p className="eyebrow">Legal &amp; Privacy</p>{"\n            "}
             <h2 data-split="">Privacy Policy &amp; Terms of Use</h2>{"\n          "}
           </div>{"\n          "}
-          <div style={{ fontSize: "14px", lineHeight: "1.7", color: "var(--on-bone-muted)", display: "grid", gap: "20px" }}>{"\n            "}
-            <div id="privacy-policy">{"\n              "}
-              <h3 style={{ color: "var(--on-bone)", fontSize: "18px", marginBottom: "8px" }}>Privacy Policy</h3>{"\n              "}
+          <div className="contact-legal-grid">{"\n            "}
+            <div className="contact-legal-card" id="privacy-policy">{"\n              "}
+              <h3>Privacy Policy</h3>{"\n              "}
               <p>Jobman Global (“Jobman”, “we”, “our”) is an integrated India business operations partner. We are committed to protecting the personal and professional data of our clients, candidates, and website visitors. We collect information provided through contact forms, enquiries, and recruitment submissions solely to evaluate business requirements, communicate regarding services, and comply with applicable statutory obligations. We do not sell or rent personal information to third parties.</p>{"\n            "}
             </div>{"\n            "}
-            <div id="terms">{"\n              "}
-              <h3 style={{ color: "var(--on-bone)", fontSize: "18px", marginBottom: "8px" }}>Terms &amp; Conditions</h3>{"\n              "}
+            <div className="contact-legal-card" id="terms">{"\n              "}
+              <h3>Terms &amp; Conditions</h3>{"\n              "}
               <p>The information provided on this website is for general informational and scoping purposes only and does not constitute formal legal, tax, or investment advice. Engagement of Jobman Global services is governed exclusively by formal, written service agreements and statements of work executed between the parties. Regulated activities such as statutory audits, corporate law filings, and tax certifications are coordinated through duly licensed, certified professional partners.</p>{"\n            "}
             </div>{"\n          "}
           </div>{"\n        "}

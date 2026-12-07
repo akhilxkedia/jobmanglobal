@@ -6,9 +6,9 @@ function StatutoryClarity({ heading, children }) {
     <div style={{ marginTop: "28px", padding: "20px 24px", borderRadius: "8px", background: "rgba(255,87,34,0.06)", border: "1px solid rgba(255,87,34,0.24)", boxShadow: "0 4px 14px rgba(5,45,76,0.04)" }}>
       <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "8px" }}>
         <span style={{ fontSize: "18px" }} aria-hidden="true">⚖️</span>
-        <h4 style={{ margin: "0", fontSize: "16.5px", fontWeight: "700", color: "#052d4c" }}>{heading}</h4>
+        <h4 style={{ margin: "0", fontSize: "16.5px", fontWeight: "700", color: "var(--text-ink)" }}>{heading}</h4>
       </div>
-      <div style={{ fontSize: "14.5px", lineHeight: "1.65", color: "#334155" }}>{children}</div>
+      <div style={{ fontSize: "14.5px", lineHeight: "1.65", color: "var(--on-bone-body)" }}>{children}</div>
     </div>
   );
 }

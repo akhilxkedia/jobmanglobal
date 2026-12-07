@@ -111,7 +111,7 @@ export default function MarketingAdvisoryPage({ css, structuredData, interaction
       <section className="market-entry-section section-animate" id="market-entry-incorporation">{"\n        "}
         <div className="wrap">{"\n          "}
           <div className="section-heading">{"\n            "}
-            <p className="eyebrow" style={{ color: "var(--vermilion)", fontWeight: "700", letterSpacing: "0.14em" }}>Part 1: Incorporation &amp; Statutory Registrations</p>{"\n            "}
+            <p className="eyebrow">Part 1: Incorporation &amp; Statutory Registrations</p>{"\n            "}
             <div>{"\n              "}
               <h2 data-split="">Market Entry: Getting Registered</h2>{"\n              "}
               <p className="lede"><strong>Right structure, right registrations, no gaps.</strong>{" What trips most entrepreneurs up isn’t deciding to incorporate — it’s knowing which registrations are mandatory, which licenses apply to their specific business, and at what stage each one becomes relevant. We guide you through all of it, end to end."}</p>{"\n            "}
@@ -158,7 +158,7 @@ export default function MarketingAdvisoryPage({ css, structuredData, interaction
       <section className="market-entry-section alt section-animate" id="advisory-governance">{"\n        "}
         <div className="wrap">{"\n          "}
           <div className="section-heading">{"\n            "}
-            <p className="eyebrow" style={{ color: "var(--vermilion)", fontWeight: "700", letterSpacing: "0.14em" }}>Part 2: HR, Legal &amp; Compliance Advisory</p>{"\n            "}
+            <p className="eyebrow">Part 2: HR, Legal &amp; Compliance Advisory</p>{"\n            "}
             <div>{"\n              "}
               <h2 data-split="">Governance foundations, employment law and continuous protection</h2>{"\n              "}
               <p className="lede">Protect your enterprise from day one. Jobman Global provides ongoing governance across Indian labor laws, POSH compliance framework and Internal Committee (IC) constitution, model standing orders, employment contracts, NDAs, IP assignment, and ISMS / DPDP data protection policies.</p>{"\n            "}
