@@ -93,9 +93,9 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
     <style dangerouslySetInnerHTML={{ __html: css }} />{"\n    "}
     <link rel="stylesheet" href="footer.css%3Fv=20261206.css" />{"\n    "}
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
-  <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css" />{"\n  "}
+  <link rel="stylesheet" href="jg-assist.css%3Fv=20261209.css" />{"\n  "}
   {"\n  "}
-  <script defer src="jg-assist.js%3Fv=20261130.3"></script>{"\n"}
+  <script defer src="jg-assist.js%3Fv=20261209.1"></script>{"\n"}
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
@@ -309,7 +309,7 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
             </div>{"\n          "}
           </div>{"\n          "}
           <div className="cxo-cta">{"\n            "}
-            <p>Discuss your India plans directly with an experienced advisor.</p>{"\n            "}
+            <p>Frustrated with your current India service provider? Ask us about our <span style={{ whiteSpace: "nowrap" }}>Zero-Disruption</span> Migration Protocol →</p>{"\n            "}
             <a className="cxo-cta-btn" href="contact.html#contact"><span className="cxo-label">Speak With Our Leadership Team</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}

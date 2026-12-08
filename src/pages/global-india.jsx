@@ -85,9 +85,9 @@ export default function GlobalIndiaPage({ css, structuredData, interaction, clou
     <style dangerouslySetInnerHTML={{ __html: css }} />{"\n    "}
     <link rel="stylesheet" href="footer.css%3Fv=20261206.css" />{"\n    "}
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
-  <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css" />{"\n  "}
+  <link rel="stylesheet" href="jg-assist.css%3Fv=20261209.css" />{"\n  "}
   {"\n  "}
-  <script defer src="jg-assist.js%3Fv=20261130.3"></script>{"\n"}
+  <script defer src="jg-assist.js%3Fv=20261209.1"></script>{"\n"}
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
@@ -224,6 +224,7 @@ export default function GlobalIndiaPage({ css, structuredData, interaction, clou
               <p className="edge-panel-kicker">A European advantage within a global capability</p>{"\n              "}
               <h3>Our Basel presence is an additional advantage for European clients, not a boundary around whom we serve.</h3>{"\n              "}
               <p>European companies can engage with a regional point of contact who understands both international expectations and the practical realities of establishing operations in India. Clients from every other region receive the same India-focused advisory, execution standards and access to Jobman Global’s complete service ecosystem.</p>{"\n            "}
+              <div className="edge-route" aria-hidden="true"><span className="er-node"><i />Basel</span><span className="er-line"><i /></span><span className="er-node er-end"><i />Bengaluru</span></div>{"\n            "}
             </div>{"\n            "}
             <aside className="edge-profile" aria-label="European point of contact">{"\n              "}
               <figure className="edge-profile-photo"><img src="team-photos/stephan-buchli.jpg" alt="Stephan Buchli, European point of contact for Jobman Global" loading="lazy" /></figure>{"\n              "}
@@ -231,7 +232,7 @@ export default function GlobalIndiaPage({ css, structuredData, interaction, clou
                 <p className="edge-profile-role">European point of contact</p>{"\n                "}
                 <h4>Stephan Buchli</h4>{"\n                "}
                 <p>Based in Basel, Stephan serves as Jobman Global’s primary point of contact for European companies. Drawing on his experience as a non-resident Indian, he helps international decision-makers understand what to expect when entering India and connects their strategic requirements with our India-based execution team.</p>{"\n                "}
-                <a className="edge-profile-link" href="https://www.linkedin.com/in/stephan-buchli-b6574a/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn →</a>{"\n              "}
+                <a className="edge-profile-link" href="https://www.linkedin.com/in/stephan-buchli-b6574a/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z" /></svg>Connect on LinkedIn →</a>{"\n              "}
               </div>{"\n            "}
             </aside>{"\n          "}
           </div>{"\n        "}
@@ -260,13 +261,13 @@ export default function GlobalIndiaPage({ css, structuredData, interaction, clou
       {"\n      "}
       {/* Image 3 Model: Entering India? Start with the right model (Restored to Global Desk) */}{"\n    "}
     {"\n      "}
-                  <section className="eu-cta section-animate lit">{"\n        "}
+                  <section className="eu-cta section-animate">{"\n        "}
         <div className="wrap">{"\n          "}
           <p className="eyebrow">Pilot-First · One Role · 90 Days</p>{"\n          "}
           <h2 data-split="">Test one role for a quarter.</h2>{"\n          "}
           <div className="cxo-cta">
-            <p>Reach our Switzerland-based lead directly for European enquiries. We’ll scope a single pilot role with clear exit terms — the smallest possible way to find out this works.</p>
-            <a className="cxo-cta-btn" href="contact.html#contact"><span>Reach the EU desk</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
+            <p>Position cross-border structuring (FEMA, transfer pricing, IP protection) as a bespoke briefing.</p>
+            <a className="cxo-cta-btn" href="contact.html#contact"><span>Schedule a Cross-Border Entry Briefing (Zurich/CET, EST, SGT, or IST)</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n    "}

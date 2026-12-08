@@ -148,7 +148,7 @@
         <header class="jg-assist-header">
           <div class="jg-assist-face-small" aria-hidden="true"><span class="una-avatar una-avatar-icon"><span class="una-disc"><img src="apple-touch-icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="una-online" title="Online"></span></span></div>
           <div class="jg-assist-title">
-            <strong>Una</strong>
+            <strong>Una,</strong>
             <span>Your India Business Operations Partner</span>
           </div>
           <button class="jg-assist-close" id="jg-assist-close" type="button" aria-label="Close assistant">&times;</button>
@@ -179,7 +179,7 @@
         <div class="jg-assist-launcher-face" aria-hidden="true"><span class="una-avatar una-avatar-icon"><span class="una-disc"><img src="apple-touch-icon.png" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="una-online" title="Online"></span></span></div>
         <div class="jg-assist-badge">
           <span>Una,</span>
-          <small>Ask me anything</small>
+          <small>your chat assistant</small>
         </div>
       </button>
     `;
@@ -193,20 +193,66 @@
     const input = document.getElementById("jg-assist-text");
     const messages = document.getElementById("jg-assist-messages");
 
-    function toggleChat(open) {
+    function toggleChat(open, auto) {
+      if (!auto) chatTouched = true;
       const shouldOpen = (open !== undefined) ? open : (launcher.style.display !== "none");
       if (shouldOpen) {
         panel.classList.add("active");
         root.classList.add("open");
         launcher.classList.add("jg-hidden");
         launcher.style.setProperty("display", "none", "important");
-        setTimeout(() => input.focus(), 200);
+        if (!auto) setTimeout(() => input.focus(), 200);
       } else {
-        panel.classList.remove("active");
+        panel.classList.remove("active", "jg-nudge-in");
         root.classList.remove("open");
         launcher.classList.remove("jg-hidden");
         launcher.style.removeProperty("display");
       }
+    }
+
+    // ---- Idle auto-open: after 6 minutes without activity, open Una once per session ----
+    let chatTouched = false;
+    const IDLE_MS = 3 * 60 * 1000; // 3 minutes of inactivity
+    const IDLE_KEY = "jgAssistIdleOpened";
+    let idleTimer = null;
+    function idleAlreadyShown() {
+      try { return sessionStorage.getItem(IDLE_KEY) === "1"; } catch (e) { return false; }
+    }
+    function onIdle() {
+      if (chatTouched || idleAlreadyShown() || panel.classList.contains("active")) return;
+      if (document.visibilityState !== "visible") {
+        // Wait until the visitor comes back to the tab
+        document.addEventListener("visibilitychange", function once() {
+          if (document.visibilityState === "visible") {
+            document.removeEventListener("visibilitychange", once);
+            onIdle();
+          }
+        });
+        return;
+      }
+      try { sessionStorage.setItem(IDLE_KEY, "1"); } catch (e) {}
+      stopIdleWatch();
+      // Nudge the launcher first, then open the window with a little bounce
+      launcher.classList.add("jg-nudge");
+      setTimeout(() => {
+        launcher.classList.remove("jg-nudge");
+        if (chatTouched) return;
+        panel.classList.add("jg-nudge-in");
+        toggleChat(true, true);
+      }, 1100);
+    }
+    function resetIdle() {
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(onIdle, IDLE_MS);
+    }
+    const IDLE_EVENTS = ["mousemove", "mousedown", "keydown", "scroll", "touchstart", "wheel"];
+    function stopIdleWatch() {
+      clearTimeout(idleTimer);
+      IDLE_EVENTS.forEach((ev) => window.removeEventListener(ev, resetIdle, true));
+    }
+    if (!idleAlreadyShown()) {
+      IDLE_EVENTS.forEach((ev) => window.addEventListener(ev, resetIdle, { capture: true, passive: true }));
+      resetIdle();
     }
 
     launcher.addEventListener("click", () => toggleChat(true));

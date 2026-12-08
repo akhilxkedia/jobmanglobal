@@ -85,9 +85,9 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
     <style dangerouslySetInnerHTML={{ __html: css }} />{"\n    "}
     <link rel="stylesheet" href="footer.css%3Fv=20261206.css" />{"\n    "}
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
-  <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css" />{"\n  "}
+  <link rel="stylesheet" href="jg-assist.css%3Fv=20261209.css" />{"\n  "}
   {"\n  "}
-  <script defer src="jg-assist.js%3Fv=20261130.3"></script>{"\n"}
+  <script defer src="jg-assist.js%3Fv=20261209.1"></script>{"\n"}
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
@@ -106,9 +106,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "18px" }}>{"\n              "}
               <a href="resources.html#provider-comparison" className="button ghost" style={{ padding: "6px 14px", fontSize: "12px" }}><span>Provider Comparison ↓</span></a>{"\n              "}
               <a href="resources.html#entry-modes" className="button ghost" style={{ padding: "6px 14px", fontSize: "12px" }}><span>Entry Modes ↓</span></a>{"\n              "}
-              <a href="resources.html#client-scenarios" className="button ghost" style={{ padding: "6px 14px", fontSize: "12px" }}><span>Real-World Scenarios ↓</span></a>{"\n              "}
               <a href="resources.html#growth-corridors" className="button ghost" style={{ padding: "6px 14px", fontSize: "12px" }}><span>Growth Corridors ↓</span></a>{"\n              "}
-              <a href="resources.html#tier-2-3-cities" className="button ghost" style={{ padding: "6px 14px", fontSize: "12px" }}><span>Tier-2/3 Economics ↓</span></a>{"\n              "}
               <a href="resources.html#india-glossary" className="button ghost" style={{ padding: "6px 14px", fontSize: "12px" }}><span>Plain-English Glossary ↓</span></a>{"\n              "}
               <a href="resources.html#industry-insights" className="button ghost" style={{ padding: "6px 14px", fontSize: "12px" }}><span>Industry Reports ↓</span></a>{"\n              "}
               <a href="resources.html#faq" className="button ghost" style={{ padding: "6px 14px", fontSize: "12px" }}><span>FAQs ↓</span></a>{"\n            "}
@@ -267,18 +265,18 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
                   </tr>{"\n                "}
                 </thead>{"\n                "}
                 <tbody>{"\n                  "}
-                  <tr style={{ "--row": "0" }}><th scope="row">Talent Sourcing</th><td>1. Recruiter</td><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state yes">Yes</span></td></tr>{"\n                  "}
-                  <tr style={{ "--row": "1" }}><th scope="row">Employment contract</th><td rowSpan="2">2. HR/Employment Counsel</td><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state na">NA*</span></td></tr>{"\n                  "}
+                  <tr style={{ "--row": "0" }}><th scope="row">Talent Sourcing</th><td className="vendor-cell"><span className="vendor-item"><span className="vendor-num">1</span><span className="vendor-name">Recruiter</span></span></td><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state yes">Yes</span></td></tr>{"\n                  "}
+                  <tr style={{ "--row": "1" }}><th scope="row">Employment contract</th><td rowSpan="2" className="vendor-cell"><span className="vendor-item"><span className="vendor-num">2</span><span className="vendor-name">HR/Employment Counsel</span></span></td><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state na">NA*</span></td></tr>{"\n                  "}
                   <tr style={{ "--row": "2" }}><th scope="row">HR Policies and Manuals</th><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state na">NA*</span></td></tr>{"\n                  "}
-                  <tr style={{ "--row": "3" }}><th scope="row">Incorporation &amp; CS services</th><td rowSpan="2">3. Company Secretary</td><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state na">NA*</span></td></tr>{"\n                  "}
+                  <tr style={{ "--row": "3" }}><th scope="row">Incorporation &amp; CS services</th><td rowSpan="2" className="vendor-cell"><span className="vendor-item"><span className="vendor-num">3</span><span className="vendor-name">Company Secretary</span></span></td><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state na">NA*</span></td></tr>{"\n                  "}
                   <tr style={{ "--row": "4" }}><th scope="row">Statutory Registrations</th><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state na">NA*</span></td></tr>{"\n                  "}
-                  <tr style={{ "--row": "5" }}><th scope="row">Payroll structuring &amp; Processing</th><td>4. Payroll Vendor</td><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state na">NA*</span></td></tr>{"\n                  "}
-                  <tr style={{ "--row": "6" }}><th scope="row">Bookkeeping &amp; Accounting (CA)</th><td>5. Chartered Accountant</td><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state na">NA</span></td></tr>{"\n                  "}
-                  <tr style={{ "--row": "7" }}><th scope="row">Company level insurances</th><td>6. Insurance Broker</td><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state na">NA</span></td></tr>{"\n                  "}
-                  <tr style={{ "--row": "8" }}><th scope="row">Office and IT infrastructure</th><td>7. IT &amp; Facilities Vendor</td><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state yes">Yes</span></td></tr>{"\n                  "}
-                  <tr style={{ "--row": "9" }}><th scope="row">Concierge and Expat management</th><td>8. Expat Services Firm</td><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state yes">Yes</span></td></tr>{"\n                  "}
-                  <tr style={{ "--row": "10" }}><th scope="row">General and corporate Legal Advisory</th><td>9. Lawyer</td><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state yes">Yes</span></td></tr>{"\n                  "}
-                  <tr style={{ "--row": "11" }}><th scope="row">Other Vendors and consultants</th><td>10. Miscellaneous Consultants</td><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state yes">Yes</span></td></tr>{"\n                "}
+                  <tr style={{ "--row": "5" }}><th scope="row">Payroll structuring &amp; Processing</th><td className="vendor-cell"><span className="vendor-item"><span className="vendor-num">4</span><span className="vendor-name">Payroll Vendor</span></span></td><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state na">NA*</span></td></tr>{"\n                  "}
+                  <tr style={{ "--row": "6" }}><th scope="row">Bookkeeping &amp; Accounting (CA)</th><td className="vendor-cell"><span className="vendor-item"><span className="vendor-num">5</span><span className="vendor-name">Chartered Accountant</span></span></td><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state na">NA</span></td></tr>{"\n                  "}
+                  <tr style={{ "--row": "7" }}><th scope="row">Company level insurances</th><td className="vendor-cell"><span className="vendor-item"><span className="vendor-num">6</span><span className="vendor-name">Insurance Broker</span></span></td><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state na">NA</span></td></tr>{"\n                  "}
+                  <tr style={{ "--row": "8" }}><th scope="row">Office and IT infrastructure</th><td className="vendor-cell"><span className="vendor-item"><span className="vendor-num">7</span><span className="vendor-name">IT &amp; Facilities Vendor</span></span></td><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state yes">Yes</span></td></tr>{"\n                  "}
+                  <tr style={{ "--row": "9" }}><th scope="row">Concierge and Expat management</th><td className="vendor-cell"><span className="vendor-item"><span className="vendor-num">8</span><span className="vendor-name">Expat Services Firm</span></span></td><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state yes">Yes</span></td></tr>{"\n                  "}
+                  <tr style={{ "--row": "10" }}><th scope="row">General and corporate Legal Advisory</th><td className="vendor-cell"><span className="vendor-item"><span className="vendor-num">9</span><span className="vendor-name">Lawyer</span></span></td><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state yes">Yes</span></td></tr>{"\n                  "}
+                  <tr style={{ "--row": "11" }}><th scope="row">Other Vendors and consultants</th><td className="vendor-cell"><span className="vendor-item"><span className="vendor-num">10</span><span className="vendor-name">Miscellaneous Consultants</span></span></td><td><span className="coverage-state yes">Yes</span></td><td><span className="coverage-state yes">Yes</span></td></tr>{"\n                "}
                 </tbody>{"\n                "}
                 <tfoot>{"\n                  "}
                   <tr style={{ background: "var(--surface-sunken)", borderTop: "2px solid var(--line-card)" }}><td colSpan="4" style={{ fontSize: "13px", color: "var(--text-subtle)", fontStyle: "italic", padding: "12px 18px", textAlign: "left" }}>*These are required; however, the EOR agency ideally covers them.</td></tr>{"\n                  "}
@@ -297,10 +295,10 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
             <h2 data-split="">Multiple ways to enter and operate in India</h2>{"\n          "}
           </div>{"\n          "}
           <div className="entry-modes-grid">{"\n            "}
-            <article className="spot"><h3>No Legal Entity Required</h3><p>EOR (Employer of Record) / AOR (Agent of Record) models</p></article>{"\n            "}
-            <article className="spot"><h3>Non-Incorporated Presence</h3><p>Branch Office / Liaison Office / Project Office (foreign entity extension, RBI approval)</p></article>{"\n            "}
-            <article className="spot"><h3>Incorporated Legal Entity</h3><p>Private Limited Company, LLP, Subsidiary, JV, SPV</p></article>{"\n            "}
-            <article className="spot"><h3>GCC / Captive Center Setup</h3><p>Typically structured as a subsidiary, purpose-built for in-house global service delivery</p></article>{"\n          "}
+            <article className="spot em-card" style={{ "--i": "0" }}><span className="em-head" aria-hidden="true"><span className="em-icon"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="8" r="3.4" /><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6" /><path d="M17.5 4.5l1.6 1.6 3-3" /></svg></span></span><h3>No Legal Entity Required</h3><p>EOR (Employer of Record) / AOR (Agent of Record) models</p></article>{"\n            "}
+            <article className="spot em-card" style={{ "--i": "1" }}><span className="em-head" aria-hidden="true"><span className="em-icon"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 21V9l8-5 8 5v12" /><path d="M9 21v-6h6v6" /><path d="M12 4V1.8M12 1.8h3.4l-.9 1.1.9 1.1H12" /></svg></span></span><h3>Non-Incorporated Presence</h3><p>Branch Office / Liaison Office / Project Office (foreign entity extension, RBI approval)</p></article>{"\n            "}
+            <article className="spot em-card" style={{ "--i": "2" }}><span className="em-head" aria-hidden="true"><span className="em-icon"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 21h18M4 9.5h16M12 3l8.5 5H3.5z" /><path d="M6.5 9.5v8.5M10 9.5v8.5M14 9.5v8.5M17.5 9.5v8.5" /></svg></span></span><h3>Incorporated Legal Entity</h3><p>Private Limited Company, LLP, Subsidiary, JV, SPV</p></article>{"\n            "}
+            <article className="spot em-card" style={{ "--i": "3" }}><span className="em-head" aria-hidden="true"><span className="em-icon"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="2.6" /><circle cx="4.5" cy="5.5" r="1.8" /><circle cx="19.5" cy="5.5" r="1.8" /><circle cx="4.5" cy="18.5" r="1.8" /><circle cx="19.5" cy="18.5" r="1.8" /><path d="M6 6.8l4.1 3.5M18 6.8l-4.1 3.5M6 17.2l4.1-3.5M18 17.2l-4.1-3.5" /></svg></span></span><h3>GCC / Captive Center Setup</h3><p>Typically structured as a subsidiary, purpose-built for in-house global service delivery</p></article>{"\n          "}
           </div>{"\n"}
 {"\n          "}
           <div className="entry-ownership">{"\n            "}
@@ -366,212 +364,6 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
         </div>{"\n      "}
       </section>{"\n"}
 {"\n      "}
-      <section className="section-animate" id="tier-2-3-cities">{"\n        "}
-        <div className="wrap">{"\n          "}
-          <div className="section-heading">{"\n            "}
-            <p className="eyebrow">Expansion Options</p>{"\n            "}
-            <h2 data-split="">Beyond the metros: Tier 2–3 cities worth considering</h2>{"\n            "}
-            <p className="lede">Talent availability, cost advantage, infrastructure and government incentives across six emerging hubs.</p>{"\n          "}
-          </div>{"\n          "}
-          <div className="city-table-shell">{"\n            "}
-            <table className="city-table">{"\n              "}
-              <colgroup>{"\n                "}
-                <col className="attr-col" />{"\n                "}
-                <col /><col /><col /><col /><col /><col />{"\n              "}
-              </colgroup>{"\n              "}
-              <thead>{"\n                "}
-                <tr>{"\n                  "}
-                  <th scope="col">Attribute</th>{"\n                  "}
-                  <th scope="col">Mysore</th>{"\n                  "}
-                  <th scope="col">Coimbatore</th>{"\n                  "}
-                  <th scope="col">Nagpur</th>{"\n                  "}
-                  <th scope="col">Raipur</th>{"\n                  "}
-                  <th scope="col">Jaipur</th>{"\n                  "}
-                  <th scope="col">Kochi</th>{"\n                "}
-                </tr>{"\n              "}
-              </thead>{"\n              "}
-              <tbody>{"\n                "}
-                <tr>{"\n                  "}
-                  <th scope="row">Talent Availability</th>{"\n                  "}
-                  <td>Strong IT + engineering talent; feeder city to Bengaluru</td>{"\n                  "}
-                  <td>Excellent engineering + IT talent; strong mid‑senior pool</td>{"\n                  "}
-                  <td>Emerging IT talent; good supply of graduates</td>{"\n                  "}
-                  <td>Growing talent pool; strong commerce + support ops</td>{"\n                  "}
-                  <td>Good IT + BPM talent; strong English proficiency</td>{"\n                  "}
-                  <td>High-quality tech talent; strong English skills</td>{"\n                "}
-                </tr>{"\n                "}
-                <tr>{"\n                  "}
-                  <th scope="row">Cost Advantage</th>{"\n                  "}
-                  <td>High cost advantage; low attrition</td>{"\n                  "}
-                  <td>Very cost‑effective; low attrition</td>{"\n                  "}
-                  <td>High cost advantage; affordable real estate</td>{"\n                  "}
-                  <td>Very high cost advantage</td>{"\n                  "}
-                  <td>Moderate cost advantage</td>{"\n                  "}
-                  <td>Moderate cost advantage</td>{"\n                "}
-                </tr>{"\n                "}
-                <tr>{"\n                  "}
-                  <th scope="row">Infrastructure Quality</th>{"\n                  "}
-                  <td>Good IT parks, stable city, strong education ecosystem</td>{"\n                  "}
-                  <td>Growing IT parks, strong industrial base</td>{"\n                  "}
-                  <td>MIHAN SEZ, improving infra, central India connectivity</td>{"\n                  "}
-                  <td>Developing infra; stable business environment</td>{"\n                  "}
-                  <td>Mahindra World City, growing IT corridors</td>{"\n                  "}
-                  <td>SmartCity, Infopark, excellent connectivity</td>{"\n                "}
-                </tr>{"\n                "}
-                <tr>{"\n                  "}
-                  <th scope="row">Government Incentives</th>{"\n                  "}
-                  <td>Karnataka offers IT/ESDM incentives; easier compliance</td>{"\n                  "}
-                  <td>TN offers attractive IT/GCC incentives; SEZ support</td>{"\n                  "}
-                  <td>Maharashtra offers SEZ benefits + IT incentives</td>{"\n                  "}
-                  <td>Chhattisgarh offers MSME benefits + IT park and SEZ Benefits, innovation hubs, Single window approvals</td>{"\n                  "}
-                  <td>Rajasthan IT policy incentives + startup support</td>{"\n                  "}
-                  <td>Kerala offers IT/GCC incentives + startup ecosystem</td>{"\n                "}
-                </tr>{"\n              "}
-              </tbody>{"\n            "}
-            </table>{"\n          "}
-          </div>{"\n        "}
-        </div>{"\n      "}
-      </section>{"\n"}
-{"\n      "}
-      {/* Real-World Scenarios */}{"\n      "}
-      <section className="section-animate client-scenarios-section" id="client-scenarios" style={{ background: "var(--bone-warm)", paddingTop: "clamp(40px, 4vw, 64px)", paddingBottom: "clamp(40px, 4vw, 64px)" }}>{"\n        "}
-        <div className="wrap">{"\n          "}
-          <div className="section-heading center">{"\n            "}
-            <p className="eyebrow">Real-World Execution</p>{"\n            "}
-            <h2 data-split="">How It Works in Practice: Typical Client Scenarios</h2>{"\n            "}
-            <p className="lede">Every company’s India strategy differs by team size, speed, and long-term ambition. Here is how three common engagement models translate into practical, day-to-day execution.</p>{"\n          "}
-          </div>{"\n"}
-{"\n          "}
-          <div className="scenarios-grid">{"\n            "}
-            {/* Scenario 1 */}{"\n            "}
-            <article className="scenario-card spot">{"\n              "}
-              <div className="scenario-badge">Scenario 01 • 7-Day Ramp</div>{"\n              "}
-              <div className="scenario-header">{"\n                "}
-                <span className="scenario-icon" aria-hidden="true">{"\n                  "}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" /></svg>{"\n                "}
-                </span>{"\n                "}
-                <div>{"\n                  "}
-                  <h3 className="scenario-title">Global SaaS Scale-Up</h3>{"\n                  "}
-                  <p className="scenario-subtitle">Hiring a specialist AI &amp; Full-Stack team without legal entity delay</p>{"\n                "}
-                </div>{"\n              "}
-              </div>{"\n              "}
-              {"\n              "}
-              <div className="scenario-meta">{"\n                "}
-                <span><strong>Origin:</strong>{" US / UK SaaS Company"}</span>{"\n                "}
-                <span><strong>Target:</strong>{" 6 Senior Engineers (Bengaluru)"}</span>{"\n                "}
-                <span><strong>Model:</strong>{" Employer of Record (EOR)"}</span>{"\n                "}
-                <span><strong>Speed:</strong>{" First offer to onboard in 7 days"}</span>{"\n              "}
-              </div>{"\n"}
-{"\n              "}
-              <div className="scenario-block">{"\n                "}
-                <h4>The Challenge</h4>{"\n                "}
-                <p>The client secured growth funding and needed immediate engineering capacity. Incorporating an Indian subsidiary and securing PAN, TAN, GST, and bank accounts would take 10–14 weeks — missing critical product sprint milestones.</p>{"\n              "}
-              </div>{"\n"}
-{"\n              "}
-              <div className="scenario-block">{"\n                "}
-                <h4>Jobman Global Delivery</h4>{"\n                "}
-                <p>Jobman acted as the Legal Employer under our compliant Indian infrastructure. We issued compliant appointment letters, integrated local medical insurance, provisioned pre-configured laptops, and enrolled staff in EPF and ESIC. The client managed daily sprint standups directly with 100% intellectual property assignment.</p>{"\n              "}
-              </div>{"\n"}
-{"\n              "}
-              <div className="scenario-results">{"\n                "}
-                <div className="scenario-metric">{"\n                  "}
-                  <strong>7 Days</strong>{"\n                  "}
-                  <span>From contract to day-one onboarding</span>{"\n                "}
-                </div>{"\n                "}
-                <div className="scenario-metric">{"\n                  "}
-                  <strong>100%</strong>{"\n                  "}
-                  <span>Client IP retention &amp; sprint control</span>{"\n                "}
-                </div>{"\n              "}
-              </div>{"\n            "}
-            </article>{"\n"}
-{"\n            "}
-            {/* Scenario 2 */}{"\n            "}
-            <article className="scenario-card spot">{"\n              "}
-              <div className="scenario-badge">Scenario 02 • Phased Scale</div>{"\n              "}
-              <div className="scenario-header">{"\n                "}
-                <span className="scenario-icon" aria-hidden="true">{"\n                  "}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="4" width="8" height="17" /><rect x="13" y="10" width="8" height="11" /><path d="M6 8h2M6 12h2M16 14h2M16 18h2" /></svg>{"\n                "}
-                </span>{"\n                "}
-                <div>{"\n                  "}
-                  <h3 className="scenario-title">European Engineering Mid-Market</h3>{"\n                  "}
-                  <p className="scenario-subtitle">Establishing a 40-person R&amp;D center in a high-retention tech corridor</p>{"\n                "}
-                </div>{"\n              "}
-              </div>{"\n"}
-{"\n              "}
-              <div className="scenario-meta">{"\n                "}
-                <span><strong>Origin:</strong>{" DACH Industrial Manufacturer"}</span>{"\n                "}
-                <span><strong>Target:</strong>{" 40 Embedded & CAD Specialists"}</span>{"\n                "}
-                <span><strong>Model:</strong>{" Build-Operate-Transfer (BOT) GCC"}</span>{"\n                "}
-                <span><strong>Location:</strong>{" Coimbatore / Mysuru"}</span>{"\n              "}
-              </div>{"\n"}
-{"\n              "}
-              <div className="scenario-block">{"\n                "}
-                <h4>The Challenge</h4>{"\n                "}
-                <p>The company wanted a dedicated captive engineering hub to innovate core products, but feared high Tier-1 metro attrition (25%+) and lacked an in-country management team to supervise local construction, HR, and compliance.</p>{"\n              "}
-              </div>{"\n"}
-{"\n              "}
-              <div className="scenario-block">{"\n                "}
-                <h4>Jobman Global Delivery</h4>{"\n                "}
-                <p>Jobman guided location selection to a Tier-2 hub, leased and fitted out a private custom office, managed niche technical recruitment, and operated daily HR, payroll, IT, and statutory audits under our wing. At month 24, Jobman incorporated the client’s Wholly Owned Subsidiary and novated all employment, leases, and assets seamlessly.</p>{"\n              "}
-              </div>{"\n"}
-{"\n              "}
-              <div className="scenario-results">{"\n                "}
-                <div className="scenario-metric">{"\n                  "}
-                  <strong>38%</strong>{"\n                  "}
-                  <span>Operating cost savings vs Tier-1 metros</span>{"\n                "}
-                </div>{"\n                "}
-                <div className="scenario-metric">{"\n                  "}
-                  <strong>92%</strong>{"\n                  "}
-                  <span>Retention rate across 24-month BOT period</span>{"\n                "}
-                </div>{"\n              "}
-              </div>{"\n            "}
-            </article>{"\n"}
-{"\n            "}
-            {/* Scenario 3 */}{"\n            "}
-            <article className="scenario-card spot">{"\n              "}
-              <div className="scenario-badge">Scenario 03 • Compliance Scale</div>{"\n              "}
-              <div className="scenario-header">{"\n                "}
-                <span className="scenario-icon" aria-hidden="true">{"\n                  "}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="9" /><path d="m9 12 2 2 4-4" /></svg>{"\n                "}
-                </span>{"\n                "}
-                <div>{"\n                  "}
-                  <h3 className="scenario-title">Domestic Indian Enterprise</h3>{"\n                  "}
-                  <p className="scenario-subtitle">Streamlining multi-state contract staffing &amp; statutory payroll</p>{"\n                "}
-                </div>{"\n              "}
-              </div>{"\n"}
-{"\n              "}
-              <div className="scenario-meta">{"\n                "}
-                <span><strong>Origin:</strong>{" Indian Logistics & Retail Tech"}</span>{"\n                "}
-                <span><strong>Target:</strong>{" 120 Operational & Field Staff"}</span>{"\n                "}
-                <span><strong>Model:</strong>{" 3rd-Party Payroll & Staffing"}</span>{"\n                "}
-                <span><strong>Reach:</strong>{" Pan-India across 7 States"}</span>{"\n              "}
-              </div>{"\n"}
-{"\n              "}
-              <div className="scenario-block">{"\n                "}
-                <h4>The Challenge</h4>{"\n                "}
-                <p>Rapid domestic expansion across Karnataka, Maharashtra, Delhi NCR, and Tamil Nadu left the HR team overwhelmed by varying state Shop &amp; Establishment rules, fluctuating contractor counts, and tedious monthly PF/ESI/PT filings.</p>{"\n              "}
-              </div>{"\n"}
-{"\n              "}
-              <div className="scenario-block">{"\n                "}
-                <h4>Jobman Global Delivery</h4>{"\n                "}
-                <p>Jobman transitioned all 120 associates onto our managed staffing roster. We consolidated monthly payroll into a single transparent disbursement schedule, handled monthly EPF, ESIC, and LWF deposits with computerized inspection-ready proof packs, and protected management against non-compliance penalties.</p>{"\n              "}
-              </div>{"\n"}
-{"\n              "}
-              <div className="scenario-results">{"\n                "}
-                <div className="scenario-metric">{"\n                  "}
-                  <strong>Zero</strong>{"\n                  "}
-                  <span>Statutory compliance non-conformities</span>{"\n                "}
-                </div>{"\n                "}
-                <div className="scenario-metric">{"\n                  "}
-                  <strong>45 hrs/mo</strong>{"\n                  "}
-                  <span>Internal HR administrative time reclaimed</span>{"\n                "}
-                </div>{"\n              "}
-              </div>{"\n            "}
-            </article>{"\n          "}
-          </div>{"\n        "}
-        </div>{"\n      "}
-      </section>{"\n"}
-{"\n      "}
       {/* Growth Corridors */}{"\n      "}
       <section className="section-animate growth-corridors-section" id="growth-corridors" style={{ background: "var(--surface-sunken)", paddingTop: "clamp(44px, 4.5vw, 70px)", paddingBottom: "clamp(44px, 4.5vw, 70px)", borderTop: "1px solid var(--line-subtle)", borderBottom: "1px solid var(--line-subtle)" }}>{"\n              "}
               <div className="wrap">{"\n                "}
@@ -587,7 +379,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
                   {/* Corridor 1: EMEA */}{"\n                  "}
                   <div style={{ background: "var(--surface-card)", border: "1px solid var(--line-card)", borderRadius: "10px", padding: "28px 24px", boxShadow: "0 8px 24px rgba(5,45,76,0.06)", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>{"\n                    "}
                     <div>{"\n                      "}
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>{"\n                        "}
+                      <div className="corridor-tag-row" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>{"\n                        "}
                         <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: "4px", background: "#eff6ff", color: "#1d4ed8", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700", letterSpacing: "0.08em", textTransform: "uppercase" }}>EMEA Corridor</span>{"\n                        "}
                         <span style={{ fontSize: "12px", color: "var(--text-subtle)", fontFamily: "var(--mono)", fontWeight: "600" }}>Basel Anchor</span>{"\n                      "}
                       </div>{"\n                      "}
@@ -613,7 +405,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
                   {/* Corridor 2: North America */}{"\n                  "}
                   <div style={{ background: "var(--surface-card)", border: "1px solid var(--line-card)", borderRadius: "10px", padding: "28px 24px", boxShadow: "0 8px 24px rgba(5,45,76,0.06)", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>{"\n                    "}
                     <div>{"\n                      "}
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>{"\n                        "}
+                      <div className="corridor-tag-row" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>{"\n                        "}
                         <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: "4px", background: "#fef2f2", color: "#b91c1c", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700", letterSpacing: "0.08em", textTransform: "uppercase" }}>North America</span>{"\n                        "}
                         <span style={{ fontSize: "12px", color: "var(--text-subtle)", fontFamily: "var(--mono)", fontWeight: "600" }}>$239.6B Bilateral</span>{"\n                      "}
                       </div>{"\n                      "}
@@ -639,7 +431,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
                   {/* Corridor 3: APAC */}{"\n                  "}
                   <div style={{ background: "var(--surface-card)", border: "1px solid var(--line-card)", borderRadius: "10px", padding: "28px 24px", boxShadow: "0 8px 24px rgba(5,45,76,0.06)", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>{"\n                    "}
                     <div>{"\n                      "}
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>{"\n                        "}
+                      <div className="corridor-tag-row" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>{"\n                        "}
                         <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: "4px", background: "#ecfdf5", color: "#047857", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700", letterSpacing: "0.08em", textTransform: "uppercase" }}>APAC Corridor</span>{"\n                        "}
                         <span style={{ fontSize: "12px", color: "var(--text-subtle)", fontFamily: "var(--mono)", fontWeight: "600" }}>ECTA &amp; ASEAN</span>{"\n                      "}
                       </div>{"\n                      "}
@@ -665,7 +457,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
                   {/* Corridor 4: Growth Markets */}{"\n                  "}
                   <div style={{ background: "var(--surface-card)", border: "1px solid var(--line-card)", borderRadius: "10px", padding: "28px 24px", boxShadow: "0 8px 24px rgba(5,45,76,0.06)", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>{"\n                    "}
                     <div>{"\n                      "}
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>{"\n                        "}
+                      <div className="corridor-tag-row" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>{"\n                        "}
                         <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: "4px", background: "#faf5ff", color: "#7e22ce", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700", letterSpacing: "0.08em", textTransform: "uppercase" }}>Growth Markets</span>{"\n                        "}
                         <span style={{ fontSize: "12px", color: "var(--text-subtle)", fontFamily: "var(--mono)", fontWeight: "600" }}>DTAA Treaties</span>{"\n                      "}
                       </div>{"\n                      "}

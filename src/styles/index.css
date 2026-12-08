@@ -2915,6 +2915,12 @@ footer span { max-width: 64ch; }
   margin-bottom: 12px;
 }
 
+.engagement-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(24px, 3vw, 40px);
+}
+
 .struggle-flow-resolved .initial,
 .struggle-flow-resolved .direct,
 .struggle-flow-resolved .struggle-split-ring {
