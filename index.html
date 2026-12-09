@@ -3340,6 +3340,12 @@ footer span { max-width: 64ch; }
   margin-bottom: 12px;
 }
 
+.engagement-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(24px, 3vw, 40px);
+}
+
 .struggle-flow-resolved .initial,
 .struggle-flow-resolved .direct,
 .struggle-flow-resolved .struggle-split-ring {
@@ -3607,6 +3613,109 @@ section.implementation-roadmap {
     align-items: stretch;
     gap: 16px;
   }
+}
+
+/* ============================================================
+   CTA BOX — compact, centred, identical on every page
+   ============================================================ */
+.cxo-cta {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+  max-width: 980px;
+  margin-inline: auto;
+  padding: 20px 22px;
+  border: 1px solid rgba(142, 197, 239, .26);
+  border-radius: 14px;
+  background:
+    radial-gradient(420px 160px at 0% 0%, rgba(142, 197, 239, .16), transparent 70%),
+    radial-gradient(360px 140px at 100% 100%, rgba(30, 116, 178, .22), transparent 70%),
+    linear-gradient(135deg, #0a4474 0%, var(--ink) 55%, var(--ink-deep) 100%);
+  box-shadow: 0 16px 40px rgba(5, 45, 76, .2);
+  text-align: start;
+}
+/* icon tile (replaces the old left accent bar) */
+.cxo-cta::before {
+  content: "";
+  position: static;
+  inset: auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(142, 197, 239, .12);
+  box-shadow: inset 0 0 0 1px rgba(142, 197, 239, .3);
+}
+.cxo-cta::after {
+  content: "";
+  position: absolute;
+  left: 36px;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  margin-top: -12px;
+  background-color: var(--sky);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='18' r='2.4'/%3E%3Cpath d='M18 3.5c-1.9 0-3.4 1.5-3.4 3.3 0 2.4 3.4 5.4 3.4 5.4s3.4-3 3.4-5.4c0-1.8-1.5-3.3-3.4-3.3z'/%3E%3Ccircle cx='18' cy='6.9' r='.9'/%3E%3Cpath d='M8.4 18h5.1a3 3 0 0 0 0-6h-3a3 3 0 0 1 0-6h2'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='18' r='2.4'/%3E%3Cpath d='M18 3.5c-1.9 0-3.4 1.5-3.4 3.3 0 2.4 3.4 5.4 3.4 5.4s3.4-3 3.4-5.4c0-1.8-1.5-3.3-3.4-3.3z'/%3E%3Ccircle cx='18' cy='6.9' r='.9'/%3E%3Cpath d='M8.4 18h5.1a3 3 0 0 0 0-6h-3a3 3 0 0 1 0-6h2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.cxo-cta p {
+  font-size: clamp(16.5px, 1.35vw, 19px);
+  line-height: 1.45;
+}
+.cxo-cta .cxo-cta-btn { min-height: 48px; padding: 10px 22px; font-size: 14.5px; white-space: nowrap; }
+
+@media (max-width: 860px) {
+  .cxo-cta { grid-template-columns: 44px minmax(0, 1fr); gap: 14px 16px; padding: 18px; }
+  .cxo-cta::before { width: 44px; height: 44px; border-radius: 10px; }
+  .cxo-cta::after { left: 28px; top: 40px; margin-top: -12px; width: 22px; height: 22px; }
+  .cxo-cta .cxo-cta-btn { grid-column: 1 / -1; width: 100%; white-space: normal; }
+}
+@media (max-width: 680px) {
+  .cxo-cta { display: grid; flex-direction: initial; align-items: center; }
+}
+.cxo-cta .cxo-cta-btn { white-space: normal; max-width: 330px; text-align: center; }
+@media (max-width: 860px) {
+  .cxo-cta { align-items: start; }
+  .cxo-cta p { align-self: center; }
+  .cxo-cta::after { left: 29px; top: 29px; margin-top: 0; }
+  .cxo-cta .cxo-cta-btn { max-width: none; }
+}
+
+/* ---- Footer social icons: real brand colours ---- */
+.footer-socials a[class^="social-"] {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 11px;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .22);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), filter .25s var(--ease);
+}
+.footer-socials a[class^="social-"] svg { width: 21px; height: 21px; fill: #fff; }
+.footer-socials a.social-li { background: #0a66c2; }
+.footer-socials a.social-wa { background: #25d366; }
+.footer-socials a.social-fb { background: #1877f2; }
+.footer-socials a.social-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.footer-socials a.social-fb svg { width: 22px; height: 22px; }
+.footer-socials a[class^="social-"]:hover,
+.footer-socials a[class^="social-"]:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, .3);
+  filter: brightness(1.08);
+}
+.footer-socials a.social-li:hover { background: #0a66c2; }
+.footer-socials a.social-wa:hover { background: #25d366; }
+.footer-socials a.social-fb:hover { background: #1877f2; }
+.footer-socials a.social-ig:hover { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.footer-socials a[class^="social-"]:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+
+/* Footer: registered entity name — plain, same weight/colour as the details below it */
+footer .footer-coord-body .footer-coord-name {
+  font-weight: 400;
+  font-size: 13px;
+  color: inherit;
+  letter-spacing: .02em;
 }
 
 /* ============================================================
@@ -3890,7 +3999,7 @@ html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) :is(.spot-dark
 
 /* Icon tiles: sky strokes on navy */
 html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) :is(
-  [class*="-icon"]:not(svg), .engagement-icon, .service-icon
+  [class*="-icon"]:not(svg):not([class*="career-icon"]), .engagement-icon, .service-icon
 ) {
   color: #8ec5ef;
   background-color: rgba(142, 197, 239, .10);
@@ -4048,12 +4157,59 @@ html[data-theme="dark"]:not(#_) main .contact-field select {
 html[data-theme="dark"]:not(#_) main .contact-form-status { background: #0a3456; border-color: rgba(142, 197, 239, .28); border-left-color: #8ec5ef; color: #eaf0f6; }
 html[data-theme="dark"]:not(#_) main .contact-form-status[data-state="error"] { background: rgba(200, 65, 26, .14); border-color: rgba(240, 140, 110, .4); border-left-color: #f08c6e; }
 html[data-theme="dark"]:not(#_) main .contact-form-status a { color: #8ec5ef; }
+
+/* Resources: vendor number badges */
+html[data-theme="dark"]:not(#_) .vendor-num { background: rgba(142, 197, 239, .14); color: #8ec5ef; }
+
+/* Resources: entry modes */
+html[data-theme="dark"]:not(#_) #entry-modes .em-card { border-color: rgba(142, 197, 239, .16); border-left-color: #8ec5ef; background: rgba(10, 61, 102, .35); }
+html[data-theme="dark"]:not(#_) #entry-modes .em-card:hover { border-color: rgba(142, 197, 239, .4); border-left-color: #8ec5ef; box-shadow: 0 14px 30px rgba(0, 0, 0, .35); }
+html[data-theme="dark"]:not(#_) #entry-modes .em-card::before { background: radial-gradient(320px circle at var(--mx, 0%) var(--my, 0%), rgba(142, 197, 239, .12), transparent 60%); }
+html[data-theme="dark"]:not(#_) #entry-modes .em-icon { background: linear-gradient(145deg, #0d4a7a, #062b4a); box-shadow: 0 0 0 1px rgba(142, 197, 239, .25); }
+html[data-theme="dark"]:not(#_) #entry-modes .entry-stage { background: color-mix(in srgb, #1e74b2 calc(14% + var(--stage) * 22%), #0a2a45); }
+html[data-theme="dark"]:not(#_) #entry-modes .entry-stage h4 { color: #fff; }
+html[data-theme="dark"]:not(#_) #entry-modes .entry-stage p { color: #c9d6e2; }
+html[data-theme="dark"]:not(#_) #entry-modes .entry-ownership-label::after { color: #8ec5ef; }
+html[data-theme="dark"]:not(#_) main .career-icon { color: #eaf0f6; }
+html[data-theme="dark"]:not(#_) main .career-icon-text > span { color: #8ec5ef; }
+
+/* Contact: refreshed enquiry form */
+html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) .contact-enquiry-form { background: linear-gradient(160deg, #0a3456, #072640); border-color: rgba(142, 197, 239, .18); box-shadow: 0 24px 60px rgba(0, 0, 0, .4); }
+html[data-theme="dark"]:not(#_) main .contact-enquiry-form::before { background: linear-gradient(90deg, #1e74b2, #8ec5ef); }
+html[data-theme="dark"]:not(#_) main .contact-field label { color: #c9d6e2; }
+html[data-theme="dark"]:not(#_) main .contact-enquiry-form .contact-field :is(input, select, textarea) { background-color: rgba(3, 18, 33, .65); border-color: rgba(142, 197, 239, .18); color: #eaf0f6; }
+html[data-theme="dark"]:not(#_) main .contact-enquiry-form .contact-field :is(input, select, textarea):hover { border-color: rgba(142, 197, 239, .38); }
+html[data-theme="dark"]:not(#_) main .contact-enquiry-form .contact-field :is(input, select, textarea):focus { border-color: #8ec5ef; background-color: rgba(3, 18, 33, .9); box-shadow: 0 0 0 4px rgba(142, 197, 239, .16); }
+html[data-theme="dark"]:not(#_) main .cf-ico { color: rgba(142, 197, 239, .55); background: none; border: 0; }
+html[data-theme="dark"]:not(#_) main .cf-control:focus-within .cf-ico { color: #8ec5ef; }
+html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) .contact-legal-grid { background: #082c4a; border-color: rgba(234, 240, 246, .14); box-shadow: none; }
+html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) .contact-legal-grid .contact-legal-card { background: transparent; border-color: rgba(234, 240, 246, .12); }
+html[data-theme="dark"]:not(#_) main .contact-legal-grid .contact-legal-card::before { background: var(--legal-ico) center / 22px 22px no-repeat, linear-gradient(145deg, #0d4a7a, #062b4a); box-shadow: 0 0 0 1px rgba(142, 197, 239, .25); }
+
+/* Resources: ownership chevrons in dark — clear dark→bright progression */
+html[data-theme="dark"]:not(#_) #entry-modes .entry-stage { box-shadow: inset 0 1px 0 rgba(142, 197, 239, .12); }
+html[data-theme="dark"]:not(#_) #entry-modes .entry-stage:nth-child(1) { background: #0c2740; }
+html[data-theme="dark"]:not(#_) #entry-modes .entry-stage:nth-child(2) { background: #103859; }
+html[data-theme="dark"]:not(#_) #entry-modes .entry-stage:nth-child(3) { background: #15507f; }
+html[data-theme="dark"]:not(#_) #entry-modes .entry-stage:nth-child(4) { background: linear-gradient(100deg, #1e74b2, #2b8fd6); }
+html[data-theme="dark"]:not(#_) #entry-modes .entry-stage:nth-child(1) h4 { color: #c9d6e2; }
+html[data-theme="dark"]:not(#_) #entry-modes .entry-stage:nth-child(1) p { color: #8ea3b7; }
+html[data-theme="dark"]:not(#_) #entry-modes .entry-stage:nth-child(2) p { color: #a9bccd; }
+html[data-theme="dark"]:not(#_) #entry-modes .entry-stage:nth-child(3) p { color: #c9d9e8; }
+html[data-theme="dark"]:not(#_) #entry-modes .entry-stage:nth-child(4) p { color: #e8f2fb; }
+html[data-theme="dark"]:not(#_) #entry-modes .entry-stage::after { background: linear-gradient(100deg, transparent 30%, rgba(142, 197, 239, .22) 50%, transparent 70%); }
+
+/* Global Desk: Basel edge panel */
+html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) section.edge-only .edge-profile,
+html[data-theme="dark"]:not(#_) main section.edge-only .edge-profile { background: #082c4a; border: 1px solid rgba(142, 197, 239, .2); }
+html[data-theme="dark"]:not(#_) main section.edge-only .edge-profile-link { background: rgba(142, 197, 239, .1); border-color: rgba(142, 197, 239, .35); color: #8ec5ef; }
+html[data-theme="dark"]:not(#_) main section.edge-only .edge-profile-link:hover { background: #8ec5ef; color: #04192c; }
 </style>
     <link rel="stylesheet" href="footer.css%3Fv=20261206.css"/>
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation"/>
-  <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css"/>
+  <link rel="stylesheet" href="jg-assist.css%3Fv=20261209.css"/>
   
-  <script defer="" src="jg-assist.js%3Fv=20261130.3"></script>
+  <script defer="" src="jg-assist.js%3Fv=20261209.1"></script>
 </head>
   <body>
     <div class="progress" aria-hidden="true"></div>
@@ -4130,8 +4286,7 @@ html[data-theme="dark"]:not(#_) main .contact-form-status a { color: #8ec5ef; }
             <p class="eyebrow">India-first delivery. Global reach.</p>
             <h1 data-split="">One Partner to Enter, Operate and Grow in India</h1>
             <p class="hero-copy">Jobman Global helps international companies establish and manage operations in India, while supporting Indian startups and established businesses with integrated people, finance, compliance and workplace solutions.</p>
-            <div class="hero-actions"><a class="cta-btn" href="contact.html#contact"><span>Book a 15-Min Scoping Call</span> <span class="cxo-arrow" aria-hidden="true">→</span></a><a class="cta-link" href="#services"><span>Explore our services</span> <span aria-hidden="true">→</span></a></div><p class="hero-assurance">15-minute confidential scoping call. No generic brochures—just a clear route tailored to your stage.</p>
-          </div>
+            <div class="hero-actions"><a class="cta-btn" href="contact.html#contact"><span>Book a 15-Min Scoping Call</span> <span class="cxo-arrow" aria-hidden="true">→</span></a><a class="cta-link" href="#services"><span>Explore our services</span> <span aria-hidden="true">→</span></a></div></div>
           <div class="aflow">
             <svg viewBox="0 0 900 520" focusable="false" aria-hidden="true">
               <circle class="ring" cx="510" cy="260" r="86"></circle>
@@ -4222,11 +4377,8 @@ html[data-theme="dark"]:not(#_) main .contact-form-status a { color: #8ec5ef; }
             </div>
           </div>
 
-          <div class="journey-grid"><article class="spot"><h3>Foreign Companies Entering or Scaling in India</h3><p>Whether you are making your first hires in India via compliant EOR, incorporating an entity or a subsidiary, or building a dedicated Global Capability Center (GCC), Jobman Global eliminates cross-border friction. We unify market entry, talent acquisition, payroll, accounting, regulatory governance, and workplace operations under one accountable partner—including seamless migration from existing providers.</p><a class="journey-link" href="resources.html#entry-modes">Explore Entry Route →</a></article><article class="spot"><h3>Indian Startups &amp; Enterprises</h3><p>Scale distributed teams across India without administrative drag. From deploying multi-state talent via EOR to consolidating HR, payroll, statutory compliance, finance, and workplace operations, we replace fragmented vendors with one integrated execution layer—freeing founders and leadership teams to focus entirely on product, customers, and growth.</p><a class="journey-link" href="#services">Build Your Foundation →</a></article></div>
-          <div class="journey-note">
-            <p>Wherever you stand today, Jobman Global helps you choose and execute the right operating route—whether through EOR or your own legal entity—backed by integrated market-entry advisory, dependable HR and talent, legal, statutory compliance, finance, workplace operations and supports every stage of your journey in India.</p>
+          <div class="journey-grid"><article class="spot"><h3>Foreign Companies Entering or Scaling in India</h3><p>Choose the right route into India: make your first hires through an Employer of Record (EOR), establish an Indian entity, or build a Global Capability Centre (GCC). Jobman Global helps you put that model into action, with support on foreign investment and FEMA compliance, transfer pricing, and cross-border tax and reporting requirements, as applicable to your setup.</p><a class="journey-link" href="resources.html#entry-modes">Explore Entry Route →</a></article><article class="spot"><h3>Indian Startups &amp; Enterprises</h3><p>Put the right support in place as your business grows. Setting up HR and payroll for the first time, expanding your workforce across states, or bringing finance and compliance under one provider? Jobman Global can take on a single function or coordinate several, so your team spends less time managing vendors and more time running the business.</p><a class="journey-link" href="resources.html#jobman-ecosystem">Check the ecosystem →</a></article></div>
           </div>
-        </div>
       </section>
 
       <section class="services section-animate lit" id="services">
@@ -4377,8 +4529,8 @@ html[data-theme="dark"]:not(#_) main .contact-form-status a { color: #8ec5ef; }
           <div class="engagement-intro"><div class="section-heading">
             <p class="eyebrow">Why Companies Choose Jobman Global</p>
             <div>
-              <h2 data-split="">Because managing India operations should not require managing multiple providers.</h2>
-              <p class="lede">Jobman Global brings market entry, people, compliance, finance and operational support under one accountable relationship—helping clients move faster, reduce coordination gaps and build a more dependable operating model.</p>
+              <h2 data-split="">CURIOSITY BRIDGE</h2>
+              <p class="lede">Choosing between EOR and a wholly owned subsidiary—or migrating away from fragmented providers—depends on your 3-year roadmap.</p>
             </div>
           </div><div class="struggle-flow struggle-flow-resolved" role="img" aria-label="HR, accounting, compliance, legal, IT and other vendors connect to the client through Jobman Global.">
               <div class="struggle-stage-label initial">Fragmented reality · every vendor reaches the client</div>
@@ -4392,7 +4544,7 @@ html[data-theme="dark"]:not(#_) main .contact-form-status a { color: #8ec5ef; }
                 <div class="struggle-split-ring" aria-hidden="true"></div><div class="struggle-node jobman">Jobman<br/>Global</div><div class="struggle-node client">Client</div>
               </div>
               <div class="struggle-status">Unified People, Legal, Tax &amp; Operational Delivery</div>
-            </div></div></div></section><div class="wrap"><hr class="engagement-divider roadmap-divider"/></div><section class="implementation-roadmap section-animate" id="implementation-roadmap" aria-labelledby="implementation-roadmap-heading"><div class="wrap implementation-roadmap-layout"><div class="implementation-roadmap-intro"><p class="eyebrow">Implementation Roadmap</p><h2 id="implementation-roadmap-heading">A clear path from requirement to reliable delivery.</h2><p class="lede">The scope may be specialised or multi-functional. The operating rhythm stays simple.</p></div><ol class="implementation-roadmap-steps" role="list"><li><span aria-hidden="true">01</span><div><h3>Assess</h3><p>Understand your objectives, operating model, location and compliance requirements.</p></div></li><li><span aria-hidden="true">02</span><div><h3>Plan</h3><p>Define the right services, responsibilities, timelines and commercial structure.</p></div></li><li><span aria-hidden="true">03</span><div><h3>Execute</h3><p>Implement the solution, track delivery and adapt it as your business evolves.</p></div></li></ol></div></section><div class="wrap"><hr class="engagement-divider roadmap-divider"/></div><section class="engagement section-animate section-compact">
+            </div></div><div class="engagement-cta"><a class="cta-btn" href="resources.html#provider-comparison"><span>Check how many vendors you are dealing with</span> <span class="cxo-arrow" aria-hidden="true">→</span></a></div></div></section><div class="wrap"><hr class="engagement-divider roadmap-divider"/></div><section class="implementation-roadmap section-animate" id="implementation-roadmap" aria-labelledby="implementation-roadmap-heading"><div class="wrap implementation-roadmap-layout"><div class="implementation-roadmap-intro"><p class="eyebrow">Implementation Roadmap</p><h2 id="implementation-roadmap-heading">A clear path from requirement to reliable delivery.</h2><p class="lede">The scope may be specialised or multi-functional. The operating rhythm stays simple.</p></div><ol class="implementation-roadmap-steps" role="list"><li><span aria-hidden="true">01</span><div><h3>Assess</h3><p>Understand your objectives, operating model, location and compliance requirements.</p></div></li><li><span aria-hidden="true">02</span><div><h3>Plan</h3><p>Define the right services, responsibilities, timelines and commercial structure.</p></div></li><li><span aria-hidden="true">03</span><div><h3>Execute</h3><p>Implement the solution, track delivery and adapt it as your business evolves.</p></div></li></ol></div></section><div class="wrap"><hr class="engagement-divider roadmap-divider"/></div><section class="engagement section-animate section-compact">
         <div class="wrap">
           <div class="section-heading">
             <p class="eyebrow">Flexible engagement models</p>
@@ -4468,7 +4620,7 @@ html[data-theme="dark"]:not(#_) main .contact-form-status a { color: #8ec5ef; }
           <p class="cxo-closing">Wherever you are in your India journey, asking the right questions helps create a clearer, compliant and more scalable path forward.</p>
 
           <div class="cxo-cta">
-            <p>Looking to migrate away from fragmented vendors or start with EOR or legal entity depends on your roadmap<br/>Tell us what you are building. We will map the exact route in 45 minutes.</p>
+            <p>Tell us what you are building; we will map the exact route in 45 minutes.</p>
             <a class="cxo-cta-btn" href="contact.html#contact"><span class="cxo-label">Request Your India Roadmap</span> <span class="cxo-arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
@@ -4487,10 +4639,10 @@ html[data-theme="dark"]:not(#_) main .contact-form-status a { color: #8ec5ef; }
               Headquartered in Bengaluru with solutioning across all 28 States &amp; 8 Union Territories and a European Liaison Desk in Basel—delivering compliant, integrated operations for global entrants and growing Indian businesses alike.
             </p>
             <div class="footer-socials" aria-label="Social media">
-              <a href="https://www.linkedin.com/company/jobman-global/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5A2.5 2.5 0 1 1 5.2 8a2.5 2.5 0 0 1 0-4.5zM3 9.5h4.4V22H3zm7.2 0h4.2v1.7h.1c.6-1.1 2-2.3 4.1-2.3 4.4 0 5.2 2.8 5.2 6.5V22h-4.4v-5.8c0-1.4 0-3.2-2.1-3.2s-2.5 1.5-2.5 3.1V22h-4.4z"></path></svg></a>
-              <a href="https://wa.me/919741426441" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.4L2.5 21.5l4.8-1.2A9.5 9.5 0 1 0 12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.6"></path><path d="M8.4 7.8c.2-.4.5-.5.8-.5h.6c.2 0 .4.1.5.4l.8 1.9c.1.3 0 .5-.2.7l-.6.6c.5 1 1.3 1.8 2.3 2.3l.6-.6c.2-.2.5-.3.7-.2l1.9.8c.3.1.4.3.4.5v.6c0 .3-.2.6-.5.8-.4.2-.8.3-1.2.3-2.6-.2-5.7-3.3-5.9-5.9 0-.4.1-.8.3-1.2Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
-              <a href="https://www.facebook.com/people/Jobman-Global/61577722705301/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4.2c-.5-.1-2.2-.2-3.4-.2C11.2 4 9.5 5.5 9.5 8.3V11H7v4h2.5v9h4.2v-9h3l.5-4h-3.5V8.7c0-.5.1-.7.3-.7z"></path></svg></a>
-              <a href="https://www.instagram.com/jobmanglobal/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"></path></svg></a>
+              <a href="https://www.linkedin.com/company/jobman-global/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-li"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5A2.5 2.5 0 1 1 5.2 8a2.5 2.5 0 0 1 0-4.5zM3 9.5h4.4V22H3zm7.2 0h4.2v1.7h.1c.6-1.1 2-2.3 4.1-2.3 4.4 0 5.2 2.8 5.2 6.5V22h-4.4v-5.8c0-1.4 0-3.2-2.1-3.2s-2.5 1.5-2.5 3.1V22h-4.4z"></path></svg></a>
+              <a href="https://wa.me/919741426441" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.69 8.24-8.23 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"></path></svg></a>
+              <a href="https://www.facebook.com/people/Jobman-Global/61577722705301/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4.2c-.5-.1-2.2-.2-3.4-.2C11.2 4 9.5 5.5 9.5 8.3V11H7v4h2.5v9h4.2v-9h3l.5-4h-3.5V8.7c0-.5.1-.7.3-.7z"></path></svg></a>
+              <a href="https://www.instagram.com/jobmanglobal/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"></path></svg></a>
             </div>
             <a class="footer-brief-link" href="contact.html#contact" style="border-top:1px solid var(--hair-ink);margin-top:6px;padding-top:12px">Have a requirement? Send a brief →</a>
           </section>
@@ -4525,7 +4677,6 @@ html[data-theme="dark"]:not(#_) main .contact-form-status a { color: #8ec5ef; }
               <a href="resources.html#jobman-ecosystem">Ecosystem</a>
               <a href="resources.html#provider-table">EOR vs Legal Entity</a>
               <a href="resources.html#faq">Frequently Asked Questions</a>
-              <a href="resources.html#client-scenarios">Real-World Scenarios</a>
               <a href="resources.html#india-glossary">India Business Glossary</a>
               <a href="resources.html#industry-insights">Industry Research</a>
             <a href="resources.html#growth-corridors">Global Corridors</a>
