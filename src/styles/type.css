@@ -77,7 +77,7 @@ main:not(#_) .lede {
 main:not(#_) section:not(.lit):not(.dark) :is(p, li):not([class]):not(:is(
   .spot-dark, .finance-value-grid .spot, .workplace-value-grid .spot,
   .talent-sector-card.specialist, .eco-banner, .entry-stage,
-  .edge-panel, .cxo-cta, .eu-desk-card) *) {
+  .edge-panel, .cxo-cta) *) {
   color: var(--on-bone-soft);
 }
 

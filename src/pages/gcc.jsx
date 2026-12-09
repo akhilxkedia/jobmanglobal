@@ -85,9 +85,9 @@ export default function GccPage({ css, structuredData, interaction, cloudflare }
     <style dangerouslySetInnerHTML={{ __html: css }} />{"\n    "}
     <link rel="stylesheet" href="footer.css%3Fv=20261206.css" />{"\n    "}
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
-  <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css" />{"\n  "}
+  <link rel="stylesheet" href="jg-assist.css%3Fv=20261209.css" />{"\n  "}
   {"\n  "}
-  <script defer src="jg-assist.js%3Fv=20261130.3"></script>{"\n"}
+  <script defer src="jg-assist.js%3Fv=20261209.1"></script>{"\n"}
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}

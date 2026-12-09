@@ -3291,3 +3291,140 @@ main .section-heading > div > h2:last-child { margin-bottom: 0; }
 .eu-cta h2 { margin-bottom: var(--head-gap, 30px); }
 
 @media (prefers-reduced-motion: reduce) { .dual-hub-card, .dual-hub-card:hover { transition: none; transform: none; } }
+
+/* Closing CTA band: light page background like every other page's CTA */
+main > section.eu-cta { background: var(--bone-warm); color: var(--on-bone); border-top: 1px solid var(--hair-soft); }
+main > section.eu-cta h2 { color: var(--ink); }
+
+/* ============================================================
+   BASEL EDGE PANEL — redesign: tighter grid, full-height portrait,
+   animated Basel ⇄ Bengaluru route to anchor the copy
+   ============================================================ */
+section.edge-only .edge-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(24px, 3vw, 40px);
+  padding: clamp(26px, 3.2vw, 44px);
+  border-radius: 16px;
+  background:
+    radial-gradient(520px 260px at 0% 0%, rgba(142, 197, 239, .16), transparent 70%),
+    radial-gradient(420px 240px at 100% 100%, rgba(30, 116, 178, .25), transparent 70%),
+    linear-gradient(135deg, #0a4474 0%, var(--ink) 55%, var(--ink-deep) 100%);
+}
+/* faint grid texture */
+section.edge-only .edge-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(142, 197, 239, .06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(142, 197, 239, .06) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask: linear-gradient(90deg, #000 0%, transparent 60%);
+          mask: linear-gradient(90deg, #000 0%, transparent 60%);
+}
+section.edge-only .edge-panel-copy { display: flex; flex-direction: column; justify-content: center; }
+section.edge-only .edge-panel-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin-bottom: 14px;
+}
+section.edge-only .edge-panel-kicker::before { content: ""; width: 26px; height: 1px; background: var(--sky); }
+section.edge-only .edge-panel-copy h3 { font-size: clamp(22px, 2.1vw, 29px); line-height: 1.25; margin-bottom: 14px; }
+section.edge-only .edge-panel-copy p:not(.edge-panel-kicker) { font-size: 15px; line-height: 1.7; }
+
+/* Basel ⇄ Bengaluru route */
+.edge-route {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(142, 197, 239, .16);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--sky);
+}
+.er-node { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.er-node i { width: 9px; height: 9px; border-radius: 50%; background: var(--sky); box-shadow: 0 0 0 4px rgba(142, 197, 239, .16); }
+.er-end i { background: #fff; }
+.er-line { position: relative; flex: 1; height: 1px; background: repeating-linear-gradient(90deg, rgba(142, 197, 239, .55) 0 6px, transparent 6px 11px); }
+.er-line i {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px 2px rgba(142, 197, 239, .8);
+  animation: erTravel 3.6s var(--ease, ease) infinite;
+}
+@keyframes erTravel {
+  0% { left: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { left: calc(100% - 7px); opacity: 0; }
+}
+
+/* Profile card: portrait fills the full card height — no dead space */
+section.edge-only .edge-profile {
+  grid-template-columns: minmax(150px, 38%) minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .28);
+}
+section.edge-only .edge-profile-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+section.edge-only .edge-profile-photo img { object-position: 50% 18%; }
+section.edge-only .edge-profile-body {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 2vw, 26px);
+}
+section.edge-only .edge-profile h4 { font-size: 22px; margin-bottom: 10px; }
+section.edge-only .edge-profile-body p:not(.edge-profile-role) { font-size: 14px; line-height: 1.65; margin-bottom: 16px; }
+section.edge-only .edge-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin-top: auto;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(30, 116, 178, .1);
+  border: 1px solid rgba(30, 116, 178, .3);
+  transition: background .25s var(--ease), color .25s var(--ease), transform .25s var(--ease);
+}
+section.edge-only .edge-profile-link svg { width: 15px; height: 15px; fill: currentColor; }
+section.edge-only .edge-profile-link:hover { background: var(--vermilion); color: #fff; text-decoration: none; transform: translateY(-1px); }
+
+@media (max-width: 1000px) {
+  section.edge-only .edge-panel { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  section.edge-only .edge-profile { grid-template-columns: minmax(0, 1fr); }
+  section.edge-only .edge-profile-photo { min-height: 0; aspect-ratio: 4 / 3; width: 100%; }
+  .edge-route { font-size: 10px; letter-spacing: .1em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .er-line i { animation: none; left: 50%; }
+}

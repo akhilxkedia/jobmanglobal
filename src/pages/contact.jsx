@@ -1,14 +1,6 @@
 import SiteHeader from "../components/SiteHeader.js";
 import SiteFooter from "../components/SiteFooter.js";
 
-const banner = (
-  <div className="footer-shell">
-    <div className="cxo-cta">
-      <p>Planning to enter India or streamline domestic operations? Discuss your team size and get indicative commercials.</p>
-      <a className="cxo-cta-btn" href="contact.html#contact"><span>Book a 15-Min Scoping Call</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
-    </div>
-  </div>
-);
 
 export default function ContactPage({ css, structuredData, interaction, cloudflare }) {
   return (
@@ -94,9 +86,9 @@ export default function ContactPage({ css, structuredData, interaction, cloudfla
     <style dangerouslySetInnerHTML={{ __html: css }} />{"\n    "}
     <link rel="stylesheet" href="footer.css%3Fv=20261206.css" />{"\n    "}
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
-  <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css" />{"\n  "}
+  <link rel="stylesheet" href="jg-assist.css%3Fv=20261209.css" />{"\n  "}
   {"\n  "}
-  <script defer src="jg-assist.js%3Fv=20261130.3"></script>{"\n"}
+  <script defer src="jg-assist.js%3Fv=20261209.1"></script>{"\n"}
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
@@ -127,13 +119,13 @@ export default function ContactPage({ css, structuredData, interaction, cloudfla
         <div className="wrap">{"\n          "}
           <div className="contact-enquiry-grid">{"\n            "}
             <form className="contact-enquiry-form" aria-label="Enquiry form">{"\n              "}
-              <div className="contact-field"><label htmlFor="cf-name">Full name</label><input id="cf-name" name="fullName" type="text" placeholder="Your name" autoComplete="name" required /></div>{"\n              "}
-              <div className="contact-field"><label htmlFor="cf-company">Company</label><input id="cf-company" name="company" type="text" placeholder="Company name" autoComplete="organization" /></div>{"\n              "}
-              <div className="contact-field"><label htmlFor="cf-phone">Phone*</label><input id="cf-phone" name="phone" type="tel" placeholder="+91 / +41..." required /></div>{"\n              "}
-              <div className="contact-field"><label htmlFor="cf-email">Work email</label><input id="cf-email" name="email" type="email" placeholder="you@company.com" autoComplete="email" required /></div>{"\n              "}
-              <div className="contact-field"><label htmlFor="cf-region">Enquiring from</label><select id="cf-region" name="region"><option>India</option><option>Switzerland / EU</option><option>United Kingdom</option><option>Other</option></select></div>{"\n              "}
-              <div className="contact-field contact-field--full"><label htmlFor="cf-interest">What do you need?</label><select id="cf-interest" name="interest"><option>EOR / Staffing</option><option>Incorporation &amp; registrations</option><option>Accounting &amp; finance</option><option>Recruitment / talent</option><option>HR, legal &amp; compliance</option><option>GCC-as-a-Service</option><option>Not sure yet</option></select></div>{"\n              "}
-              <div className="contact-field contact-field--full"><label htmlFor="cf-msg">A little context</label><textarea id="cf-msg" name="message" placeholder="Timeline, headcount, or the problem you’re solving…"></textarea></div>{"\n              "}
+              <div className="contact-field"><label htmlFor="cf-name">Full name</label><span className="cf-control"><span className="cf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="8" r="3.6" /><path d="M5 20c.9-3.7 3.7-5.6 7-5.6s6.1 1.9 7 5.6" /></svg></span><input id="cf-name" name="fullName" type="text" placeholder="Your name" autoComplete="name" required /></span></div>{"\n              "}
+              <div className="contact-field"><label htmlFor="cf-company">Company</label><span className="cf-control"><span className="cf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 21V5.5L12 3v18M12 8h8v13M3 21h18" /><path d="M7.5 8h1M7.5 12h1M7.5 16h1M15.5 12h1M15.5 16h1" /></svg></span><input id="cf-company" name="company" type="text" placeholder="Company name" autoComplete="organization" /></span></div>{"\n              "}
+              <div className="contact-field"><label htmlFor="cf-phone">Phone*</label><span className="cf-control"><span className="cf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6.6 3.5h2.6l1.5 4-2 1.3a11 11 0 0 0 6.5 6.5l1.3-2 4 1.5v2.6c0 1.2-1 2.1-2.2 2A17 17 0 0 1 4.6 5.7c-.1-1.2.8-2.2 2-2.2z" /></svg></span><input id="cf-phone" name="phone" type="tel" placeholder="+91 / +41..." required /></span></div>{"\n              "}
+              <div className="contact-field"><label htmlFor="cf-email">Work email</label><span className="cf-control"><span className="cf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="M4 7l8 6 8-6" /></svg></span><input id="cf-email" name="email" type="email" placeholder="you@company.com" autoComplete="email" required /></span></div>{"\n              "}
+              <div className="contact-field"><label htmlFor="cf-region">Enquiring from</label><span className="cf-control"><span className="cf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" /></svg></span><select id="cf-region" name="region"><option>India</option><option>Switzerland / EU</option><option>United Kingdom</option><option>Other</option></select></span></div>{"\n              "}
+              <div className="contact-field"><label htmlFor="cf-interest">What do you need?</label><span className="cf-control"><span className="cf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2.5" /><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18" /></svg></span><select id="cf-interest" name="interest"><option>EOR / Staffing</option><option>Incorporation &amp; registrations</option><option>Accounting &amp; finance</option><option>Recruitment / talent</option><option>HR, legal &amp; compliance</option><option>GCC-as-a-Service</option><option>Not sure yet</option></select></span></div>{"\n              "}
+              <div className="contact-field contact-field--full"><label htmlFor="cf-msg">A little context</label><span className="cf-control"><span className="cf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></svg></span><textarea id="cf-msg" name="message" placeholder="Timeline, headcount, or the problem you’re solving…"></textarea></span></div>{"\n              "}
               <input className="contact-honey" type="text" name="_honey" tabIndex="-1" autoComplete="off" aria-hidden="true" />{"\n              "}<div className="contact-form-action"><button className="button primary" type="submit"><span>{"Request a scoping call "}<b className="arw">→</b></span></button><p className="contact-form-status" role="status" aria-live="polite"></p><p className="contact-form-note">Submitting sends your enquiry directly to the Jobman Global team.</p></div>{"\n            "}
             </form>{"\n"}
 {"\n            "}
@@ -141,7 +133,7 @@ export default function ContactPage({ css, structuredData, interaction, cloudfla
               <div className="contact-info-item">{"\n                "}
                 <span className="contact-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg></span>{"\n                "}
                 <div><div className="contact-info-label">India Operations &amp; Delivery</div>{"\n                    "}
-                    <div className="contact-info-value">Executive Delivery Across All 28 Indian States &amp; UTs<span className="contact-info-meta"><a href="https://jg.aryanservices.com/cdn-cgi/l/email-protection#d6bfb8b0b996bcb9b4bbb7b8b1bab9b4b7baf8b5b9bb"><span className="__cf_email__" data-cfemail="7d14131b123d17121f101c131a11121f1c11531e1210">[email protected]</span></a><br /><a href="tel:+919741426441">+91 97414 26441</a></span></div></div>{"\n              "}
+                    <div className="contact-info-value">Bengaluru, India<span className="contact-info-meta"><a href="https://jg.aryanservices.com/cdn-cgi/l/email-protection#d6bfb8b0b996bcb9b4bbb7b8b1bab9b4b7baf8b5b9bb"><span className="__cf_email__" data-cfemail="7d14131b123d17121f101c131a11121f1c11531e1210">[email protected]</span></a><br /><a href="tel:+919741426441">+91 97414 26441</a></span></div></div>{"\n              "}
               </div>{"\n              "}
               <div className="contact-info-item">{"\n                "}
                 <span className="contact-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg></span>{"\n                "}
@@ -177,12 +169,14 @@ export default function ContactPage({ css, structuredData, interaction, cloudfla
                 </ul>{"\n              "}
               </div>{"\n"}
 {"\n              "}
-              <div className="career-action-row">{"\n                "}
-                <a className="button primary" href="https://jg.aryanservices.com/cdn-cgi/l/email-protection#3a595b485f5f48497a505558575b545d5655585b561459555705494f58505f594e07795b485f5f481f080a7b4a4a5653595b4e5355541f080a171f080a705558575b541f080a7d5655585b56">{"\n                  "}
-                  <span>{"Email Resume to "}<span className="__cf_email__" data-cfemail="a5c6c4d7c0c0d7d6e5cfcac7c8c4cbc2c9cac7c4c98bc6cac8">[email protected]</span>{" "}<b className="arw">→</b></span>{"\n                "}
+              <div className="career-action-row career-icon-row">{"\n                "}
+                <a className="career-icon mail" href="https://jg.aryanservices.com/cdn-cgi/l/email-protection#3a595b485f5f48497a505558575b545d5655585b561459555705494f58505f594e07795b485f5f481f080a7b4a4a5653595b4e5355541f080a171f080a705558575b541f080a7d5655585b56" title="Email Resume">
+                  <span className="career-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="M4 7l8 6 8-6" /></svg></span>
+                  <span className="career-icon-text"><b>Email Resume to</b><span><span className="__cf_email__" data-cfemail="a5c6c4d7c0c0d7d6e5cfcac7c8c4cbc2c9cac7c4c98bc6cac8">[email protected]</span></span></span>
                 </a>{"\n                "}
-                <a className="button secondary" href="https://wa.me/919741426441?text=Hello%20Jobman%20Global%2C%20I%20would%20like%20to%20share%20my%20profile%20for%20matching%20roles." target="_blank" rel="noopener noreferrer">{"\n                  "}
-                  <span>{"Share via WhatsApp (+91 97414 26441) "}<b className="arw">→</b></span>{"\n                "}
+                <a className="career-icon wa" href="https://wa.me/919741426441?text=Hello%20Jobman%20Global%2C%20I%20would%20like%20to%20share%20my%20profile%20for%20matching%20roles." target="_blank" rel="noopener noreferrer" title="Share via WhatsApp">
+                  <span className="career-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.150c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.240 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.69 8.24-8.23 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.690-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.670 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z" /></svg></span>
+                  <span className="career-icon-text"><b>Share via WhatsApp</b><span>+91 97414 26441</span></span>
                 </a>{"\n              "}
               </div>{"\n"}
 {"\n              "}
@@ -213,8 +207,16 @@ export default function ContactPage({ css, structuredData, interaction, cloudfla
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n    "}
+      <section className="contact-cta-band section-animate" aria-label="Book a scoping call">{"\n        "}
+        <div className="wrap">{"\n          "}
+          <div className="cxo-cta">
+            <p>Planning to enter India or streamline domestic operations? Discuss your team size and get indicative commercials.</p>
+            <a className="cxo-cta-btn" href="contact.html#contact"><span>Book a 15-Min Scoping Call</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
+          </div>{"\n        "}
+        </div>{"\n      "}
+      </section>{"\n    "}
     </main>{"\n    "}
-    <SiteFooter indiaEmailHref="https://jg.aryanservices.com/cdn-cgi/l/email-protection#fd94939b92bd97929f909c939a91929f9c91d39e9290" indiaEmailCode="d2bbbcb4bd92b8bdb0bfb3bcb5bebdb0b3befcb1bdbf" banner={banner} />{"\n"}
+    <SiteFooter indiaEmailHref="https://jg.aryanservices.com/cdn-cgi/l/email-protection#fd94939b92bd97929f909c939a91929f9c91d39e9290" indiaEmailCode="d2bbbcb4bd92b8bdb0bfb3bcb5bebdb0b3befcb1bdbf" />{"\n"}
 {"\n    "}
     <script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script dangerouslySetInnerHTML={{ __html: interaction }} />{"\n  "}
   <script dangerouslySetInnerHTML={{ __html: cloudflare }} /></body>{"\n"}

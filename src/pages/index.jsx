@@ -103,9 +103,9 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
     <style dangerouslySetInnerHTML={{ __html: css }} />{"\n    "}
     <link rel="stylesheet" href="footer.css%3Fv=20261206.css" />{"\n    "}
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
-  <link rel="stylesheet" href="jg-assist.css%3Fv=20261118.css" />{"\n  "}
+  <link rel="stylesheet" href="jg-assist.css%3Fv=20261209.css" />{"\n  "}
   {"\n  "}
-  <script defer src="jg-assist.js%3Fv=20261130.3"></script>{"\n"}
+  <script defer src="jg-assist.js%3Fv=20261209.1"></script>{"\n"}
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
@@ -125,7 +125,6 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
               <a className="cta-btn" href="contact.html#contact"><span>Book a 15-Min Scoping Call</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
               <a className="cta-link" href="#services"><span>Explore our services</span>{" "}<span aria-hidden="true">→</span></a>
             </div>
-            <p className="hero-assurance">15-minute confidential scoping call. No generic brochures—just a clear route tailored to your stage.</p>{"\n          "}
           </div>{"\n          "}
           <div className="aflow">{"\n            "}
             <svg viewBox="0 0 900 520" focusable="false" aria-hidden="true">{"\n              "}
@@ -221,18 +220,15 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
           <div className="journey-grid">
             <article className="spot">
               <h3>Foreign Companies Entering or Scaling in India</h3>
-              <p>Whether you are making your first hires in India via compliant EOR, incorporating an entity or a subsidiary, or building a dedicated Global Capability Center (GCC), Jobman Global eliminates cross-border friction. We unify market entry, talent acquisition, payroll, accounting, regulatory governance, and workplace operations under one accountable partner—including seamless migration from existing providers.</p>
+              <p>Choose the right route into India: make your first hires through an Employer of Record (EOR), establish an Indian entity, or build a Global Capability Centre (GCC). Jobman Global helps you put that model into action, with support on foreign investment and FEMA compliance, transfer pricing, and cross-border tax and reporting requirements, as applicable to your setup.</p>
               <a className="journey-link" href="resources.html#entry-modes">Explore Entry Route →</a>
             </article>
             <article className="spot">
               <h3>Indian Startups &amp; Enterprises</h3>
-              <p>Scale distributed teams across India without administrative drag. From deploying multi-state talent via EOR to consolidating HR, payroll, statutory compliance, finance, and workplace operations, we replace fragmented vendors with one integrated execution layer—freeing founders and leadership teams to focus entirely on product, customers, and growth.</p>
-              <a className="journey-link" href="#services">Build Your Foundation →</a>
+              <p>Put the right support in place as your business grows. Setting up HR and payroll for the first time, expanding your workforce across states, or bringing finance and compliance under one provider? Jobman Global can take on a single function or coordinate several, so your team spends less time managing vendors and more time running the business.</p>
+              <a className="journey-link" href="resources.html#jobman-ecosystem">Check the ecosystem →</a>
             </article>
           </div>{"\n          "}
-          <div className="journey-note">{"\n            "}
-            <p>Wherever you stand today, Jobman Global helps you choose and execute the right operating route—whether through EOR or your own legal entity—backed by integrated market-entry advisory, dependable HR and talent, legal, statutory compliance, finance, workplace operations and supports every stage of your journey in India.</p>{"\n          "}
-          </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}
 {"\n      "}
@@ -385,11 +381,14 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
             <div className="section-heading">{"\n            "}
               <p className="eyebrow">Why Companies Choose Jobman Global</p>{"\n            "}
               <div>{"\n              "}
-                <h2 data-split="">Because managing India operations should not require managing multiple providers.</h2>{"\n              "}
-                <p className="lede">Jobman Global brings market entry, people, compliance, finance and operational support under one accountable relationship—helping clients move faster, reduce coordination gaps and build a more dependable operating model.</p>{"\n            "}
+                <h2 data-split="">CURIOSITY BRIDGE</h2>{"\n              "}
+                <p className="lede">Choosing between EOR and a wholly owned subsidiary—or migrating away from fragmented providers—depends on your 3-year roadmap.</p>{"\n            "}
               </div>{"\n          "}
             </div>
             <JobmanDeliveryDiagram resolved />
+          </div>
+          <div className="engagement-cta">
+            <a className="cta-btn" href="resources.html#provider-comparison"><span>Check how many vendors you are dealing with</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
@@ -507,7 +506,7 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
           <p className="cxo-closing">Wherever you are in your India journey, asking the right questions helps create a clearer, compliant and more scalable path forward.</p>{"\n"}
 {"\n          "}
           <div className="cxo-cta">{"\n            "}
-            <p>Looking to migrate away from fragmented vendors or start with EOR or legal entity depends on your roadmap<br />Tell us what you are building. We will map the exact route in 45 minutes.</p>{"\n            "}
+            <p>Tell us what you are building; we will map the exact route in 45 minutes.</p>{"\n            "}
             <a className="cxo-cta-btn" href="contact.html#contact"><span className="cxo-label">Request Your India Roadmap</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
