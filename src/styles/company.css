@@ -2682,3 +2682,36 @@ ul.advisory-tags { padding-left: 0; padding-right: 0; margin-left: 0; list-style
 .advisory-card p { font-size: 14.5px; line-height: 1.55; }
 
 /* Community — light-section lede already uses the strong ink above */
+
+/* Leadership cards: photo fills the full card height (no empty bands above/below) */
+@media (min-width: 681px) {
+  /* Text and photo share the card equally */
+  .leader-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .leader-card .leader-photo.leader-photo-crop {
+    align-self: stretch;
+    height: auto;
+    min-height: 100%;
+    aspect-ratio: auto;
+  }
+  /* Photo shown as its own framed card, inset by the same padding as the text,
+     so it matches the text block's width and lines up with its top and bottom */
+  .leader-card { --leader-pad: clamp(19px, 2.82vw, 35px); }
+  .leader-card .leader-photo.leader-photo-crop {
+    border-left: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  .leader-card .leader-photo.leader-photo-crop img {
+    position: absolute;
+    inset: var(--leader-pad);
+    width: calc(100% - 2 * var(--leader-pad));
+    height: calc(100% - 2 * var(--leader-pad));
+    object-fit: cover;
+    object-position: center top;
+    border: 1px solid var(--hair);
+    border-radius: 12px;
+    background: #e9eff5;
+    box-shadow: 0 12px 28px rgba(5, 45, 76, .14);
+  }
+  .leader-card:hover .leader-photo.leader-photo-crop img { transform: none; }
+}
