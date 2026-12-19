@@ -4656,6 +4656,20 @@ html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) section.edge-o
 html[data-theme="dark"]:not(#_) main section.edge-only .edge-profile { background: #082c4a; border: 1px solid rgba(142, 197, 239, .2); }
 html[data-theme="dark"]:not(#_) main section.edge-only .edge-profile-link { background: rgba(142, 197, 239, .1); border-color: rgba(142, 197, 239, .35); color: #8ec5ef; }
 html[data-theme="dark"]:not(#_) main section.edge-only .edge-profile-link:hover { background: #8ec5ef; color: #04192c; }
+
+/* Provider table footer row in dark mode: muted divider */
+html[data-theme="dark"]:not(#_) main .provider-table .vendors-replaced {
+  border-top-color: rgba(148, 197, 255, .18) !important;
+}
+
+/* Office cards: keep white glyphs and light contact text in dark mode */
+html[data-theme="dark"]:not(#_) main .contact-info-item .contact-info-icon,
+html[data-theme="dark"]:not(#_) main .contact-info-item .contact-info-icon svg { color: #ffffff !important; stroke: #ffffff; }
+html[data-theme="dark"]:not(#_) main .contact-info-item .contact-info-meta a { color: #f1f6fb !important; }
+
+/* About: framed leader photos — no light panel behind the frame */
+html[data-theme="dark"]:not(#_) main .leader-card .leader-photo.leader-photo-crop { background: transparent; }
+html[data-theme="dark"]:not(#_) main .leader-card .leader-photo.leader-photo-crop img { border-color: rgba(142, 197, 239, .22); box-shadow: 0 12px 28px rgba(0, 0, 0, .35); }
 </style>
     <link rel="stylesheet" href="footer.css%3Fv=20261206.css"/>
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation"/>

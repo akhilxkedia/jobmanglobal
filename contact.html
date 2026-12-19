@@ -3114,8 +3114,9 @@ main:not(#_) .contact-info-value .contact-info-meta a {
   border-radius: 4px;
   background: rgba(255, 255, 255, .05);
   color: #eaf0f6;
-  font-family: var(--mono);
-  font-size: 13px;
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 500;
   letter-spacing: 0;
   text-decoration: none;
   transition: background-color .25s ease, border-color .25s ease, color .25s ease;
@@ -3467,6 +3468,167 @@ main:not(#_) .contact-legal-grid .contact-legal-card p { font-size: 15px; line-h
 /* ---- Closing CTA: sits on the page like every other page (not inside the footer) ---- */
 section.contact-cta-band { padding-block: 0 clamp(48px, 5vw, 72px); background: var(--bone); }
 section.contact-cta-band .cxo-cta { margin-top: 0; }
+
+/* ---- Enquiry: compact form, office cards matched to the form (desktop) ---- */
+@media (min-width: 1001px) {
+  .contact-enquiry-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .contact-enquiry-form {
+    gap: 14px 14px;
+    padding: 26px 28px 22px;
+  }
+  .contact-enquiry-form .contact-field :is(input, select) { height: 44px; }
+  .contact-enquiry-form .contact-field textarea { min-height: 84px; }
+  .contact-enquiry-form .contact-field label { margin-bottom: 6px; }
+
+  /* Cards column fills the form's height; the two cards share it equally */
+  .contact-enquiry-info {
+    position: static;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .contact-info-item,
+  .contact-info-item:first-child,
+  .contact-info-item:last-child {
+    flex: 1 1 0;
+    align-items: center;
+  }
+}
+
+/* =====================================================================
+   Office cards — refreshed look
+   Bengaluru = warm saffron accent, Basel = cool blue accent
+   ===================================================================== */
+.contact-info-item:first-child { --acc-a: #fbbf24; --acc-b: #e4572e; --acc-glow: rgba(244, 132, 52, .2); }
+.contact-info-item:last-child  { --acc-a: #8ec5ef; --acc-b: #1e74b2; --acc-glow: rgba(90, 159, 212, .34); }
+
+main:not(#_) .contact-info-item {
+  border-radius: 16px;
+  border: 1px solid rgba(142, 197, 239, .16);
+  background:
+    radial-gradient(60% 75% at 100% 0%, var(--acc-glow) 0%, transparent 70%),
+    radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1.4px) 0 0 / 18px 18px,
+    linear-gradient(160deg, #0b3f68 0%, #072f50 55%, #051f37 100%);
+  box-shadow: 0 22px 48px rgba(5, 45, 76, .22), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+/* Accent bar along the top */
+main:not(#_) .contact-info-item::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--acc-a), var(--acc-b));
+}
+/* Replace the radar rings with a soft accent orb */
+main:not(#_) .contact-info-item::after {
+  right: -60px; bottom: -80px;
+  width: 240px; height: 240px;
+  background: radial-gradient(circle, var(--acc-glow) 0%, transparent 65%);
+  opacity: .55;
+}
+main:not(#_) .contact-info-item:hover {
+  border-color: rgba(142, 197, 239, .34);
+  box-shadow: 0 28px 56px rgba(5, 45, 76, .3), 0 0 0 1px rgba(255, 255, 255, .04), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+/* Icon tile in the office accent */
+main:not(#_) .contact-info-item .contact-info-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--acc-a) 0%, var(--acc-b) 100%);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .35);
+  color: #ffffff;
+}
+.contact-info-item > div { flex: 1; }
+
+/* Label as a small accent pill */
+main:not(#_) .contact-info-item .contact-info-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #d6e6f5;
+}
+main:not(#_) .contact-info-item .contact-info-label::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--acc-a);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .06), 0 0 12px var(--acc-a);
+}
+main:not(#_) .contact-info-item .contact-info-value { font-size: clamp(22px, 2vw, 26px); margin-top: 4px; }
+
+/* Email / phone as full-width rows */
+main:not(#_) .contact-info-item .contact-info-meta {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+main:not(#_) .contact-info-item .contact-info-value .contact-info-meta a {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  padding: 9px 14px 9px 9px;
+  border: 1px solid rgba(255, 255, 255, .10);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .055);
+  color: #f1f6fb;
+  transition: background-color .25s ease, border-color .25s ease, transform .25s ease;
+}
+/* Round icon tile (white glyph on accent) instead of the bare mask */
+main:not(#_) .contact-info-item .contact-info-meta a::before {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  -webkit-mask: none; mask: none;
+  background:
+    var(--ci-w) center / 15px 15px no-repeat,
+    linear-gradient(145deg, var(--acc-a), var(--acc-b));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+  --ci-w: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E");
+}
+main:not(#_) .contact-info-item .contact-info-meta a[href^="tel:"]::before {
+  --ci-w: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2'/%3E%3C/svg%3E");
+}
+/* Arrow that slides in on hover */
+main:not(#_) .contact-info-item .contact-info-meta a::after {
+  content: "→";
+  margin-left: auto;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity .25s ease, transform .25s ease;
+  color: var(--acc-a);
+  font-weight: 600;
+}
+main:not(#_) .contact-info-item .contact-info-value .contact-info-meta a:hover {
+  background: rgba(255, 255, 255, .10);
+  border-color: rgba(255, 255, 255, .22);
+  color: #ffffff;
+}
+main:not(#_) .contact-info-item .contact-info-meta a:hover::after { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  main:not(#_) .contact-info-item .contact-info-meta a::after { transition: none; }
+}
+/* Icon tile sits beside the label/city; the whole block is centred in the card */
+main:not(#_) .contact-info-item,
+main:not(#_) .contact-info-item:first-child,
+main:not(#_) .contact-info-item:last-child {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: start;
+  column-gap: 18px;
+}
+main:not(#_) .contact-info-item .contact-info-icon { margin-top: 4px; }
+@media (max-width: 680px) {
+  main:not(#_) .contact-info-item,
+  main:not(#_) .contact-info-item:first-child,
+  main:not(#_) .contact-info-item:last-child { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+}
 
 /* ============================================================
    SHARED TYPE SYSTEM — matches the home page
@@ -4270,6 +4432,20 @@ html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) section.edge-o
 html[data-theme="dark"]:not(#_) main section.edge-only .edge-profile { background: #082c4a; border: 1px solid rgba(142, 197, 239, .2); }
 html[data-theme="dark"]:not(#_) main section.edge-only .edge-profile-link { background: rgba(142, 197, 239, .1); border-color: rgba(142, 197, 239, .35); color: #8ec5ef; }
 html[data-theme="dark"]:not(#_) main section.edge-only .edge-profile-link:hover { background: #8ec5ef; color: #04192c; }
+
+/* Provider table footer row in dark mode: muted divider */
+html[data-theme="dark"]:not(#_) main .provider-table .vendors-replaced {
+  border-top-color: rgba(148, 197, 255, .18) !important;
+}
+
+/* Office cards: keep white glyphs and light contact text in dark mode */
+html[data-theme="dark"]:not(#_) main .contact-info-item .contact-info-icon,
+html[data-theme="dark"]:not(#_) main .contact-info-item .contact-info-icon svg { color: #ffffff !important; stroke: #ffffff; }
+html[data-theme="dark"]:not(#_) main .contact-info-item .contact-info-meta a { color: #f1f6fb !important; }
+
+/* About: framed leader photos — no light panel behind the frame */
+html[data-theme="dark"]:not(#_) main .leader-card .leader-photo.leader-photo-crop { background: transparent; }
+html[data-theme="dark"]:not(#_) main .leader-card .leader-photo.leader-photo-crop img { border-color: rgba(142, 197, 239, .22); box-shadow: 0 12px 28px rgba(0, 0, 0, .35); }
 </style>
     <link rel="stylesheet" href="footer.css%3Fv=20261206.css"/>
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation"/>
@@ -4356,7 +4532,7 @@ html[data-theme="dark"]:not(#_) main section.edge-only .edge-profile-link:hover 
           </div>
         <div class="contact-hero-visual" aria-hidden="true">
             <svg class="chv-map" viewBox="0 0 420 300"><circle class="chv-ring" cx="210" cy="150" r="128"></circle><circle class="chv-ring dashed" cx="210" cy="150" r="92"></circle><path class="chv-arc" id="chv-arc" d="M96 214 C 150 70, 270 70, 324 112"></path><path class="chv-arc flow" d="M96 214 C 150 70, 270 70, 324 112"></path><circle class="chv-dot" r="4.5"><animateMotion dur="3.6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#chv-arc"></mpath></animateMotion></circle></svg>
-            <span class="chv-node basel"><i></i><b>Basel</b><small>Europe Desk</small></span>
+            <span class="chv-node basel"><i></i><b>Basel</b><small>Global Desk</small></span>
             <span class="chv-node india"><i></i><b>Bengaluru</b><small>India Delivery</small></span>
             <span class="chv-core"><img src="jobman-mark.png" alt="" width="64" height="64"/></span>
           </div>
@@ -4386,7 +4562,7 @@ html[data-theme="dark"]:not(#_) main section.edge-only .edge-profile-link:hover 
               </div>
               <div class="contact-info-item">
                 <span class="contact-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg></span>
-                <div><div class="contact-info-label">Europe Desk</div><div class="contact-info-value">Basel, Switzerland<span class="contact-info-meta"><a href="mailto:info.europe@jobmanglobal.com">info.europe@jobmanglobal.com</a><br/><a href="tel:+41797925200">+41 79 792 52 00</a></span></div></div>
+                <div><div class="contact-info-label">Global Desk</div><div class="contact-info-value">Basel, Switzerland<span class="contact-info-meta"><a href="mailto:info.europe@jobmanglobal.com">info.europe@jobmanglobal.com</a><br/><a href="tel:+41797925200">+41 79 792 52 00</a></span></div></div>
               </div>
             </aside>
           </div>

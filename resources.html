@@ -4263,6 +4263,41 @@ main section:not(.resources-intro) .section-heading h2 { color: var(--ink); }
 .insight-tag { white-space: nowrap; }
 .insight-meta { min-height: 52px; }
 
+/* Provider table: no decorative underlines under the title or the footnote */
+.provider-table caption::after,
+.provider-table tfoot td::after { display: none; }
+
+/* "NA*" — asterisk pinned to the top right of NA (NA stays centred like plain NA) */
+.coverage-state.na { position: relative; }
+.coverage-state .na-mark {
+  position: absolute;
+  left: 100%;
+  top: -.2em;
+  margin-left: 1px;
+  font-size: .9em;
+  line-height: 1;
+}
+
+/* Hero jump links: spread evenly across the full width (no trailing gap) */
+.resources-jump {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 18px;
+}
+.resources-jump .button {
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+}
+@media (max-width: 1100px) {
+  .resources-jump { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .resources-jump { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .resources-jump .button { white-space: normal; }
+}
+
 /* ============================================================
    SHARED TYPE SYSTEM — matches the home page
    Injected after each inner page's stylesheet by scripts/build.mjs
@@ -5065,6 +5100,20 @@ html[data-theme="dark"]:not(#_) main section:not(.lit):not(.dark) section.edge-o
 html[data-theme="dark"]:not(#_) main section.edge-only .edge-profile { background: #082c4a; border: 1px solid rgba(142, 197, 239, .2); }
 html[data-theme="dark"]:not(#_) main section.edge-only .edge-profile-link { background: rgba(142, 197, 239, .1); border-color: rgba(142, 197, 239, .35); color: #8ec5ef; }
 html[data-theme="dark"]:not(#_) main section.edge-only .edge-profile-link:hover { background: #8ec5ef; color: #04192c; }
+
+/* Provider table footer row in dark mode: muted divider */
+html[data-theme="dark"]:not(#_) main .provider-table .vendors-replaced {
+  border-top-color: rgba(148, 197, 255, .18) !important;
+}
+
+/* Office cards: keep white glyphs and light contact text in dark mode */
+html[data-theme="dark"]:not(#_) main .contact-info-item .contact-info-icon,
+html[data-theme="dark"]:not(#_) main .contact-info-item .contact-info-icon svg { color: #ffffff !important; stroke: #ffffff; }
+html[data-theme="dark"]:not(#_) main .contact-info-item .contact-info-meta a { color: #f1f6fb !important; }
+
+/* About: framed leader photos — no light panel behind the frame */
+html[data-theme="dark"]:not(#_) main .leader-card .leader-photo.leader-photo-crop { background: transparent; }
+html[data-theme="dark"]:not(#_) main .leader-card .leader-photo.leader-photo-crop img { border-color: rgba(142, 197, 239, .22); box-shadow: 0 12px 28px rgba(0, 0, 0, .35); }
 </style>
     <link rel="stylesheet" href="footer.css%3Fv=20261206.css"/>
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation"/>
@@ -5147,7 +5196,7 @@ html[data-theme="dark"]:not(#_) main section.edge-only .edge-profile-link:hover 
             <p class="eyebrow">Resources</p>
             <h2 data-split="">Start Here: Your India Playbook</h2>
             <p class="lede">Evaluating a partner shouldn&#x27;t feel like a leap of faith. Explore the essentials for planning your India entry — from choosing the right city and legal structure to the decisions that matter most upfront. Get practical comparisons, find frequently asked questions, and clear answers to common questions, supported by practical examples.</p>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px">
+            <div class="resources-jump">
               <a href="resources.html#provider-comparison" class="button ghost" style="padding:6px 14px;font-size:12px"><span>Provider Comparison ↓</span></a>
               <a href="resources.html#entry-modes" class="button ghost" style="padding:6px 14px;font-size:12px"><span>Entry Modes ↓</span></a>
               <a href="resources.html#growth-corridors" class="button ghost" style="padding:6px 14px;font-size:12px"><span>Growth Corridors ↓</span></a>
@@ -5291,11 +5340,6 @@ html[data-theme="dark"]:not(#_) main section.edge-only .edge-profile-link:hover 
           </div>
           <div class="jobman-way">
             
-          
-          <div style="margin-bottom:24px;padding:16px 24px;border-radius:8px;background:var(--info-bg);border:1px solid var(--info-line);color:var(--info-text);font-weight:700;font-size:16.5px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 14px rgba(30,58,138,0.06)">
-            <span style="font-size:22px" aria-hidden="true">🛡️</span>
-            <span>One Accountable Partner Replacing 8 to 12 Fragmented External Vendors</span>
-          </div>
           <div class="provider-table-shell" id="provider-table" tabindex="0" role="region" aria-label="Service provider comparison table">
               <table class="provider-table">
                 <caption>Service Providers Involved Across Key Activities</caption>
@@ -5310,11 +5354,11 @@ html[data-theme="dark"]:not(#_) main section.edge-only .edge-profile-link:hover 
                 </thead>
                 <tbody>
                   <tr style="--row:0"><th scope="row">Talent Sourcing</th><td class="vendor-cell"><span class="vendor-item"><span class="vendor-num">1</span><span class="vendor-name">Recruiter</span></span></td><td><span class="coverage-state yes">Yes</span></td><td><span class="coverage-state yes">Yes</span></td></tr>
-                  <tr style="--row:1"><th scope="row">Employment contract</th><td rowspan="2" class="vendor-cell"><span class="vendor-item"><span class="vendor-num">2</span><span class="vendor-name">HR/Employment Counsel</span></span></td><td><span class="coverage-state yes">Yes</span></td><td><span class="coverage-state na">NA*</span></td></tr>
-                  <tr style="--row:2"><th scope="row">HR Policies and Manuals</th><td><span class="coverage-state yes">Yes</span></td><td><span class="coverage-state na">NA*</span></td></tr>
-                  <tr style="--row:3"><th scope="row">Incorporation &amp; CS services</th><td rowspan="2" class="vendor-cell"><span class="vendor-item"><span class="vendor-num">3</span><span class="vendor-name">Company Secretary</span></span></td><td><span class="coverage-state yes">Yes</span></td><td><span class="coverage-state na">NA*</span></td></tr>
-                  <tr style="--row:4"><th scope="row">Statutory Registrations</th><td><span class="coverage-state yes">Yes</span></td><td><span class="coverage-state na">NA*</span></td></tr>
-                  <tr style="--row:5"><th scope="row">Payroll structuring &amp; Processing</th><td class="vendor-cell"><span class="vendor-item"><span class="vendor-num">4</span><span class="vendor-name">Payroll Vendor</span></span></td><td><span class="coverage-state yes">Yes</span></td><td><span class="coverage-state na">NA*</span></td></tr>
+                  <tr style="--row:1"><th scope="row">Employment contract</th><td rowspan="2" class="vendor-cell"><span class="vendor-item"><span class="vendor-num">2</span><span class="vendor-name">HR/Employment Counsel</span></span></td><td><span class="coverage-state yes">Yes</span></td><td><span class="coverage-state na">NA<sup class="na-mark">*</sup></span></td></tr>
+                  <tr style="--row:2"><th scope="row">HR Policies and Manuals</th><td><span class="coverage-state yes">Yes</span></td><td><span class="coverage-state na">NA<sup class="na-mark">*</sup></span></td></tr>
+                  <tr style="--row:3"><th scope="row">Incorporation &amp; CS services</th><td rowspan="2" class="vendor-cell"><span class="vendor-item"><span class="vendor-num">3</span><span class="vendor-name">Company Secretary</span></span></td><td><span class="coverage-state yes">Yes</span></td><td><span class="coverage-state na">NA<sup class="na-mark">*</sup></span></td></tr>
+                  <tr style="--row:4"><th scope="row">Statutory Registrations</th><td><span class="coverage-state yes">Yes</span></td><td><span class="coverage-state na">NA<sup class="na-mark">*</sup></span></td></tr>
+                  <tr style="--row:5"><th scope="row">Payroll structuring &amp; Processing</th><td class="vendor-cell"><span class="vendor-item"><span class="vendor-num">4</span><span class="vendor-name">Payroll Vendor</span></span></td><td><span class="coverage-state yes">Yes</span></td><td><span class="coverage-state na">NA<sup class="na-mark">*</sup></span></td></tr>
                   <tr style="--row:6"><th scope="row">Bookkeeping &amp; Accounting (CA)</th><td class="vendor-cell"><span class="vendor-item"><span class="vendor-num">5</span><span class="vendor-name">Chartered Accountant</span></span></td><td><span class="coverage-state yes">Yes</span></td><td><span class="coverage-state na">NA</span></td></tr>
                   <tr style="--row:7"><th scope="row">Company level insurances</th><td class="vendor-cell"><span class="vendor-item"><span class="vendor-num">6</span><span class="vendor-name">Insurance Broker</span></span></td><td><span class="coverage-state yes">Yes</span></td><td><span class="coverage-state na">NA</span></td></tr>
                   <tr style="--row:8"><th scope="row">Office and IT infrastructure</th><td class="vendor-cell"><span class="vendor-item"><span class="vendor-num">7</span><span class="vendor-name">IT &amp; Facilities Vendor</span></span></td><td><span class="coverage-state yes">Yes</span></td><td><span class="coverage-state yes">Yes</span></td></tr>
@@ -5324,7 +5368,7 @@ html[data-theme="dark"]:not(#_) main section.edge-only .edge-profile-link:hover 
                 </tbody>
                 <tfoot>
                   <tr style="background:var(--surface-sunken);border-top:2px solid var(--line-card)"><td colSpan="4" style="font-size:13px;color:var(--text-subtle);font-style:italic;padding:12px 18px;text-align:left">*These are required; however, the EOR agency ideally covers them.</td></tr>
-                  <tr style="background:linear-gradient(90deg, var(--info-bg) 0%, var(--info-bg-2) 100%)"><td colSpan="4" style="padding:16px 20px;text-align:center;font-size:15px;font-weight:800;color:var(--info-text);letter-spacing:0.02em;border-top:1px solid #bfdbfe"><span style="color:#d84315;font-size:18px;margin-right:6px">★</span> # 8 TO 12 MAJOR VENDORS REPLACED BY JOBMAN GLOBAL</td></tr>
+                  <tr style="background:linear-gradient(90deg, var(--info-bg) 0%, var(--info-bg-2) 100%)"><td colSpan="4" style="padding:16px 18px;text-align:left;font-size:15px;font-weight:800;color:var(--info-text);letter-spacing:0.02em;border-top:1px solid #bfdbfe" class="vendors-replaced"># 8 TO 12 MAJOR VENDORS REPLACED BY JOBMAN GLOBAL</td></tr>
                 </tfoot>
               </table>
             </div>
