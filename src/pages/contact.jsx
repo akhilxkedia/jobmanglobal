@@ -108,7 +108,7 @@ export default function ContactPage({ css, structuredData, interaction, cloudfla
           </div>{"\n        "}
         <div className="contact-hero-visual" aria-hidden="true">{"\n            "}
             <svg className="chv-map" viewBox="0 0 420 300"><circle className="chv-ring" cx="210" cy="150" r="128" /><circle className="chv-ring dashed" cx="210" cy="150" r="92" /><path className="chv-arc" id="chv-arc" d="M96 214 C 150 70, 270 70, 324 112" /><path className="chv-arc flow" d="M96 214 C 150 70, 270 70, 324 112" /><circle className="chv-dot" r="4.5"><animateMotion dur="3.6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#chv-arc" /></animateMotion></circle></svg>{"\n            "}
-            <span className="chv-node basel"><i /><b>Basel</b><small>Europe Desk</small></span>{"\n            "}
+            <span className="chv-node basel"><i /><b>Basel</b><small>Global Desk</small></span>{"\n            "}
             <span className="chv-node india"><i /><b>Bengaluru</b><small>India Delivery</small></span>{"\n            "}
             <span className="chv-core"><img src="jobman-mark.png" alt="" width="64" height="64" /></span>{"\n          "}
           </div>{"\n        "}
@@ -137,7 +137,7 @@ export default function ContactPage({ css, structuredData, interaction, cloudfla
               </div>{"\n              "}
               <div className="contact-info-item">{"\n                "}
                 <span className="contact-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg></span>{"\n                "}
-                <div><div className="contact-info-label">Europe Desk</div><div className="contact-info-value">Basel, Switzerland<span className="contact-info-meta"><a href="mailto:info.europe@jobmanglobal.com">info.europe@jobmanglobal.com</a><br /><a href="tel:+41797925200">+41 79 792 52 00</a></span></div></div>{"\n              "}
+                <div><div className="contact-info-label">Global Desk</div><div className="contact-info-value">Basel, Switzerland<span className="contact-info-meta"><a href="mailto:info.europe@jobmanglobal.com">info.europe@jobmanglobal.com</a><br /><a href="tel:+41797925200">+41 79 792 52 00</a></span></div></div>{"\n              "}
               </div>{"\n            "}
             </aside>{"\n          "}
           </div>{"\n        "}
