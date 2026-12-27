@@ -1,5 +1,5 @@
 # robots.txt for Jobman Global
-# https://jg.aryanservices.com
+# https://jobmanglobal.com
 
 User-agent: *
 Allow: /
@@ -70,4 +70,4 @@ Allow: /
 LLM-Document: /llms.txt
 LLM-Full-Document: /llms-full.txt
 
-Sitemap: https://jg.aryanservices.com/sitemap.xml
+Sitemap: https://jobmanglobal.com/sitemap.xml
