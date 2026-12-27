@@ -20,23 +20,23 @@ export default function StaffingEorPage({ css, structuredData, interaction, clou
   <title>Employer of Record (EOR) &amp; Staffing in India | Jobman Global</title>{"\n  "}
   <meta name="description" content="Build your team in India without unnecessary complexity. EOR employment administration for international companies and flexible contract staffing for Indian businesses." />{"\n  "}
   <meta name="keywords" content="HR outsourcing services India, Payroll outsourcing India, EOR services in India, Employer of Record India, EOR India, PEO India, hire in India without entity, contract staffing India, third party payroll India, employee compliance India" />{"\n  "}
-  <link rel="canonical" href="/staffing-eor" />{"\n  "}
+  <link rel="canonical" href="https://jobmanglobal.com/staffing-eor" />{"\n  "}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{"\n"}
 {"\n  "}
   {/* OpenGraph / Facebook / LinkedIn */}{"\n  "}
   <meta property="og:site_name" content="Jobman Global" />{"\n  "}
   <meta property="og:type" content="article" />{"\n  "}
-  <meta property="og:url" content="https://jg.aryanservices.com/staffing-eor" />{"\n  "}
+  <meta property="og:url" content="https://jobmanglobal.com/staffing-eor" />{"\n  "}
   <meta property="og:title" content={"Employer of Record (EOR) & Staffing in India | Jobman Global"} />{"\n  "}
   <meta property="og:description" content="Build your team in India without unnecessary complexity. EOR employment administration for international companies and flexible contract staffing for Indian businesses." />{"\n  "}
-  <meta property="og:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n  "}
+  <meta property="og:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n  "}
   <meta property="og:locale" content="en_US" />{"\n"}
 {"\n  "}
   {/* Twitter / X */}{"\n  "}
   <meta name="twitter:card" content="summary_large_image" />{"\n  "}
   <meta name="twitter:title" content={"Employer of Record (EOR) & Staffing in India | Jobman Global"} />{"\n  "}
   <meta name="twitter:description" content="Build your team in India without unnecessary complexity. EOR employment administration for international companies and flexible contract staffing for Indian businesses." />{"\n  "}
-  <meta name="twitter:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n"}
+  <meta name="twitter:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n"}
 {"\n  "}
   {/* Geographic & Pan-India Meta (GEO) */}{"\n  "}
   <meta name="geo.region" content="IN-KA" />{"\n  "}
@@ -364,7 +364,7 @@ export default function StaffingEorPage({ css, structuredData, interaction, clou
       </section>{"\n"}
 {"\n    "}
     </main>{"\n    "}
-    <SiteFooter indiaEmailHref="https://jg.aryanservices.com/cdn-cgi/l/email-protection#9af3f4fcf5daf0f5f8f7fbf4fdf6f5f8fbf6b4f9f5f7" indiaEmailCode="670e090108270d08050a0609000b0805060b4904080a" />{"\n"}
+    <SiteFooter indiaEmailHref="https://jobmanglobal.com/cdn-cgi/l/email-protection#9af3f4fcf5daf0f5f8f7fbf4fdf6f5f8fbf6b4f9f5f7" indiaEmailCode="670e090108270d08050a0609000b0805060b4904080a" />{"\n"}
 {"\n    "}
     <script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script dangerouslySetInnerHTML={{ __html: interaction }} />{"\n  "}
   <script dangerouslySetInnerHTML={{ __html: cloudflare }} /></body>{"\n"}

@@ -26,23 +26,23 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
   <title>Jobman Global | Your India Business Partner — From Market Entry to Everyday Operations</title>{"\n  "}
   <meta name="description" content="Jobman Global helps international companies enter, establish and operate in India via EOR and legal entity setup, and supports Indian businesses with talent, accounting, compliance and workplace operations." />{"\n  "}
   <meta name="keywords" content="Jobman Global, India business partner, India market entry, Employer of Record India, EOR India, PEO India, company incorporation India, GCC setup India, Pan-India staffing, Europe desk Basel" />{"\n  "}
-  <link rel="canonical" href="/" />{"\n  "}
+  <link rel="canonical" href="https://jobmanglobal.com/" />{"\n  "}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{"\n"}
 {"\n  "}
   {/* OpenGraph / Facebook / LinkedIn */}{"\n  "}
   <meta property="og:site_name" content="Jobman Global" />{"\n  "}
   <meta property="og:type" content="website" />{"\n  "}
-  <meta property="og:url" content="https://jg.aryanservices.com/" />{"\n  "}
+  <meta property="og:url" content="https://jobmanglobal.com/" />{"\n  "}
   <meta property="og:title" content="Jobman Global | Your India Business Partner — From Market Entry to Everyday Operations" />{"\n  "}
   <meta property="og:description" content="Jobman Global helps international companies enter, establish and operate in India via EOR and legal entity setup, and supports Indian businesses with talent, accounting, compliance and workplace operations." />{"\n  "}
-  <meta property="og:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n  "}
+  <meta property="og:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n  "}
   <meta property="og:locale" content="en_US" />{"\n"}
 {"\n  "}
   {/* Twitter / X */}{"\n  "}
   <meta name="twitter:card" content="summary_large_image" />{"\n  "}
   <meta name="twitter:title" content="Jobman Global | Your India Business Partner — From Market Entry to Everyday Operations" />{"\n  "}
   <meta name="twitter:description" content="Jobman Global helps international companies enter, establish and operate in India via EOR and legal entity setup, and supports Indian businesses with talent, accounting, compliance and workplace operations." />{"\n  "}
-  <meta name="twitter:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n"}
+  <meta name="twitter:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n"}
 {"\n  "}
   {/* Geographic & Pan-India Meta (GEO) */}{"\n  "}
   <meta name="geo.region" content="IN-KA" />{"\n  "}
@@ -514,7 +514,7 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
 {"\n      "}
 {"\n    "}
     </main>{"\n    "}
-    <SiteFooter indiaEmailHref="https://jg.aryanservices.com/cdn-cgi/l/email-protection#a3cacdc5cce3c9ccc1cec2cdc4cfccc1c2cf8dc0ccce" indiaEmailCode="157c7b737a557f7a7778747b72797a7774793b767a78" />{"\n"}
+    <SiteFooter indiaEmailHref="https://jobmanglobal.com/cdn-cgi/l/email-protection#a3cacdc5cce3c9ccc1cec2cdc4cfccc1c2cf8dc0ccce" indiaEmailCode="157c7b737a557f7a7778747b72797a7774793b767a78" />{"\n"}
 {"\n    "}
     <script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script dangerouslySetInnerHTML={{ __html: interaction }} />{"\n  "}
   <script dangerouslySetInnerHTML={{ __html: cloudflare }} /></body>{"\n"}

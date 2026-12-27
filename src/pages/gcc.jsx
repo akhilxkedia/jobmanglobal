@@ -8,23 +8,23 @@ export default function GccPage({ css, structuredData, interaction, cloudflare }
   <title>Global Capability Centre (GCC) Solutions in India | Jobman Global</title>{"\n  "}
   <meta name="description" content="Build a dedicated India capability that can grow with you. Micro-GCC, offshore delivery centers, BOT, and captive centers across Tier-1, Tier-2, and Tier-3 cities." />{"\n  "}
   <meta name="keywords" content="BOT model India, Global Capability Centre India, Build Operate Transfer India, India GCC setup services, GCC setup India, Global Capability Center India, offshore development center India, Build Operate Transfer BOT India, captive center India, tier 2 cities GCC" />{"\n  "}
-  <link rel="canonical" href="/gcc" />{"\n  "}
+  <link rel="canonical" href="https://jobmanglobal.com/gcc" />{"\n  "}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{"\n"}
 {"\n  "}
   {/* OpenGraph / Facebook / LinkedIn */}{"\n  "}
   <meta property="og:site_name" content="Jobman Global" />{"\n  "}
   <meta property="og:type" content="article" />{"\n  "}
-  <meta property="og:url" content="https://jg.aryanservices.com/gcc" />{"\n  "}
+  <meta property="og:url" content="https://jobmanglobal.com/gcc" />{"\n  "}
   <meta property="og:title" content="Global Capability Centre (GCC) Solutions in India | Jobman Global" />{"\n  "}
   <meta property="og:description" content="Build a dedicated India capability that can grow with you. Micro-GCC, offshore delivery centers, BOT, and captive centers across Tier-1, Tier-2, and Tier-3 cities." />{"\n  "}
-  <meta property="og:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n  "}
+  <meta property="og:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n  "}
   <meta property="og:locale" content="en_US" />{"\n"}
 {"\n  "}
   {/* Twitter / X */}{"\n  "}
   <meta name="twitter:card" content="summary_large_image" />{"\n  "}
   <meta name="twitter:title" content="Global Capability Centre (GCC) Solutions in India | Jobman Global" />{"\n  "}
   <meta name="twitter:description" content="Build a dedicated India capability that can grow with you. Micro-GCC, offshore delivery centers, BOT, and captive centers across Tier-1, Tier-2, and Tier-3 cities." />{"\n  "}
-  <meta name="twitter:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n"}
+  <meta name="twitter:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n"}
 {"\n  "}
   {/* Geographic & Pan-India Meta (GEO) */}{"\n  "}
   <meta name="geo.region" content="IN-KA" />{"\n  "}
@@ -252,7 +252,7 @@ export default function GccPage({ css, structuredData, interaction, cloudflare }
       </section>{"\n"}
 {"\n    "}
     </main>{"\n    "}
-    <SiteFooter indiaEmailHref="https://jg.aryanservices.com/cdn-cgi/l/email-protection#0a63646c654a606568676b646d6665686b6624696567" indiaEmailCode="c9a0a7afa689a3a6aba4a8a7aea5a6aba8a5e7aaa6a4" />{"\n"}
+    <SiteFooter indiaEmailHref="https://jobmanglobal.com/cdn-cgi/l/email-protection#0a63646c654a606568676b646d6665686b6624696567" indiaEmailCode="c9a0a7afa689a3a6aba4a8a7aea5a6aba8a5e7aaa6a4" />{"\n"}
 {"\n    "}
     <script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script dangerouslySetInnerHTML={{ __html: interaction }} />{"\n  "}
   <script dangerouslySetInnerHTML={{ __html: cloudflare }} /></body>{"\n"}

@@ -16,23 +16,23 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
   <title>About Us | Jobman Global — Your India Business Partner</title>{"\n  "}
   <meta name="description" content="Built to make business in India simpler. Learn about Jobman Global’s integrated, India-led service model, leadership, and advisory network." />{"\n  "}
   <meta name="keywords" content="About Jobman Global, Akhil Kedia, Stephan Buchli, India business advisory, Jobman leadership, corporate governance India" />{"\n  "}
-  <link rel="canonical" href="/company" />{"\n  "}
+  <link rel="canonical" href="https://jobmanglobal.com/company" />{"\n  "}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{"\n"}
 {"\n  "}
   {/* OpenGraph / Facebook / LinkedIn */}{"\n  "}
   <meta property="og:site_name" content="Jobman Global" />{"\n  "}
   <meta property="og:type" content="article" />{"\n  "}
-  <meta property="og:url" content="https://jg.aryanservices.com/company" />{"\n  "}
+  <meta property="og:url" content="https://jobmanglobal.com/company" />{"\n  "}
   <meta property="og:title" content="About Us | Jobman Global — Your India Business Partner" />{"\n  "}
   <meta property="og:description" content="Built to make business in India simpler. Learn about Jobman Global’s integrated, India-led service model, leadership, and advisory network." />{"\n  "}
-  <meta property="og:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n  "}
+  <meta property="og:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n  "}
   <meta property="og:locale" content="en_US" />{"\n"}
 {"\n  "}
   {/* Twitter / X */}{"\n  "}
   <meta name="twitter:card" content="summary_large_image" />{"\n  "}
   <meta name="twitter:title" content="About Us | Jobman Global — Your India Business Partner" />{"\n  "}
   <meta name="twitter:description" content="Built to make business in India simpler. Learn about Jobman Global’s integrated, India-led service model, leadership, and advisory network." />{"\n  "}
-  <meta name="twitter:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n"}
+  <meta name="twitter:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n"}
 {"\n  "}
   {/* Geographic & Pan-India Meta (GEO) */}{"\n  "}
   <meta name="geo.region" content="IN-KA" />{"\n  "}
@@ -316,7 +316,7 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
       </section>{"\n"}
 {"\n    "}
     </main>{"\n    "}
-    <SiteFooter indiaEmailHref="https://jg.aryanservices.com/cdn-cgi/l/email-protection#82ebece4edc2e8ede0efe3ece5eeede0e3eeace1edef" indiaEmailCode="9ef7f0f8f1def4f1fcf3fff0f9f2f1fcfff2b0fdf1f3" disclaimer={disclaimer} />{"\n"}
+    <SiteFooter indiaEmailHref="https://jobmanglobal.com/cdn-cgi/l/email-protection#82ebece4edc2e8ede0efe3ece5eeede0e3eeace1edef" indiaEmailCode="9ef7f0f8f1def4f1fcf3fff0f9f2f1fcfff2b0fdf1f3" disclaimer={disclaimer} />{"\n"}
 {"\n    "}
     <script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script dangerouslySetInnerHTML={{ __html: interaction }} />{"\n  "}
   <script dangerouslySetInnerHTML={{ __html: cloudflare }} /></body>{"\n"}

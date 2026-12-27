@@ -4,7 +4,7 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://jg.aryanservices.com/#organization",
+      "@id": "https://jobmanglobal.com/#organization",
       "name": "Jobman Global",
       "legalName": "JBMN ASSOCIATES PRIVATE LIMITED",
       "taxID": "U78100KA2024PTC188225",
@@ -13,9 +13,9 @@
         "Jobman",
         "Jobman Global Business Services"
       ],
-      "url": "https://jg.aryanservices.com/",
-      "logo": "https://jg.aryanservices.com/logo%20with%20tagline.png",
-      "image": "https://jg.aryanservices.com/logo%20with%20tagline.png",
+      "url": "https://jobmanglobal.com/",
+      "logo": "https://jobmanglobal.com/logo%20with%20tagline.png",
+      "image": "https://jobmanglobal.com/logo%20with%20tagline.png",
       "description": "Your India Business Partner. Jobman Global helps international businesses enter, establish and operate in India via EOR and legal entity setup, and supports domestic Indian companies with talent, payroll, finance and compliance.",
       "foundingDate": "2022",
       "knowsAbout": [
@@ -158,21 +158,21 @@
     },
     {
       "@type": "WebSite",
-      "@id": "https://jg.aryanservices.com/#website",
-      "url": "https://jg.aryanservices.com/",
+      "@id": "https://jobmanglobal.com/#website",
+      "url": "https://jobmanglobal.com/",
       "name": "Jobman Global",
       "legalName": "JBMN ASSOCIATES PRIVATE LIMITED",
       "taxID": "U78100KA2024PTC188225",
       "identifier": "U78100KA2024PTC188225",
       "publisher": {
-        "@id": "https://jg.aryanservices.com/#organization"
+        "@id": "https://jobmanglobal.com/#organization"
       }
     },
     {
       "@type": "Service",
       "name": "Talent Solutions, Executive Search & RPO",
       "provider": {
-        "@id": "https://jg.aryanservices.com/#organization"
+        "@id": "https://jobmanglobal.com/#organization"
       },
       "serviceType": "Talent Solutions, Executive Search & RPO",
       "description": "Permanent placement, leadership search, recruitment process outsourcing (RPO), and custom talent drives across technology, finance, operations, and leadership.",

@@ -8,23 +8,23 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
   <title>Resources &amp; FAQs | Jobman Global — India Business Guidance</title>{"\n  "}
   <meta name="description" content="India business playbook, EOR vs subsidiary decision guides, real-world execution scenarios, plain-English regulatory glossary, and curated benchmark research from NASSCOM, EY, Invest India, and Deloitte." />{"\n  "}
   <meta name="keywords" content="India business FAQ, EOR vs entity India, hire in India FAQ, India company setup guide, business in India knowledge hub" />{"\n  "}
-  <link rel="canonical" href="/resources" />{"\n  "}
+  <link rel="canonical" href="https://jobmanglobal.com/resources" />{"\n  "}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{"\n"}
 {"\n  "}
   {/* OpenGraph / Facebook / LinkedIn */}{"\n  "}
   <meta property="og:site_name" content="Jobman Global" />{"\n  "}
   <meta property="og:type" content="article" />{"\n  "}
-  <meta property="og:url" content="https://jg.aryanservices.com/resources" />{"\n  "}
+  <meta property="og:url" content="https://jobmanglobal.com/resources" />{"\n  "}
   <meta property="og:title" content={"Resources & FAQs | Jobman Global — India Business Guidance"} />{"\n  "}
   <meta property="og:description" content="Practical guidance on entering and operating in India. Answers to critical questions on EOR vs Legal Entity, statutory compliance, and operational setup." />{"\n  "}
-  <meta property="og:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n  "}
+  <meta property="og:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n  "}
   <meta property="og:locale" content="en_US" />{"\n"}
 {"\n  "}
   {/* Twitter / X */}{"\n  "}
   <meta name="twitter:card" content="summary_large_image" />{"\n  "}
   <meta name="twitter:title" content={"Resources & FAQs | Jobman Global — India Business Guidance"} />{"\n  "}
   <meta name="twitter:description" content="Practical guidance on entering and operating in India. Answers to critical questions on EOR vs Legal Entity, statutory compliance, and operational setup." />{"\n  "}
-  <meta name="twitter:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n"}
+  <meta name="twitter:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n"}
 {"\n  "}
   {/* Geographic & Pan-India Meta (GEO) */}{"\n  "}
   <meta name="geo.region" content="IN-KA" />{"\n  "}
@@ -780,7 +780,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
       </section>{"\n"}
 {"\n    "}
     </main>{"\n    "}
-    <SiteFooter indiaEmailHref="https://jg.aryanservices.com/cdn-cgi/l/email-protection#7910171f163913161b1418171e15161b1815571a1614" indiaEmailCode="eb82858d84ab818489868a858c8784898a87c5888486" />{"\n"}
+    <SiteFooter indiaEmailHref="https://jobmanglobal.com/cdn-cgi/l/email-protection#7910171f163913161b1418171e15161b1815571a1614" indiaEmailCode="eb82858d84ab818489868a858c8784898a87c5888486" />{"\n"}
 {"\n    "}
     <script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script dangerouslySetInnerHTML={{ __html: interaction }} />{"\n  "}
   <script dangerouslySetInnerHTML={{ __html: cloudflare }} /></body>{"\n"}

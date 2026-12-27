@@ -8,23 +8,23 @@ export default function FinanceAccountingPage({ css, structuredData, interaction
   <title>Finance &amp; Accounting Services in India | Jobman Global</title>{"\n  "}
   <meta name="description" content="Know your numbers. Run your business with confidence. Bookkeeping, MIS reporting, GST/TDS statutory coordination, payroll accounting, and audit preparation." />{"\n  "}
   <meta name="keywords" content="GST compliance India, Payroll outsourcing India, Accounting services India, bookkeeping India, GST filing India, TDS compliance, payroll accounting, outsourced CFO India, audit preparation India" />{"\n  "}
-  <link rel="canonical" href="/finance-accounting" />{"\n  "}
+  <link rel="canonical" href="https://jobmanglobal.com/finance-accounting" />{"\n  "}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{"\n"}
 {"\n  "}
   {/* OpenGraph / Facebook / LinkedIn */}{"\n  "}
   <meta property="og:site_name" content="Jobman Global" />{"\n  "}
   <meta property="og:type" content="article" />{"\n  "}
-  <meta property="og:url" content="https://jg.aryanservices.com/finance-accounting" />{"\n  "}
+  <meta property="og:url" content="https://jobmanglobal.com/finance-accounting" />{"\n  "}
   <meta property="og:title" content={"Finance & Accounting Services in India | Jobman Global"} />{"\n  "}
   <meta property="og:description" content="Know your numbers. Run your business with confidence. Bookkeeping, MIS reporting, GST/TDS statutory coordination, payroll accounting, and audit preparation." />{"\n  "}
-  <meta property="og:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n  "}
+  <meta property="og:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n  "}
   <meta property="og:locale" content="en_US" />{"\n"}
 {"\n  "}
   {/* Twitter / X */}{"\n  "}
   <meta name="twitter:card" content="summary_large_image" />{"\n  "}
   <meta name="twitter:title" content={"Finance & Accounting Services in India | Jobman Global"} />{"\n  "}
   <meta name="twitter:description" content="Know your numbers. Run your business with confidence. Bookkeeping, MIS reporting, GST/TDS statutory coordination, payroll accounting, and audit preparation." />{"\n  "}
-  <meta name="twitter:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n"}
+  <meta name="twitter:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n"}
 {"\n  "}
   {/* Geographic & Pan-India Meta (GEO) */}{"\n  "}
   <meta name="geo.region" content="IN-KA" />{"\n  "}
@@ -165,7 +165,7 @@ export default function FinanceAccountingPage({ css, structuredData, interaction
       </section>{"\n"}
 {"\n    "}
     </main>{"\n    "}
-    <SiteFooter indiaEmailHref="https://jg.aryanservices.com/cdn-cgi/l/email-protection#244d4a424b644e4b4649454a43484b4645480a474b49" indiaEmailCode="c0a9aea6af80aaafa2ada1aea7acafa2a1aceea3afad" />{"\n"}
+    <SiteFooter indiaEmailHref="https://jobmanglobal.com/cdn-cgi/l/email-protection#244d4a424b644e4b4649454a43484b4645480a474b49" indiaEmailCode="c0a9aea6af80aaafa2ada1aea7acafa2a1aceea3afad" />{"\n"}
 {"\n    "}
     <script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script dangerouslySetInnerHTML={{ __html: interaction }} />{"\n  "}
   <script dangerouslySetInnerHTML={{ __html: cloudflare }} /></body>{"\n"}

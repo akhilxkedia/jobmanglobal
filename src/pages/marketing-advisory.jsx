@@ -8,23 +8,23 @@ export default function MarketingAdvisoryPage({ css, structuredData, interaction
   <title>Market Entry &amp; Advisory in India | Jobman Global</title>{"\n  "}
   <meta name="description" content="Your India presence, built on the right foundation. Entity structure assessment, incorporation, GST, FEMA/RBI reporting, and compliance governance." />{"\n  "}
   <meta name="keywords" content="foreign subsidiary registration India, India business setup, Company registration in India for foreign companies, India market entry consulting, India market entry advisory, set up company in India, Indian subsidiary incorporation, FEMA compliance, RBI reporting India, POSH compliance, ROC filings" />{"\n  "}
-  <link rel="canonical" href="/marketing-advisory" />{"\n  "}
+  <link rel="canonical" href="https://jobmanglobal.com/marketing-advisory" />{"\n  "}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{"\n"}
 {"\n  "}
   {/* OpenGraph / Facebook / LinkedIn */}{"\n  "}
   <meta property="og:site_name" content="Jobman Global" />{"\n  "}
   <meta property="og:type" content="article" />{"\n  "}
-  <meta property="og:url" content="https://jg.aryanservices.com/marketing-advisory" />{"\n  "}
+  <meta property="og:url" content="https://jobmanglobal.com/marketing-advisory" />{"\n  "}
   <meta property="og:title" content={"Market Entry & Advisory in India | Jobman Global"} />{"\n  "}
   <meta property="og:description" content="Your India presence, built on the right foundation. Entity structure assessment, incorporation, GST, FEMA/RBI reporting, and compliance governance." />{"\n  "}
-  <meta property="og:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n  "}
+  <meta property="og:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n  "}
   <meta property="og:locale" content="en_US" />{"\n"}
 {"\n  "}
   {/* Twitter / X */}{"\n  "}
   <meta name="twitter:card" content="summary_large_image" />{"\n  "}
   <meta name="twitter:title" content={"Market Entry & Advisory in India | Jobman Global"} />{"\n  "}
   <meta name="twitter:description" content="Your India presence, built on the right foundation. Entity structure assessment, incorporation, GST, FEMA/RBI reporting, and compliance governance." />{"\n  "}
-  <meta name="twitter:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n"}
+  <meta name="twitter:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n"}
 {"\n  "}
   {/* Geographic & Pan-India Meta (GEO) */}{"\n  "}
   <meta name="geo.region" content="IN-KA" />{"\n  "}
@@ -264,7 +264,7 @@ export default function MarketingAdvisoryPage({ css, structuredData, interaction
       </section>{"\n"}
 {"\n    "}
     </main>{"\n    "}
-    <SiteFooter indiaEmailHref="https://jg.aryanservices.com/cdn-cgi/l/email-protection#a0c9cec6cfe0cacfc2cdc1cec7cccfc2c1cc8ec3cfcd" indiaEmailCode="9bf2f5fdf4dbf1f4f9f6faf5fcf7f4f9faf7b5f8f4f6" />{"\n"}
+    <SiteFooter indiaEmailHref="https://jobmanglobal.com/cdn-cgi/l/email-protection#a0c9cec6cfe0cacfc2cdc1cec7cccfc2c1cc8ec3cfcd" indiaEmailCode="9bf2f5fdf4dbf1f4f9f6faf5fcf7f4f9faf7b5f8f4f6" />{"\n"}
 {"\n    "}
     <script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script dangerouslySetInnerHTML={{ __html: interaction }} />{"\n  "}
   <script dangerouslySetInnerHTML={{ __html: cloudflare }} /></body>{"\n"}
