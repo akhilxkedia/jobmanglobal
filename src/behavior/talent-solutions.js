@@ -99,7 +99,7 @@ const REVEAL = [
   ".section-heading > *",
   ".hero-copy", ".hero-actions", ".ecosystem-orbit",
   ".pain-stack span", ".jobman-way",
-  ".service-grid article", ".market-entry-card", ".market-entry-checks li", ".market-entry-actions", ".staffing-stats", ".staffing-card", ".eor-diagram", ".eor-step", ".staffing-table-shell", ".staffing-fit-panel", ".finance-card", ".finance-value-grid article", ".talent-stats", ".talent-check-list li", ".talent-card", ".talent-process-diagram", ".accordion-grid details",
+  ".service-grid article", ".market-entry-card", ".market-entry-checks li", ".market-entry-actions", ".staffing-stats", ".staffing-card", ".eor-diagram", ".eor-step", ".staffing-table-shell", ".staffing-fit-panel", ".finance-card", ".finance-value-grid article", ".talent-stats", ".talent-check-list li", ".talent-why-list li", ".talent-card", ".talent-process-diagram", ".accordion-grid details",
   ".activity-matrix", ".ecosystem-map",
   ".engagement-grid article", ".company-grid article",
   ".why-grid span", ".timeline li",

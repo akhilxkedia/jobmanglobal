@@ -7,24 +7,24 @@ export default function GlobalIndiaPage({ css, structuredData, interaction, clou
   <head>{"\n  "}
   <title>Global Desk | Jobman Global — International Access &amp; Operating Bridge for India Operations</title>{"\n  "}
   <meta name="description" content="Global Desk connecting Europe, North America, Middle East, and APAC to dedicated India operations. Strategic Swiss and Bengaluru presence ensuring seamless time-zone overlap, statutory compliance, and 15-hour delivery." />{"\n  "}
-  <meta name="keywords" content="Europe Desk Basel, Europe India business desk, India business setup for European companies, Europe India business, Switzerland India business desk, Stephan Buchli, Swiss companies entering India, European companies India entry, Basel point of contact" />{"\n  "}
-  <link rel="canonical" href="global-india.html" />{"\n  "}
+  <meta name="keywords" content="Global Desk Basel, Europe India business desk, India business setup for European companies, Europe India business, Switzerland India business desk, Stephan Buchli, Swiss companies entering India, European companies India entry, Basel point of contact" />{"\n  "}
+  <link rel="canonical" href="https://jobmanglobal.com/global-india" />{"\n  "}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{"\n"}
 {"\n  "}
   {/* OpenGraph / Facebook / LinkedIn */}{"\n  "}
   <meta property="og:site_name" content="Jobman Global" />{"\n  "}
   <meta property="og:type" content="article" />{"\n  "}
-  <meta property="og:url" content="https://jg.aryanservices.com/global-india.html" />{"\n  "}
+  <meta property="og:url" content="https://jobmanglobal.com/global-india" />{"\n  "}
   <meta property="og:title" content={"Global Desk | Jobman Global — International Access & Operating Bridge for India Operations"} />{"\n  "}
   <meta property="og:description" content="Global Desk connecting Europe, North America, Middle East, and APAC to dedicated India operations. Strategic Swiss and Bengaluru presence ensuring seamless time-zone overlap, statutory compliance, and 15-hour delivery." />{"\n  "}
-  <meta property="og:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n  "}
+  <meta property="og:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n  "}
   <meta property="og:locale" content="en_US" />{"\n"}
 {"\n  "}
   {/* Twitter / X */}{"\n  "}
   <meta name="twitter:card" content="summary_large_image" />{"\n  "}
   <meta name="twitter:title" content={"Global Desk | Jobman Global — International Access & Operating Bridge for India Operations"} />{"\n  "}
   <meta name="twitter:description" content="Global Desk connecting Europe, North America, Middle East, and APAC to dedicated India operations. Strategic Swiss and Bengaluru presence ensuring seamless time-zone overlap, statutory compliance, and 15-hour delivery." />{"\n  "}
-  <meta name="twitter:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n"}
+  <meta name="twitter:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n"}
 {"\n  "}
   {/* Geographic & Pan-India Meta (GEO) */}{"\n  "}
   <meta name="geo.region" content="IN-KA" />{"\n  "}
@@ -87,11 +87,11 @@ export default function GlobalIndiaPage({ css, structuredData, interaction, clou
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261209.css" />{"\n  "}
   {"\n  "}
-  <script defer src="jg-assist.js%3Fv=20261209.1"></script>{"\n"}
+  <script defer src="jg-assist.js%3Fv=20261227.1"></script>{"\n"}
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
-    <a className="skip-link" href="global-india.html#top">Skip to content</a>{"\n"}
+    <a className="skip-link" href="#top">Skip to content</a>{"\n"}
 {"\n    "}
     <SiteHeader />{"\n"}
 {"\n    "}
@@ -197,7 +197,7 @@ export default function GlobalIndiaPage({ css, structuredData, interaction, clou
           <div className="dual-hub-grid">{"\n            "}
             <article className="dual-hub-card spot">{"\n              "}
               <span className="dual-hub-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg></span>{"\n              "}
-              <h3>Basel Europe Desk</h3>{"\n              "}
+              <h3>Basel Global Desk</h3>{"\n              "}
               <p className="dual-hub-sub">Switzerland (CET / GMT Aligned)</p>{"\n              "}
               <p>Direct stakeholder alignment, European time-zone accessibility, initial scoping, and transparent governance reporting for DACH, EU, and UK leadership.</p>{"\n            "}
             </article>{"\n            "}
@@ -267,13 +267,13 @@ export default function GlobalIndiaPage({ css, structuredData, interaction, clou
           <h2 data-split="">Test one role for a quarter.</h2>{"\n          "}
           <div className="cxo-cta">
             <p>Position cross-border structuring (FEMA, transfer pricing, IP protection) as a bespoke briefing.</p>
-            <a className="cxo-cta-btn" href="contact.html#contact"><span>Schedule a Cross-Border Entry Briefing (Zurich/CET, EST, SGT, or IST)</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
+            <a className="cxo-cta-btn" href="/contact"><span>Schedule a Cross-Border Entry Briefing (Zurich/CET, EST, SGT, or IST)</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n    "}
     </main>{"\n    "}
 {"\n    "}
-    <SiteFooter indiaEmailHref="https://jg.aryanservices.com/cdn-cgi/l/email-protection#30595e565f705a5f525d515e575c5f52515c1e535f5d" indiaEmailCode="40292e262f002a2f222d212e272c2f22212c6e232f2d" />{"\n"}
+    <SiteFooter indiaEmailHref="https://jobmanglobal.com/cdn-cgi/l/email-protection#30595e565f705a5f525d515e575c5f52515c1e535f5d" indiaEmailCode="40292e262f002a2f222d212e272c2f22212c6e232f2d" />{"\n"}
 {"\n    "}
     <script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script dangerouslySetInnerHTML={{ __html: interaction }} />{"\n  "}
   <script dangerouslySetInnerHTML={{ __html: cloudflare }} /></body>{"\n"}

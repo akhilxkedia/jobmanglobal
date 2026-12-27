@@ -26,23 +26,23 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
   <title>Jobman Global | Your India Business Partner — From Market Entry to Everyday Operations</title>{"\n  "}
   <meta name="description" content="Jobman Global helps international companies enter, establish and operate in India via EOR and legal entity setup, and supports Indian businesses with talent, accounting, compliance and workplace operations." />{"\n  "}
   <meta name="keywords" content="Jobman Global, India business partner, India market entry, Employer of Record India, EOR India, PEO India, company incorporation India, GCC setup India, Pan-India staffing, Europe desk Basel" />{"\n  "}
-  <link rel="canonical" href="index.html" />{"\n  "}
+  <link rel="canonical" href="https://jobmanglobal.com/" />{"\n  "}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{"\n"}
 {"\n  "}
   {/* OpenGraph / Facebook / LinkedIn */}{"\n  "}
   <meta property="og:site_name" content="Jobman Global" />{"\n  "}
   <meta property="og:type" content="website" />{"\n  "}
-  <meta property="og:url" content="https://jg.aryanservices.com/" />{"\n  "}
+  <meta property="og:url" content="https://jobmanglobal.com/" />{"\n  "}
   <meta property="og:title" content="Jobman Global | Your India Business Partner — From Market Entry to Everyday Operations" />{"\n  "}
   <meta property="og:description" content="Jobman Global helps international companies enter, establish and operate in India via EOR and legal entity setup, and supports Indian businesses with talent, accounting, compliance and workplace operations." />{"\n  "}
-  <meta property="og:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n  "}
+  <meta property="og:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n  "}
   <meta property="og:locale" content="en_US" />{"\n"}
 {"\n  "}
   {/* Twitter / X */}{"\n  "}
   <meta name="twitter:card" content="summary_large_image" />{"\n  "}
   <meta name="twitter:title" content="Jobman Global | Your India Business Partner — From Market Entry to Everyday Operations" />{"\n  "}
   <meta name="twitter:description" content="Jobman Global helps international companies enter, establish and operate in India via EOR and legal entity setup, and supports Indian businesses with talent, accounting, compliance and workplace operations." />{"\n  "}
-  <meta name="twitter:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n"}
+  <meta name="twitter:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n"}
 {"\n  "}
   {/* Geographic & Pan-India Meta (GEO) */}{"\n  "}
   <meta name="geo.region" content="IN-KA" />{"\n  "}
@@ -105,11 +105,11 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261209.css" />{"\n  "}
   {"\n  "}
-  <script defer src="jg-assist.js%3Fv=20261209.1"></script>{"\n"}
+  <script defer src="jg-assist.js%3Fv=20261227.1"></script>{"\n"}
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
-    <a className="skip-link" href="index.html#top">Skip to content</a>{"\n"}
+    <a className="skip-link" href="#top">Skip to content</a>{"\n"}
 {"\n    "}
     <SiteHeader />{"\n"}
 {"\n    "}
@@ -122,7 +122,7 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
             <h1 data-split="">One Partner to Enter, Operate and Grow in India</h1>{"\n            "}
             <p className="hero-copy">Jobman Global helps international companies establish and manage operations in India, while supporting Indian startups and established businesses with integrated people, finance, compliance and workplace solutions.</p>{"\n            "}
             <div className="hero-actions">
-              <a className="cta-btn" href="contact.html#contact"><span>Book a 15-Min Scoping Call</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
+              <a className="cta-btn" href="/contact"><span>Book a 15-Min Scoping Call</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
               <a className="cta-link" href="#services"><span>Explore our services</span>{" "}<span aria-hidden="true">→</span></a>
             </div>
           </div>{"\n          "}
@@ -160,16 +160,16 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
               <circle className="node" cx="510" cy="260" r="54" />{"\n              "}
               <image className="node-mark" href="jobman-mark.png" x="474" y="224" width="72" height="72" />{"\n            "}
             </svg>{"\n            "}
-            <a className="lbl l p1" href="talent-solutions.html#talent-solutions-overview" style={{ "--k": "0" }} title={"Explore Specialist & Executive Recruitment"}>Talent Solutions</a>{"\n            "}
-            <a className="lbl l p2" href="staffing-eor.html#staffing-eor-overview" style={{ "--k": "1" }} title={"Explore HR Policies & Employment Models"}>HR Policies &amp; Manuals</a>{"\n            "}
-            <a className="lbl l p3" href="finance-accounting.html#finance-accounting-overview" style={{ "--k": "2" }} title={"Explore Payroll & Statutory Compliance"}>Payroll &amp; Statutory</a>{"\n            "}
-            <a className="lbl l p4" href="marketing-advisory.html#market-entry-advisory" style={{ "--k": "3" }} title={"Explore Entity Incorporation & Registrations"}>Incorporation &amp; registration</a>{"\n            "}
-            <a className="lbl l p5" href="finance-accounting.html#finance-accounting-overview" style={{ "--k": "4" }} title={"Explore Accounting & Financial Governance"}>Accounting &amp; Finance</a>{"\n            "}
-            <a className="lbl r p1" href="marketing-advisory.html#market-entry-advisory" style={{ "--k": "5" }} title={"Explore Corporate & Labour Legal Advisory"}>Legal</a>{"\n            "}
-            <a className="lbl r p2" href="workplace-solutions.html#workplace-solutions-overview" style={{ "--k": "6" }} title={"Explore Managed Workplace & IT Infrastructure"}>Workspace &amp; IT</a>{"\n            "}
-            <a className="lbl r p3" href="workplace-solutions.html#workplace-solutions-overview" style={{ "--k": "7" }} title={"Explore Expatriate Visas & Relocation Support"}>Expat Support</a>{"\n            "}
-            <a className="lbl r p4" href="workplace-solutions.html#workplace-solutions-overview" style={{ "--k": "8" }} title="Explore Comprehensive Corporate Insurance">Insurance</a>{"\n            "}
-            <a className="lbl r p5" href="marketing-advisory.html#market-entry-advisory" style={{ "--k": "9" }} title="Explore Strategic India Market Advisory">Advisory</a>{"\n          "}
+            <a className="lbl l p1" href="/talent-solutions" style={{ "--k": "0" }} title={"Explore Specialist & Executive Recruitment"}>Talent Solutions</a>{"\n            "}
+            <a className="lbl l p2" href="/staffing-eor" style={{ "--k": "1" }} title={"Explore HR Policies & Employment Models"}>HR Policies &amp; Manuals</a>{"\n            "}
+            <a className="lbl l p3" href="/finance-accounting" style={{ "--k": "2" }} title={"Explore Payroll & Statutory Compliance"}>Payroll &amp; Statutory</a>{"\n            "}
+            <a className="lbl l p4" href="/marketing-advisory" style={{ "--k": "3" }} title={"Explore Entity Incorporation & Registrations"}>Incorporation &amp; registration</a>{"\n            "}
+            <a className="lbl l p5" href="/finance-accounting" style={{ "--k": "4" }} title={"Explore Accounting & Financial Governance"}>Accounting &amp; Finance</a>{"\n            "}
+            <a className="lbl r p1" href="/marketing-advisory" style={{ "--k": "5" }} title={"Explore Corporate & Labour Legal Advisory"}>Legal</a>{"\n            "}
+            <a className="lbl r p2" href="/workplace-solutions" style={{ "--k": "6" }} title={"Explore Managed Workplace & IT Infrastructure"}>Workspace &amp; IT</a>{"\n            "}
+            <a className="lbl r p3" href="/workplace-solutions" style={{ "--k": "7" }} title={"Explore Expatriate Visas & Relocation Support"}>Expat Support</a>{"\n            "}
+            <a className="lbl r p4" href="/workplace-solutions" style={{ "--k": "8" }} title="Explore Comprehensive Corporate Insurance">Insurance</a>{"\n            "}
+            <a className="lbl r p5" href="/marketing-advisory" style={{ "--k": "9" }} title="Explore Strategic India Market Advisory">Advisory</a>{"\n          "}
           </div>{"\n        "}
         </div>{"\n        "}
         <p className="hero-footnote">{"\n          "}
@@ -221,12 +221,12 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
             <article className="spot">
               <h3>Foreign Companies Entering or Scaling in India</h3>
               <p>Choose the right route into India: make your first hires through an Employer of Record (EOR), establish an Indian entity, or build a Global Capability Centre (GCC). Jobman Global helps you put that model into action, with support on foreign investment and FEMA compliance, transfer pricing, and cross-border tax and reporting requirements, as applicable to your setup.</p>
-              <a className="journey-link" href="resources.html#entry-modes">Explore Entry Route →</a>
+              <a className="journey-link" href="/resources#entry-modes">Explore Entry Route →</a>
             </article>
             <article className="spot">
               <h3>Indian Startups &amp; Enterprises</h3>
               <p>Put the right support in place as your business grows. Setting up HR and payroll for the first time, expanding your workforce across states, or bringing finance and compliance under one provider? Jobman Global can take on a single function or coordinate several, so your team spends less time managing vendors and more time running the business.</p>
-              <a className="journey-link" href="resources.html#jobman-ecosystem">Check the ecosystem →</a>
+              <a className="journey-link" href="/resources#jobman-ecosystem">Check the ecosystem →</a>
             </article>
           </div>{"\n          "}
         </div>{"\n      "}
@@ -250,7 +250,7 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
               </span>{"\n              "}
               <h3>Market Entry &amp; Advisory</h3>{"\n              "}
               <p>Choose the right structure for your India business and know what needs to be in place before you start operating.</p>{"\n              "}
-              <small><a href="marketing-advisory.html#market-entry-advisory">Explore India Setup →</a></small>{"\n            "}
+              <small><a href="/marketing-advisory">Explore India Setup →</a></small>{"\n            "}
             </article>{"\n            "}
             <article id="eor-staffing" className="spot spot-dark">{"\n              "}
               <span className="service-icon" aria-hidden="true">{"\n                "}
@@ -260,7 +260,7 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
               </span>{"\n              "}
               <h3>EOR &amp; Staffing</h3>{"\n              "}
               <p>Employ talent in India without establishing an entity or add flexible workforce capacity.</p>{"\n              "}
-              <small><a href="staffing-eor.html#staffing-eor-overview">Explore Deployment Models →</a></small>{"\n            "}
+              <small><a href="/staffing-eor">Explore Deployment Models →</a></small>{"\n            "}
             </article>{"\n            "}
             <article id="talent-solutions" className="spot spot-dark">{"\n              "}
               <span className="service-icon" aria-hidden="true">{"\n                "}
@@ -270,7 +270,7 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
               </span>{"\n              "}
               <h3>Talent Solutions</h3>{"\n              "}
               <p>Leadership hiring, niche engineering pods, and vetted operational teams calibrated to Indian tech hubs.</p>{"\n              "}
-              <small><a href="talent-solutions.html#talent-solutions-overview">Explore Hiring models →</a></small>{"\n            "}
+              <small><a href="/talent-solutions">Explore Hiring models →</a></small>{"\n            "}
             </article>{"\n            "}
             <article id="finance-accounting" className="spot spot-dark">{"\n              "}
               <span className="service-icon" aria-hidden="true">{"\n                "}
@@ -280,7 +280,7 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
               </span>{"\n              "}
               <h3>Finance &amp; Accounting</h3>{"\n              "}
               <p>Audit-ready bookkeeping, GST/TDS/transfer-pricing compliance, and board-level monthly MIS, CFO level reporting.</p>{"\n              "}
-              <small><a href="finance-accounting.html#finance-accounting-overview">Explore Finance Support →</a></small>{"\n            "}
+              <small><a href="/finance-accounting">Explore Finance Support →</a></small>{"\n            "}
             </article>{"\n            "}
             <article id="workplace-solutions" className="spot spot-dark">{"\n              "}
               <span className="service-icon" aria-hidden="true">{"\n                "}
@@ -290,7 +290,7 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
               </span>{"\n              "}
               <h3>Workplace &amp; Operations</h3>{"\n              "}
               <p>Managed or self-leased office setups, IT hardware &amp; software provisioning, group insurance, expat onboarding, and vendor management etc.</p>{"\n              "}
-              <small><a href="workplace-solutions.html#workplace-solutions-overview">Explore Workplace Options →</a></small>{"\n            "}
+              <small><a href="/workplace-solutions">Explore Workplace Options →</a></small>{"\n            "}
             </article>{"\n            "}
             <article id="gcc-partnerships" className="spot spot-dark">{"\n              "}
               <span className="service-icon" aria-hidden="true">{"\n                "}
@@ -300,7 +300,7 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
               </span>{"\n              "}
               <h3>GCC &amp; Partnerships</h3>{"\n              "}
               <p>Design, build and operate India capability centres aligned to your long-term model.</p>{"\n              "}
-              <small><a href="gcc.html#gcc-setup-overview">Explore GCC →</a></small>{"\n            "}
+              <small><a href="/gcc">Explore GCC →</a></small>{"\n            "}
             </article>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
@@ -388,7 +388,7 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
             <JobmanDeliveryDiagram resolved />
           </div>
           <div className="engagement-cta">
-            <a className="cta-btn" href="resources.html#provider-comparison"><span>Check how many vendors you are dealing with</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
+            <a className="cta-btn" href="/resources#provider-comparison"><span>Check how many vendors you are dealing with</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
@@ -507,14 +507,14 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
 {"\n          "}
           <div className="cxo-cta">{"\n            "}
             <p>Tell us what you are building; we will map the exact route in 45 minutes.</p>{"\n            "}
-            <a className="cxo-cta-btn" href="contact.html#contact"><span className="cxo-label">Request Your India Roadmap</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
+            <a className="cxo-cta-btn" href="/contact"><span className="cxo-label">Request Your India Roadmap</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}
 {"\n      "}
 {"\n    "}
     </main>{"\n    "}
-    <SiteFooter indiaEmailHref="https://jg.aryanservices.com/cdn-cgi/l/email-protection#a3cacdc5cce3c9ccc1cec2cdc4cfccc1c2cf8dc0ccce" indiaEmailCode="157c7b737a557f7a7778747b72797a7774793b767a78" />{"\n"}
+    <SiteFooter indiaEmailHref="https://jobmanglobal.com/cdn-cgi/l/email-protection#a3cacdc5cce3c9ccc1cec2cdc4cfccc1c2cf8dc0ccce" indiaEmailCode="157c7b737a557f7a7778747b72797a7774793b767a78" />{"\n"}
 {"\n    "}
     <script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script dangerouslySetInnerHTML={{ __html: interaction }} />{"\n  "}
   <script dangerouslySetInnerHTML={{ __html: cloudflare }} /></body>{"\n"}

@@ -8,23 +8,23 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
   <title>Resources &amp; FAQs | Jobman Global — India Business Guidance</title>{"\n  "}
   <meta name="description" content="India business playbook, EOR vs subsidiary decision guides, real-world execution scenarios, plain-English regulatory glossary, and curated benchmark research from NASSCOM, EY, Invest India, and Deloitte." />{"\n  "}
   <meta name="keywords" content="India business FAQ, EOR vs entity India, hire in India FAQ, India company setup guide, business in India knowledge hub" />{"\n  "}
-  <link rel="canonical" href="resources.html" />{"\n  "}
+  <link rel="canonical" href="https://jobmanglobal.com/resources" />{"\n  "}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{"\n"}
 {"\n  "}
   {/* OpenGraph / Facebook / LinkedIn */}{"\n  "}
   <meta property="og:site_name" content="Jobman Global" />{"\n  "}
   <meta property="og:type" content="article" />{"\n  "}
-  <meta property="og:url" content="https://jg.aryanservices.com/resources.html" />{"\n  "}
+  <meta property="og:url" content="https://jobmanglobal.com/resources" />{"\n  "}
   <meta property="og:title" content={"Resources & FAQs | Jobman Global — India Business Guidance"} />{"\n  "}
   <meta property="og:description" content="Practical guidance on entering and operating in India. Answers to critical questions on EOR vs Legal Entity, statutory compliance, and operational setup." />{"\n  "}
-  <meta property="og:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n  "}
+  <meta property="og:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n  "}
   <meta property="og:locale" content="en_US" />{"\n"}
 {"\n  "}
   {/* Twitter / X */}{"\n  "}
   <meta name="twitter:card" content="summary_large_image" />{"\n  "}
   <meta name="twitter:title" content={"Resources & FAQs | Jobman Global — India Business Guidance"} />{"\n  "}
   <meta name="twitter:description" content="Practical guidance on entering and operating in India. Answers to critical questions on EOR vs Legal Entity, statutory compliance, and operational setup." />{"\n  "}
-  <meta name="twitter:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n"}
+  <meta name="twitter:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n"}
 {"\n  "}
   {/* Geographic & Pan-India Meta (GEO) */}{"\n  "}
   <meta name="geo.region" content="IN-KA" />{"\n  "}
@@ -87,11 +87,11 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261209.css" />{"\n  "}
   {"\n  "}
-  <script defer src="jg-assist.js%3Fv=20261209.1"></script>{"\n"}
+  <script defer src="jg-assist.js%3Fv=20261227.1"></script>{"\n"}
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
-    <a className="skip-link" href="resources.html#top">Skip to knowledge hub content</a>{"\n"}
+    <a className="skip-link" href="#top">Skip to knowledge hub content</a>{"\n"}
 {"\n    "}
     <SiteHeader />{"\n"}
 {"\n    "}
@@ -104,12 +104,12 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
             <h2 data-split="">Start Here: Your India Playbook</h2>{"\n            "}
             <p className="lede">Evaluating a partner shouldn't feel like a leap of faith. Explore the essentials for planning your India entry — from choosing the right city and legal structure to the decisions that matter most upfront. Get practical comparisons, find frequently asked questions, and clear answers to common questions, supported by practical examples.</p>{"\n            "}
             <div className="resources-jump">{"\n              "}
-              <a href="resources.html#provider-comparison" className="button ghost" style={{ padding: "6px 14px", fontSize: "12px" }}><span>Provider Comparison ↓</span></a>{"\n              "}
-              <a href="resources.html#entry-modes" className="button ghost" style={{ padding: "6px 14px", fontSize: "12px" }}><span>Entry Modes ↓</span></a>{"\n              "}
-              <a href="resources.html#growth-corridors" className="button ghost" style={{ padding: "6px 14px", fontSize: "12px" }}><span>Growth Corridors ↓</span></a>{"\n              "}
-              <a href="resources.html#india-glossary" className="button ghost" style={{ padding: "6px 14px", fontSize: "12px" }}><span>Plain-English Glossary ↓</span></a>{"\n              "}
-              <a href="resources.html#industry-insights" className="button ghost" style={{ padding: "6px 14px", fontSize: "12px" }}><span>Industry Reports ↓</span></a>{"\n              "}
-              <a href="resources.html#faq" className="button ghost" style={{ padding: "6px 14px", fontSize: "12px" }}><span>FAQs ↓</span></a>{"\n            "}
+              <a href="/resources#provider-comparison" className="button ghost" style={{ padding: "6px 14px", fontSize: "12px" }}><span>Provider Comparison ↓</span></a>{"\n              "}
+              <a href="/resources#entry-modes" className="button ghost" style={{ padding: "6px 14px", fontSize: "12px" }}><span>Entry Modes ↓</span></a>{"\n              "}
+              <a href="/resources#growth-corridors" className="button ghost" style={{ padding: "6px 14px", fontSize: "12px" }}><span>Growth Corridors ↓</span></a>{"\n              "}
+              <a href="/resources#india-glossary" className="button ghost" style={{ padding: "6px 14px", fontSize: "12px" }}><span>Plain-English Glossary ↓</span></a>{"\n              "}
+              <a href="/resources#industry-insights" className="button ghost" style={{ padding: "6px 14px", fontSize: "12px" }}><span>Industry Reports ↓</span></a>{"\n              "}
+              <a href="/resources#faq" className="button ghost" style={{ padding: "6px 14px", fontSize: "12px" }}><span>FAQs ↓</span></a>{"\n            "}
             </div>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
@@ -127,7 +127,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
             <article className="ecosystem-card spot">{"\n              "}
               <div className="ecosystem-head">{"\n                "}
                 <span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="3" width="10" height="18" /><rect x="14" y="9" width="6" height="12" /><path d="M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1" /></svg></span>{"\n                "}
-                <h3><a href="marketing-advisory.html#market-entry-advisory">Market Entry &amp; Advisory</a></h3>{"\n              "}
+                <h3><a href="/marketing-advisory">Market Entry &amp; Advisory</a></h3>{"\n              "}
               </div>{"\n              "}
               <ul className="ecosystem-links">{"\n                "}
                 <li>Incorporations &amp; Formation</li>{"\n                "}
@@ -140,7 +140,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
             <article className="ecosystem-card spot">{"\n              "}
               <div className="ecosystem-head">{"\n                "}
                 <span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="7" r="3" /><circle cx="17" cy="9" r="2.4" /><path d="M3 21v-1.5C3 16.5 5.7 15 9 15s6 1.5 6 4.5V21" /><path d="M15.2 15.3c2.4.2 4.3 1.6 4.3 4.2V21" /></svg></span>{"\n                "}
-                <h3><a href="talent-solutions.html#talent-solutions-overview">Talent Solutions</a></h3>{"\n              "}
+                <h3><a href="/talent-solutions">Talent Solutions</a></h3>{"\n              "}
               </div>{"\n              "}
               <ul className="ecosystem-links">{"\n                "}
                 <li>RPO</li>{"\n                "}
@@ -152,7 +152,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
             <article className="ecosystem-card spot">{"\n              "}
               <div className="ecosystem-head">{"\n                "}
                 <span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M7.2 3.5 10 8 8.1 9.9c1.3 2.8 3.2 4.7 6 6l1.9-1.9 4.5 2.8-1.1 3c-.3.8-1.1 1.3-2 1.2C9.9 20.1 3.9 14.1 3 6.6c-.1-.9.4-1.7 1.2-2z" /></svg></span>{"\n                "}
-                <h3><a href="staffing-eor.html#staffing-eor-overview">EOR and Staffing</a></h3>{"\n              "}
+                <h3><a href="/staffing-eor">EOR and Staffing</a></h3>{"\n              "}
               </div>{"\n              "}
               <ul className="ecosystem-links">{"\n                "}
                 <li>Full or Payroll only EOR</li>{"\n                "}
@@ -164,7 +164,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
             <article className="ecosystem-card spot">{"\n              "}
               <div className="ecosystem-head">{"\n                "}
                 <span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="8" height="17" /><rect x="13" y="10" width="8" height="11" /><path d="M6 8h2M6 12h2M16 14h2M16 18h2" /></svg></span>{"\n                "}
-                <h3><a href="workplace-solutions.html#workplace-solutions-overview">Workplace Solutions</a></h3>{"\n              "}
+                <h3><a href="/workplace-solutions">Workplace Solutions</a></h3>{"\n              "}
               </div>{"\n              "}
               <ul className="ecosystem-links">{"\n                "}
                 <li>IT Infrastructure set up</li>{"\n                "}
@@ -177,7 +177,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
             <article className="ecosystem-card spot">{"\n              "}
               <div className="ecosystem-head">{"\n                "}
                 <span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><ellipse cx="9" cy="7" rx="6" ry="3" /><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7M3 12v5c0 1.7 2.7 3 6 3" /></svg></span>{"\n                "}
-                <h3><a href="finance-accounting.html#finance-accounting-overview">Finance &amp; Accounting</a></h3>{"\n              "}
+                <h3><a href="/finance-accounting">Finance &amp; Accounting</a></h3>{"\n              "}
               </div>{"\n              "}
               <ul className="ecosystem-links">{"\n                "}
                 <li>Bookkeeping &amp; accounting</li>{"\n                "}
@@ -189,7 +189,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
             <article className="ecosystem-card spot">{"\n              "}
               <div className="ecosystem-head">{"\n                "}
                 <span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c2.5 2.5 3.8 5.8 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.8-3.8-9s1.3-6.5 3.8-9Z" /></svg></span>{"\n                "}
-                <h3><a href="gcc.html#gcc-setup-overview">GCC and Partnership</a></h3>{"\n              "}
+                <h3><a href="/gcc">GCC and Partnership</a></h3>{"\n              "}
               </div>{"\n              "}
               <ul className="ecosystem-links">{"\n                "}
                 <li>End to end GCC set up</li>{"\n                "}
@@ -394,7 +394,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
                         <li>TEPA investment &amp; services compliance</li>{"\n                      "}
                       </ul>{"\n                    "}
                     </div>{"\n                    "}
-                    <a href="global-india.html#how-it-works" style={{ color: "var(--accent-text)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>How Europe–India Works →</a>{"\n                  "}
+                    <a href="/global-india#coordinated-bridge" style={{ color: "var(--accent-text)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>How Europe–India Works →</a>{"\n                  "}
                   </div>{"\n"}
 {"\n                  "}
                   {/* Corridor 2: North America */}{"\n                  "}
@@ -420,7 +420,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
                         <li>Turnkey captive engineering GCCs</li>{"\n                      "}
                       </ul>{"\n                    "}
                     </div>{"\n                    "}
-                    <a href="staffing-eor.html#staffing-eor-overview" style={{ color: "var(--accent-text)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>Explore EOR Deployment →</a>{"\n                  "}
+                    <a href="/staffing-eor" style={{ color: "var(--accent-text)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>Explore EOR Deployment →</a>{"\n                  "}
                   </div>{"\n"}
 {"\n                  "}
                   {/* Corridor 3: APAC */}{"\n                  "}
@@ -446,7 +446,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
                         <li>Singapore holding company &amp; FDI structuring</li>{"\n                      "}
                       </ul>{"\n                    "}
                     </div>{"\n                    "}
-                    <a href="marketing-advisory.html#market-entry-advisory" style={{ color: "var(--accent-text)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>Explore Entity Advisory →</a>{"\n                  "}
+                    <a href="/marketing-advisory" style={{ color: "var(--accent-text)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>Explore Entity Advisory →</a>{"\n                  "}
                   </div>{"\n"}
 {"\n                  "}
                   {/* Corridor 4: Growth Markets */}{"\n                  "}
@@ -472,7 +472,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
                         <li>Consumer market testing via EOR models</li>{"\n                      "}
                       </ul>{"\n                    "}
                     </div>{"\n                    "}
-                    <a href="contact.html#contact" style={{ color: "var(--accent-text)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>Discuss Corridor Scoping →</a>{"\n                  "}
+                    <a href="/contact" style={{ color: "var(--accent-text)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>Discuss Corridor Scoping →</a>{"\n                  "}
                   </div>{"\n                "}
                 </div>{"\n              "}
               </div>{"\n            "}
@@ -496,7 +496,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
               <div className="glossary-practical">{"\n                "}
                 <strong>Why it matters:</strong>{" You gain immediate access to Indian talent without spending months incorporating a subsidiary or managing local statutory filings. You direct day-to-day duties while retaining 100% intellectual property."}{"\n              "}
               </div>{"\n              "}
-              <a className="glossary-link" href="staffing-eor.html#staffing-eor-overview">Explore EOR Solutions →</a>{"\n            "}
+              <a className="glossary-link" href="/staffing-eor">Explore EOR Solutions →</a>{"\n            "}
             </article>{"\n"}
 {"\n            "}
             {/* Term 2: PEO */}{"\n            "}
@@ -507,7 +507,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
               <div className="glossary-practical">{"\n                "}
                 <strong>Why it matters:</strong>{" While internationally \"PEO\" and \"EOR\" are frequently used interchangeably, in strict Indian practice an EOR employs staff when you lack an entity, whereas a PEO co-manages HR when your entity already exists."}{"\n              "}
               </div>{"\n              "}
-              <a className="glossary-link" href="staffing-eor.html#eor-models">Compare Workforce Models →</a>{"\n            "}
+              <a className="glossary-link" href="/staffing-eor#staffing-models">Compare Workforce Models →</a>{"\n            "}
             </article>{"\n"}
 {"\n            "}
             {/* Term 3: AOR */}{"\n            "}
@@ -518,7 +518,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
               <div className="glossary-practical">{"\n                "}
                 <strong>Why it matters:</strong>{" Protects international clients against \"disguised employment\" misclassification under Indian labour law, manages TDS withholding on contracts, and processes vendor invoicing under GST rules."}{"\n              "}
               </div>{"\n              "}
-              <a className="glossary-link" href="staffing-eor.html#eor-governance">Review Governance Matrix →</a>{"\n            "}
+              <a className="glossary-link" href="/staffing-eor#how-eor-works">Review Governance Matrix →</a>{"\n            "}
             </article>{"\n"}
 {"\n            "}
             {/* Term 4: GCC */}{"\n            "}
@@ -529,7 +529,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
               <div className="glossary-practical">{"\n                "}
                 <strong>Why it matters:</strong>{" GCCs build high-value proprietary capabilities — from core software engineering and AI to financial analytics and R&D. India hosts over 1,750+ GCCs employing 1.9M+ professionals."}{"\n              "}
               </div>{"\n              "}
-              <a className="glossary-link" href="gcc.html#gcc-setup-overview">Explore GCC Setup →</a>{"\n            "}
+              <a className="glossary-link" href="/gcc">Explore GCC Setup →</a>{"\n            "}
             </article>{"\n"}
 {"\n            "}
             {/* Term 5: BOT */}{"\n            "}
@@ -540,7 +540,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
               <div className="glossary-practical">{"\n                "}
                 <strong>Why it matters:</strong>{" You achieve maximum speed and eliminate upfront setup risk while preserving the definitive right to full corporate ownership once your operation hits scale."}{"\n              "}
               </div>{"\n              "}
-              <a className="glossary-link" href="gcc.html#bot-model">Explore BOT Framework →</a>{"\n            "}
+              <a className="glossary-link" href="/gcc#gcc-four-ways">Explore BOT Framework →</a>{"\n            "}
             </article>{"\n"}
 {"\n            "}
             {/* Term 6: MCA & ROC */}{"\n            "}
@@ -551,7 +551,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
               <div className="glossary-practical">{"\n                "}
                 <strong>Why it matters:</strong>{" Every subsidiary incorporation involves filing SPICe+ forms with the ROC to obtain your Certificate of Incorporation, Corporate Identification Number (CIN), Director Identification Numbers (DIN), and statutory articles."}{"\n              "}
               </div>{"\n              "}
-              <a className="glossary-link" href="marketing-advisory.html#market-entry-advisory">Explore Entity Incorporation →</a>{"\n            "}
+              <a className="glossary-link" href="/marketing-advisory">Explore Entity Incorporation →</a>{"\n            "}
             </article>{"\n"}
 {"\n            "}
             {/* Term 7: FEMA & RBI */}{"\n            "}
@@ -562,7 +562,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
               <div className="glossary-practical">{"\n                "}
                 <strong>Why it matters:</strong>{" Capitalising an Indian subsidiary or repatriating service revenues requires strict adherence to FDI reporting (FC-GPR filings on the FIRMS portal) within mandated statutory windows."}{"\n              "}
               </div>{"\n              "}
-              <a className="glossary-link" href="finance-accounting.html#finance-accounting-overview">Explore Financial Governance →</a>{"\n            "}
+              <a className="glossary-link" href="/finance-accounting">Explore Financial Governance →</a>{"\n            "}
             </article>{"\n"}
 {"\n            "}
             {/* Term 8: Statutory Social Security */}{"\n            "}
@@ -573,7 +573,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
               <div className="glossary-practical">{"\n                "}
                 <strong>Why it matters:</strong>{" Timely monthly deposit and filing of statutory contributions are strictly audited. Jobman ensures 100% on-time execution, protecting client directors from statutory notice exposure."}{"\n              "}
               </div>{"\n              "}
-              <a className="glossary-link" href="staffing-eor.html#eor-governance">View Statutory Contribution Breakdown →</a>{"\n            "}
+              <a className="glossary-link" href="/staffing-eor#how-eor-works">View Statutory Contribution Breakdown →</a>{"\n            "}
             </article>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
@@ -754,8 +754,8 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
               <p>Jobman Global provides end-to-end support — from strategic advisory and location selection through entity registration, compliance setup, hiring, and ongoing operational management, depending on the engagement model chosen.</p>{"\n            "}
             </details>{"\n            "}
             <details>{"\n              "}
-              <summary>What is Jobman Global's Europe Desk?</summary>{"\n              "}
-              <p>The Europe Desk is a dedicated point of contact for European companies exploring India, providing region-specific guidance on market entry, partnership structuring, and ongoing advisory support from within Europe.</p>{"\n            "}
+              <summary>What is Jobman Global's Global Desk?</summary>{"\n              "}
+              <p>The Global Desk is a dedicated point of contact for European companies exploring India, providing region-specific guidance on market entry, partnership structuring, and ongoing advisory support from within Europe.</p>{"\n            "}
             </details>{"\n            "}
             <details>{"\n              "}
               <summary>How does Jobman Global support companies before they've made a firm decision to enter India?</summary>{"\n              "}
@@ -774,13 +774,13 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
 {"\n          "}
           <div className="cxo-cta">{"\n            "}
             <p>Turn general information into a plan tailored to your business.</p>{"\n            "}
-            <a className="cxo-cta-btn" href="contact.html#contact"><span className="cxo-label">Get Guidance for Your Situation</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
+            <a className="cxo-cta-btn" href="/contact"><span className="cxo-label">Get Guidance for Your Situation</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}
 {"\n    "}
     </main>{"\n    "}
-    <SiteFooter indiaEmailHref="https://jg.aryanservices.com/cdn-cgi/l/email-protection#7910171f163913161b1418171e15161b1815571a1614" indiaEmailCode="eb82858d84ab818489868a858c8784898a87c5888486" />{"\n"}
+    <SiteFooter indiaEmailHref="https://jobmanglobal.com/cdn-cgi/l/email-protection#7910171f163913161b1418171e15161b1815571a1614" indiaEmailCode="eb82858d84ab818489868a858c8784898a87c5888486" />{"\n"}
 {"\n    "}
     <script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script dangerouslySetInnerHTML={{ __html: interaction }} />{"\n  "}
   <script dangerouslySetInnerHTML={{ __html: cloudflare }} /></body>{"\n"}

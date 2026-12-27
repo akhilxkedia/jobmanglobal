@@ -4,7 +4,7 @@ export default function SiteFooter({ indiaEmailHref, indiaEmailCode, banner, dis
       <div className="footer-directory">{"\n        "}
         <div className="footer-shell footer-directory-grid cta-directory">{"\n          "}
           <section className="footer-cta-brand">{"\n            "}
-            <a className="footer-logo-link" href="index.html" aria-label="Jobman Global home">{"\n              "}
+            <a className="footer-logo-link" href="/" aria-label="Jobman Global home">{"\n              "}
               <img className="footer-logo-image" src="logo%20with%20tagline.png" alt="Jobman Global — Your India Business Partner" />{"\n            "}
             </a>{"\n            "}
             <p className="footer-tagline" style={{ fontSize: "13px", lineHeight: "1.55", color: "var(--on-ink-muted)", marginTop: "8px" }}>{"\n              "}
@@ -16,42 +16,42 @@ export default function SiteFooter({ indiaEmailHref, indiaEmailCode, banner, dis
               <a href="https://www.facebook.com/people/Jobman-Global/61577722705301/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="social-fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4.2c-.5-.1-2.2-.2-3.4-.2C11.2 4 9.5 5.5 9.5 8.3V11H7v4h2.5v9h4.2v-9h3l.5-4h-3.5V8.7c0-.5.1-.7.3-.7z" /></svg></a>{"\n              "}
               <a href="https://www.instagram.com/jobmanglobal/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="social-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z" /></svg></a>{"\n            "}
             </div>{"\n            "}
-            <a className="footer-brief-link" href="contact.html#contact" style={{ borderTop: "1px solid var(--hair-ink)", marginTop: "6px", paddingTop: "12px" }}>Have a requirement? Send a brief →</a>{"\n          "}
+            <a className="footer-brief-link" href="/contact" style={{ borderTop: "1px solid var(--hair-ink)", marginTop: "6px", paddingTop: "12px" }}>Have a requirement? Send a brief →</a>{"\n          "}
           </section>{"\n"}
 {"\n          "}
           <section>{"\n            "}
             <h3>Explore</h3>{"\n            "}
             <nav aria-label="Footer explore links">{"\n              "}
-              <a href="marketing-advisory.html#market-entry-advisory">Market Entry &amp; Advisory</a>{"\n              "}
-              <a href="staffing-eor.html#staffing-eor-overview">EOR &amp; Staffing</a>{"\n              "}
-              <a href="marketing-advisory.html#market-entry-advisory">Legal Entity Setup</a>{"\n              "}
-              <a href="talent-solutions.html#talent-solutions-overview">Talent Solutions</a>{"\n              "}
-              <a href="finance-accounting.html#finance-accounting-overview">Finance &amp; Accounting</a>{"\n              "}
-              <a href="workplace-solutions.html#workplace-solutions-overview">Workplace Solutions</a>{"\n              "}
-              <a href="gcc.html#gcc-setup-overview">GCC &amp; Partnerships</a>{"\n            "}
+              <a href="/marketing-advisory">Market Entry &amp; Advisory</a>{"\n              "}
+              <a href="/staffing-eor">EOR &amp; Staffing</a>{"\n              "}
+              <a href="/marketing-advisory">Legal Entity Setup</a>{"\n              "}
+              <a href="/talent-solutions">Talent Solutions</a>{"\n              "}
+              <a href="/finance-accounting">Finance &amp; Accounting</a>{"\n              "}
+              <a href="/workplace-solutions">Workplace Solutions</a>{"\n              "}
+              <a href="/gcc">GCC &amp; Partnerships</a>{"\n            "}
             </nav>{"\n          "}
           </section>{"\n"}
 {"\n          "}
           <section>{"\n            "}
             <h3>Company</h3>{"\n            "}
             <nav aria-label="Footer company links">{"\n              "}
-              <a href="company.html#company">About Us</a>{"\n              "}
-              <a href="company.html#leadership-team">Leadership</a>{"\n              "}
-              <a href="global-india.html">Global Desk</a>{"\n              "}
-              <a href="contact.html#careers">Careers</a>{"\n              "}
-              <a href="contact.html#contact">Contact</a>{"\n            "}
+              <a href="/company">About Us</a>{"\n              "}
+              <a href="/company#leadership-team">Leadership</a>{"\n              "}
+              <a href="/global-india">Global Desk</a>{"\n              "}
+              <a href="/contact#careers">Careers</a>{"\n              "}
+              <a href="/contact">Contact</a>{"\n            "}
             </nav>{"\n          "}
           </section>{"\n"}
 {"\n          "}
           <section>{"\n            "}
             <h3>Knowledge Hub</h3>{"\n            "}
             <nav aria-label="Footer FAQ links">{"\n              "}
-              <a href="resources.html#jobman-ecosystem">Ecosystem</a>{"\n              "}
-              <a href="resources.html#provider-table">EOR vs Legal Entity</a>{"\n              "}
-              <a href="resources.html#faq">Frequently Asked Questions</a>{"\n              "}
-              <a href="resources.html#india-glossary">India Business Glossary</a>{"\n              "}
-              <a href="resources.html#industry-insights">Industry Research</a>{"\n            "}
-            <a href="resources.html#growth-corridors">Global Corridors</a>{"\n            "}
+              <a href="/resources#jobman-ecosystem">Ecosystem</a>{"\n              "}
+              <a href="/resources#provider-table">EOR vs Legal Entity</a>{"\n              "}
+              <a href="/resources#faq">Frequently Asked Questions</a>{"\n              "}
+              <a href="/resources#india-glossary">India Business Glossary</a>{"\n              "}
+              <a href="/resources#industry-insights">Industry Research</a>{"\n            "}
+            <a href="/resources#growth-corridors">Global Corridors</a>{"\n            "}
             </nav>{"\n          "}
           </section>{"\n        "}
         </div>{"\n      "}
@@ -89,13 +89,13 @@ export default function SiteFooter({ indiaEmailHref, indiaEmailCode, banner, dis
             </div>{"\n          "}
           </div>{"\n"}
 {"\n          "}
-          {/* Col 3: Europe Desk */}{"\n          "}
+          {/* Col 3: Global Desk */}{"\n          "}
           <div className="footer-coord-col">{"\n            "}
             <div className="footer-coord-head">{"\n              "}
               <span className="footer-coord-icon" aria-hidden="true">{"\n                "}
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>{"\n              "}
               </span>{"\n              "}
-              <strong>Europe Desk</strong>{"\n            "}
+              <strong>Global Desk</strong>{"\n            "}
             </div>{"\n            "}
             <div className="footer-coord-body">{"\n              "}
               <div className="footer-coord-contact">{"\n                "}
@@ -110,8 +110,8 @@ export default function SiteFooter({ indiaEmailHref, indiaEmailCode, banner, dis
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px", width: "100%" }}>{"\n          "}
           <span>© 2026 Jobman Global. All rights reserved.</span>{"\n          "}
           <nav className="footer-legal-links" aria-label="Legal links">{"\n            "}
-            <a href="contact.html#privacy">Privacy Policy</a>{"\n            "}
-            <a href="contact.html#terms">Terms &amp; Conditions</a>{"\n            "}
+            <a href="/contact#privacy">Privacy Policy</a>{"\n            "}
+            <a href="/contact#terms">Terms &amp; Conditions</a>{"\n            "}
             <a href="https://www.linkedin.com/company/jobman-global/" target="_blank" rel="noopener noreferrer">LinkedIn</a>{"\n          "}
           </nav>{"\n        "}
         </div>{"\n      "}

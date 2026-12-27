@@ -8,23 +8,23 @@ export default function GccPage({ css, structuredData, interaction, cloudflare }
   <title>Global Capability Centre (GCC) Solutions in India | Jobman Global</title>{"\n  "}
   <meta name="description" content="Build a dedicated India capability that can grow with you. Micro-GCC, offshore delivery centers, BOT, and captive centers across Tier-1, Tier-2, and Tier-3 cities." />{"\n  "}
   <meta name="keywords" content="BOT model India, Global Capability Centre India, Build Operate Transfer India, India GCC setup services, GCC setup India, Global Capability Center India, offshore development center India, Build Operate Transfer BOT India, captive center India, tier 2 cities GCC" />{"\n  "}
-  <link rel="canonical" href="gcc.html" />{"\n  "}
+  <link rel="canonical" href="https://jobmanglobal.com/gcc" />{"\n  "}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{"\n"}
 {"\n  "}
   {/* OpenGraph / Facebook / LinkedIn */}{"\n  "}
   <meta property="og:site_name" content="Jobman Global" />{"\n  "}
   <meta property="og:type" content="article" />{"\n  "}
-  <meta property="og:url" content="https://jg.aryanservices.com/gcc.html" />{"\n  "}
+  <meta property="og:url" content="https://jobmanglobal.com/gcc" />{"\n  "}
   <meta property="og:title" content="Global Capability Centre (GCC) Solutions in India | Jobman Global" />{"\n  "}
   <meta property="og:description" content="Build a dedicated India capability that can grow with you. Micro-GCC, offshore delivery centers, BOT, and captive centers across Tier-1, Tier-2, and Tier-3 cities." />{"\n  "}
-  <meta property="og:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n  "}
+  <meta property="og:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n  "}
   <meta property="og:locale" content="en_US" />{"\n"}
 {"\n  "}
   {/* Twitter / X */}{"\n  "}
   <meta name="twitter:card" content="summary_large_image" />{"\n  "}
   <meta name="twitter:title" content="Global Capability Centre (GCC) Solutions in India | Jobman Global" />{"\n  "}
   <meta name="twitter:description" content="Build a dedicated India capability that can grow with you. Micro-GCC, offshore delivery centers, BOT, and captive centers across Tier-1, Tier-2, and Tier-3 cities." />{"\n  "}
-  <meta name="twitter:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n"}
+  <meta name="twitter:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n"}
 {"\n  "}
   {/* Geographic & Pan-India Meta (GEO) */}{"\n  "}
   <meta name="geo.region" content="IN-KA" />{"\n  "}
@@ -87,11 +87,11 @@ export default function GccPage({ css, structuredData, interaction, cloudflare }
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261209.css" />{"\n  "}
   {"\n  "}
-  <script defer src="jg-assist.js%3Fv=20261209.1"></script>{"\n"}
+  <script defer src="jg-assist.js%3Fv=20261227.1"></script>{"\n"}
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
-    <a className="skip-link" href="gcc.html#top">Skip to content</a>{"\n"}
+    <a className="skip-link" href="#top">Skip to content</a>{"\n"}
 {"\n    "}
     <SiteHeader />{"\n"}
 {"\n    "}
@@ -104,8 +104,8 @@ export default function GccPage({ css, structuredData, interaction, cloudflare }
               <h1 data-split="">From offshore team to fully owned center — every stage, one partner.</h1>{"\n              "}
               <p className="lede">The Global Capability Centre used to be a big-enterprise privilege. We make it available to the small &amp; mid-market by building fully or partially owned, compliance-ready centers equipped with complete IT infrastructure, robust governance frameworks, and top-tier staffing. Start with a dedicated team, build a center you own from day one, or plan a transfer when you’re ready.</p>{"\n              "}
               <div className="cta-actions">
-                <a className="cta-btn" href="contact.html#contact"><span>Discuss Your GCC Roadmap</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
-                <a className="cta-link" href="resources.html#entry-modes"><span>Compare Operating Models</span>{" "}<span aria-hidden="true">→</span></a>
+                <a className="cta-btn" href="/contact"><span>Discuss Your GCC Roadmap</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
+                <a className="cta-link" href="/resources#entry-modes"><span>Compare Operating Models</span>{" "}<span aria-hidden="true">→</span></a>
               </div>{"\n            "}
             </div>{"\n          "}
           </div>{"\n          "}
@@ -228,31 +228,31 @@ export default function GccPage({ css, structuredData, interaction, cloudflare }
             <div className="gcc-triage-card spot">{"\n              "}
               <h3>1. Need a focused engineering team without entity lock-in?</h3>{"\n              "}
               <p>{"Move to an "}<strong>Offshore Development Center (ODC) or Micro-GCC</strong>. A dedicated team that works exclusively on your roadmap, under Jobman infrastructure, with deep continuity and zero entity overhead.</p>{"\n              "}
-              <a className="gcc-triage-link" href="contact.html#contact">Explore ODC Architecture →</a>{"\n            "}
+              <a className="gcc-triage-link" href="/contact">Explore ODC Architecture →</a>{"\n            "}
             </div>{"\n"}
 {"\n            "}
             <div className="gcc-triage-card spot">{"\n              "}
               <h3>2. Confident in India long-term, but not ready to incorporate yet?</h3>{"\n              "}
               <p>{"Choose a "}<strong>Build-Operate-Transfer (BOT)</strong>{" engagement. Operate compliantly under our umbrella while we build toward a defined transfer milestone (12–36 months), handing over a mature, operating center."}</p>{"\n              "}
-              <a className="gcc-triage-link" href="contact.html#contact">Explore BOT Framework →</a>{"\n            "}
+              <a className="gcc-triage-link" href="/contact">Explore BOT Framework →</a>{"\n            "}
             </div>{"\n"}
 {"\n            "}
             <div className="gcc-triage-card spot">{"\n              "}
               <h3>3. Ready to fully capitalize and own your India center?</h3>{"\n              "}
               <p>We incorporate your Wholly Owned Subsidiary and manage the complete rollout — from custom Tier-2/3 real estate and dedicated IT infrastructure to leadership hiring, with zero business disruption.</p>{"\n              "}
-              <a className="gcc-triage-link" href="contact.html#contact">Explore Captive GCC Setup →</a>{"\n            "}
+              <a className="gcc-triage-link" href="/contact">Explore Captive GCC Setup →</a>{"\n            "}
             </div>{"\n          "}
           </div>{"\n"}
 {"\n          "}
           <div className="cxo-cta">{"\n            "}
             <p>Compare operating models, locations, timelines and setup requirements.</p>{"\n            "}
-            <a className="cxo-cta-btn" href="contact.html#contact"><span className="cxo-label">Explore Your GCC Roadmap</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
+            <a className="cxo-cta-btn" href="/contact"><span className="cxo-label">Explore Your GCC Roadmap</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}
 {"\n    "}
     </main>{"\n    "}
-    <SiteFooter indiaEmailHref="https://jg.aryanservices.com/cdn-cgi/l/email-protection#0a63646c654a606568676b646d6665686b6624696567" indiaEmailCode="c9a0a7afa689a3a6aba4a8a7aea5a6aba8a5e7aaa6a4" />{"\n"}
+    <SiteFooter indiaEmailHref="https://jobmanglobal.com/cdn-cgi/l/email-protection#0a63646c654a606568676b646d6665686b6624696567" indiaEmailCode="c9a0a7afa689a3a6aba4a8a7aea5a6aba8a5e7aaa6a4" />{"\n"}
 {"\n    "}
     <script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script dangerouslySetInnerHTML={{ __html: interaction }} />{"\n  "}
   <script dangerouslySetInnerHTML={{ __html: cloudflare }} /></body>{"\n"}

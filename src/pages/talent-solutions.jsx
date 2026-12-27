@@ -8,23 +8,23 @@ export default function TalentSolutionsPage({ css, structuredData, interaction, 
   <title>Talent Solutions &amp; Recruitment in India | Jobman Global</title>{"\n  "}
   <meta name="description" content="The right people for every stage of growth. Permanent specialist recruitment, executive search, RPO, and campus hiring seamlessly tied to onboarding and EOR." />{"\n  "}
   <meta name="keywords" content="tech talent hiring India, Recruitment agency for international companies in India, Recruitment India, executive search India, talent solutions India, RPO India, tech hiring India, staffing agency Bangalore, volume hiring India" />{"\n  "}
-  <link rel="canonical" href="talent-solutions.html" />{"\n  "}
+  <link rel="canonical" href="https://jobmanglobal.com/talent-solutions" />{"\n  "}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{"\n"}
 {"\n  "}
   {/* OpenGraph / Facebook / LinkedIn */}{"\n  "}
   <meta property="og:site_name" content="Jobman Global" />{"\n  "}
   <meta property="og:type" content="article" />{"\n  "}
-  <meta property="og:url" content="https://jg.aryanservices.com/talent-solutions.html" />{"\n  "}
+  <meta property="og:url" content="https://jobmanglobal.com/talent-solutions" />{"\n  "}
   <meta property="og:title" content={"Talent Solutions & Recruitment in India | Jobman Global"} />{"\n  "}
   <meta property="og:description" content="The right people for every stage of growth. Permanent specialist recruitment, executive search, RPO, and campus hiring seamlessly tied to onboarding and EOR." />{"\n  "}
-  <meta property="og:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n  "}
+  <meta property="og:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n  "}
   <meta property="og:locale" content="en_US" />{"\n"}
 {"\n  "}
   {/* Twitter / X */}{"\n  "}
   <meta name="twitter:card" content="summary_large_image" />{"\n  "}
   <meta name="twitter:title" content={"Talent Solutions & Recruitment in India | Jobman Global"} />{"\n  "}
   <meta name="twitter:description" content="The right people for every stage of growth. Permanent specialist recruitment, executive search, RPO, and campus hiring seamlessly tied to onboarding and EOR." />{"\n  "}
-  <meta name="twitter:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n"}
+  <meta name="twitter:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n"}
 {"\n  "}
   {/* Geographic & Pan-India Meta (GEO) */}{"\n  "}
   <meta name="geo.region" content="IN-KA" />{"\n  "}
@@ -87,11 +87,11 @@ export default function TalentSolutionsPage({ css, structuredData, interaction, 
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261209.css" />{"\n  "}
   {"\n  "}
-  <script defer src="jg-assist.js%3Fv=20261209.1"></script>{"\n"}
+  <script defer src="jg-assist.js%3Fv=20261227.1"></script>{"\n"}
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
-    <a className="skip-link" href="talent-solutions.html#top">Skip to content</a>{"\n"}
+    <a className="skip-link" href="#top">Skip to content</a>{"\n"}
 {"\n    "}
     <SiteHeader />{"\n"}
 {"\n    "}
@@ -134,19 +134,19 @@ export default function TalentSolutionsPage({ css, structuredData, interaction, 
       </section>{"\n"}
 {"\n      "}
       <section className="talent-section warm section-animate" id="talent-how-we-recruit">{"\n        "}
-        <div className="wrap">{"\n          "}
-          <div className="talent-copy">{"\n            "}
+        <div className="wrap talent-why talent-foundation">{"\n          "}
+          <div className="talent-foundation-copy">{"\n            "}
             <div className="section-heading"><p className="eyebrow">The Integrated Foundation</p><h2 data-split="">AI and data at every step, backed by real human judgement</h2></div>{"\n            "}
             <p>Most recruitment still relies on keyword-matched resumes and gut-feel shortlisting. That works until it doesn't — mis-hires are expensive, slow to detect, and even slower to unwind.</p>{"\n            "}
-            <p className="talent-foundation-line"><strong className="talent-foundation-emphasis">Jobman Global builds every search on a data-led foundation</strong>{" — we validate that candidates are likely to perform and stay, not just look right on paper."}</p>{"\n            "}
-            <ul className="talent-check-list">{"\n              "}
-              <li><strong className="talent-foundation-emphasis">AI-powered sourcing</strong>{" — surfaces passive candidates matching your role's real requirements, building a wider funnel faster."}</li>{"\n              "}
-              <li><strong className="talent-foundation-emphasis">AI-assisted screening</strong>{" — filters for genuine fit before a candidate reaches your team."}</li>{"\n              "}
-              <li><strong className="talent-foundation-emphasis">Structured assessments</strong>{" — technical, cognitive or behavioral, evaluating demonstrated capability."}</li>{"\n              "}
-              <li><strong className="talent-foundation-emphasis">Predictive analytics</strong>{" — flags likely performance and retention outcomes before an offer is made."}</li>{"\n              "}
-              <li><strong className="talent-foundation-emphasis">Background verification (BGV)</strong>{" — built into the same process so onboarding starts with full confidence."}</li>{"\n            "}
-            </ul>{"\n          "}
-          </div>{"\n        "}
+            <p className="talent-foundation-line"><strong className="talent-foundation-emphasis">Jobman Global builds every search on a data-led foundation</strong>{" — we validate that candidates are likely to perform and stay, not just look right on paper."}</p>{"\n          "}
+          </div>{"\n          "}
+          <ul className="talent-why-list talent-foundation-list">{"\n              "}
+              <li><span className="talent-why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M20 20l-4.8-4.8" /><circle cx="10.5" cy="9" r="2" /><path d="M7.2 13.6c.8-1.3 2-2 3.3-2s2.5.7 3.3 2" /></svg></span><span><strong className="talent-foundation-emphasis">AI-powered sourcing</strong>{" — surfaces passive candidates matching your role's real requirements, building a wider funnel faster."}</span></li>{"\n              "}
+              <li><span className="talent-why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5L3 4z" /></svg></span><span><strong className="talent-foundation-emphasis">AI-assisted screening</strong>{" — filters for genuine fit before a candidate reaches your team."}</span></li>{"\n              "}
+              <li><span className="talent-why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V3h6v1" /><path d="M8.5 12.5l2.2 2.2 4.8-4.7" /></svg></span><span><strong className="talent-foundation-emphasis">Structured assessments</strong>{" — technical, cognitive or behavioral, evaluating demonstrated capability."}</span></li>{"\n              "}
+              <li><span className="talent-why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18" /><path d="M7 15l4-4 3 3 6-7" /><path d="M16 7h4v4" /></svg></span><span><strong className="talent-foundation-emphasis">Predictive analytics</strong>{" — flags likely performance and retention outcomes before an offer is made."}</span></li>{"\n              "}
+              <li><span className="talent-why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="11" r="2.3" /><path d="M5.8 16c.6-1.5 1.8-2.3 3.2-2.3s2.6.8 3.2 2.3" /><path d="M14.5 11.5l1.5 1.5 3-3" /></svg></span><span><strong className="talent-foundation-emphasis">Background verification (BGV)</strong>{" — built into the same process so onboarding starts with full confidence."}</span></li>{"\n            "}
+            </ul>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}
 {"\n      "}
@@ -167,12 +167,12 @@ export default function TalentSolutionsPage({ css, structuredData, interaction, 
       <section className="talent-section dark section-animate" id="talent-why-jobman">{"\n        "}
         <div className="wrap talent-why">{"\n          "}
           <div><p className="eyebrow">Why Jobman Global for Recruitment</p><h2 data-split="">We don’t just advise — we execute.</h2><p className="lede">Recruitment built as an ecosystem, not a transaction - Dynamic, technology-enabled and client-focused hiring across every industry. Our models flex to your stage, budget and timeline.</p></div>{"\n          "}
-          <ul className="talent-check-list">{"\n            "}
-            <li><span>Partnerships with reputed training institutes &amp; universities for a deeper talent pipeline.</span></li>{"\n            "}
-            <li><span>AI-led screening and analytics and smart use of AI tools and job portals</span></li>{"\n            "}
-            <li><span>Compliance-focused, ethical recruitment practice</span></li>{"\n            "}
-            <li><span>Large network across web3 and similar emerging communities</span></li>{"\n            "}
-            <li><span>A dedicated Relationship Manager and recruiters on every account</span></li>{"\n          "}
+          <ul className="talent-why-list">{"\n            "}
+            <li><span className="talent-why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5-10-5z" /><path d="M6 11v5c3 2.2 9 2.2 12 0v-5" /><path d="M22 9v5" /></svg></span><span>Partnerships with reputed training institutes &amp; universities for a deeper talent pipeline.</span></li>{"\n            "}
+            <li><span className="talent-why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" /><path d="M10 10h4v4h-4z" /></svg></span><span>AI-led screening and analytics and smart use of AI tools and job portals</span></li>{"\n            "}
+            <li><span className="talent-why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg></span><span>Compliance-focused, ethical recruitment practice</span></li>{"\n            "}
+            <li><span className="talent-why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5" /><circle cx="5" cy="18" r="2.5" /><circle cx="19" cy="18" r="2.5" /><path d="M10.8 7.2l-4.6 8.6M13.2 7.2l4.6 8.6M7.5 18h9" /></svg></span><span>Large network across web3 and similar emerging communities</span></li>{"\n            "}
+            <li><span className="talent-why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" /><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5c1.8.8 3 2.7 3 5.5" /></svg></span><span>A dedicated Relationship Manager and recruiters on every account</span></li>{"\n          "}
           </ul>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}
@@ -225,15 +225,15 @@ export default function TalentSolutionsPage({ css, structuredData, interaction, 
         <div className="wrap">{"\n          "}
           <div className="section-heading"><p className="eyebrow">Talent Solutions</p><h2 data-split="">Sectors We Cover</h2></div>{"\n          "}
           <div className="talent-sector-grid">{"\n            "}
-            <article className="talent-card talent-sector-card specialist spot">{"\n              "}
+            <article className="talent-card talent-sector-card spot">{"\n              "}
               <span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 8 4 12l4 4M16 8l4 4-4 4M14 5l-4 14" /></svg></span>{"\n              "}
               <h3>Technology &amp; IT</h3><p>AI, Cyber Security, Engineering, data, product and platform roles.</p>{"\n            "}
             </article>{"\n            "}
-            <article className="talent-card talent-sector-card specialist spot">{"\n              "}
+            <article className="talent-card talent-sector-card spot">{"\n              "}
               <span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg></span>{"\n              "}
               <h3>Finance &amp; Accounting</h3><p>Controllers, analysts, audit and compliance.</p>{"\n            "}
             </article>{"\n            "}
-            <article className="talent-card talent-sector-card specialist spot">{"\n              "}
+            <article className="talent-card talent-sector-card spot">{"\n              "}
               <span className="staffing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3" /><path d="M6 21v-2c0-3.2 2.7-5 6-5s6 1.8 6 5v2M18 7h3M19.5 5.5v3" /></svg></span>{"\n              "}
               <h3>Corporate &amp; Leadership</h3><p>Executive search and cross-functional mandates.</p>{"\n            "}
             </article>{"\n            "}
@@ -261,13 +261,13 @@ export default function TalentSolutionsPage({ css, structuredData, interaction, 
 {"\n          "}
           <div className="cxo-cta">{"\n            "}
             <p>Tell us the roles, skills and timelines you are hiring for.</p>{"\n            "}
-            <a className="cxo-cta-btn" href="contact.html#contact"><span className="cxo-label">Share Your Hiring Requirement</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
+            <a className="cxo-cta-btn" href="/contact"><span className="cxo-label">Share Your Hiring Requirement</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}
 {"\n    "}
     </main>{"\n    "}
-    <SiteFooter indiaEmailHref="https://jg.aryanservices.com/cdn-cgi/l/email-protection#533a3d353c13393c313e323d343f3c31323f7d303c3e" indiaEmailCode="5d34333b321d37323f303c333a31323f3c31733e3230" />{"\n"}
+    <SiteFooter indiaEmailHref="https://jobmanglobal.com/cdn-cgi/l/email-protection#533a3d353c13393c313e323d343f3c31323f7d303c3e" indiaEmailCode="5d34333b321d37323f303c333a31323f3c31733e3230" />{"\n"}
 {"\n    "}
     <script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script dangerouslySetInnerHTML={{ __html: interaction }} />{"\n  "}
   <script dangerouslySetInnerHTML={{ __html: cloudflare }} /></body>{"\n"}

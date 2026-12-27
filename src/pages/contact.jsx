@@ -9,23 +9,23 @@ export default function ContactPage({ css, structuredData, interaction, cloudfla
   <title>Contact Us | Jobman Global — Your India Business Partner</title>{"\n  "}
   <meta name="description" content="Tell us what you want to build in India. Start a conversation with Jobman Global for market entry, EOR, legal entity setup, talent, and operational support." />{"\n  "}
   <meta name="keywords" content="Contact Jobman Global, talk to India expert, India business scoping call, hire in India contact" />{"\n  "}
-  <link rel="canonical" href="contact.html" />{"\n  "}
+  <link rel="canonical" href="https://jobmanglobal.com/contact" />{"\n  "}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{"\n"}
 {"\n  "}
   {/* OpenGraph / Facebook / LinkedIn */}{"\n  "}
   <meta property="og:site_name" content="Jobman Global" />{"\n  "}
   <meta property="og:type" content="website" />{"\n  "}
-  <meta property="og:url" content="https://jg.aryanservices.com/contact.html" />{"\n  "}
+  <meta property="og:url" content="https://jobmanglobal.com/contact" />{"\n  "}
   <meta property="og:title" content="Contact Us | Jobman Global — Your India Business Partner" />{"\n  "}
   <meta property="og:description" content="Tell us what you want to build in India. Start a conversation with Jobman Global for market entry, EOR, legal entity setup, talent, and operational support." />{"\n  "}
-  <meta property="og:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n  "}
+  <meta property="og:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n  "}
   <meta property="og:locale" content="en_US" />{"\n"}
 {"\n  "}
   {/* Twitter / X */}{"\n  "}
   <meta name="twitter:card" content="summary_large_image" />{"\n  "}
   <meta name="twitter:title" content="Contact Us | Jobman Global — Your India Business Partner" />{"\n  "}
   <meta name="twitter:description" content="Tell us what you want to build in India. Start a conversation with Jobman Global for market entry, EOR, legal entity setup, talent, and operational support." />{"\n  "}
-  <meta name="twitter:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n"}
+  <meta name="twitter:image" content="https://jobmanglobal.com/logo%20with%20tagline.png" />{"\n"}
 {"\n  "}
   {/* Geographic & Pan-India Meta (GEO) */}{"\n  "}
   <meta name="geo.region" content="IN-KA" />{"\n  "}
@@ -88,11 +88,11 @@ export default function ContactPage({ css, structuredData, interaction, cloudfla
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261209.css" />{"\n  "}
   {"\n  "}
-  <script defer src="jg-assist.js%3Fv=20261209.1"></script>{"\n"}
+  <script defer src="jg-assist.js%3Fv=20261227.1"></script>{"\n"}
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
-    <a className="skip-link" href="contact.html#top">Skip to content</a>{"\n"}
+    <a className="skip-link" href="#top">Skip to content</a>{"\n"}
 {"\n    "}
     <SiteHeader />{"\n"}
 {"\n    "}
@@ -133,7 +133,7 @@ export default function ContactPage({ css, structuredData, interaction, cloudfla
               <div className="contact-info-item">{"\n                "}
                 <span className="contact-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg></span>{"\n                "}
                 <div><div className="contact-info-label">India Operations &amp; Delivery</div>{"\n                    "}
-                    <div className="contact-info-value">Bengaluru, India<span className="contact-info-meta"><a href="https://jg.aryanservices.com/cdn-cgi/l/email-protection#d6bfb8b0b996bcb9b4bbb7b8b1bab9b4b7baf8b5b9bb"><span className="__cf_email__" data-cfemail="7d14131b123d17121f101c131a11121f1c11531e1210">[email protected]</span></a><br /><a href="tel:+919741426441">+91 97414 26441</a></span></div></div>{"\n              "}
+                    <div className="contact-info-value">Bengaluru, India<span className="contact-info-meta"><a href="https://jobmanglobal.com/cdn-cgi/l/email-protection#d6bfb8b0b996bcb9b4bbb7b8b1bab9b4b7baf8b5b9bb"><span className="__cf_email__" data-cfemail="7d14131b123d17121f101c131a11121f1c11531e1210">[email protected]</span></a><br /><a href="tel:+919741426441">+91 97414 26441</a></span></div></div>{"\n              "}
               </div>{"\n              "}
               <div className="contact-info-item">{"\n                "}
                 <span className="contact-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg></span>{"\n                "}
@@ -170,7 +170,7 @@ export default function ContactPage({ css, structuredData, interaction, cloudfla
               </div>{"\n"}
 {"\n              "}
               <div className="career-action-row career-icon-row">{"\n                "}
-                <a className="career-icon mail" href="https://jg.aryanservices.com/cdn-cgi/l/email-protection#3a595b485f5f48497a505558575b545d5655585b561459555705494f58505f594e07795b485f5f481f080a7b4a4a5653595b4e5355541f080a171f080a705558575b541f080a7d5655585b56" title="Email Resume">
+                <a className="career-icon mail" href="https://jobmanglobal.com/cdn-cgi/l/email-protection#3a595b485f5f48497a505558575b545d5655585b561459555705494f58505f594e07795b485f5f481f080a7b4a4a5653595b4e5355541f080a171f080a705558575b541f080a7d5655585b56" title="Email Resume">
                   <span className="career-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="M4 7l8 6 8-6" /></svg></span>
                   <span className="career-icon-text"><b>Email Resume to</b><span><span className="__cf_email__" data-cfemail="a5c6c4d7c0c0d7d6e5cfcac7c8c4cbc2c9cac7c4c98bc6cac8">[email protected]</span></span></span>
                 </a>{"\n                "}
@@ -211,12 +211,12 @@ export default function ContactPage({ css, structuredData, interaction, cloudfla
         <div className="wrap">{"\n          "}
           <div className="cxo-cta">
             <p>Planning to enter India or streamline domestic operations? Discuss your team size and get indicative commercials.</p>
-            <a className="cxo-cta-btn" href="contact.html#contact"><span>Book a 15-Min Scoping Call</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
+            <a className="cxo-cta-btn" href="/contact"><span>Book a 15-Min Scoping Call</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n    "}
     </main>{"\n    "}
-    <SiteFooter indiaEmailHref="https://jg.aryanservices.com/cdn-cgi/l/email-protection#fd94939b92bd97929f909c939a91929f9c91d39e9290" indiaEmailCode="d2bbbcb4bd92b8bdb0bfb3bcb5bebdb0b3befcb1bdbf" />{"\n"}
+    <SiteFooter indiaEmailHref="https://jobmanglobal.com/cdn-cgi/l/email-protection#fd94939b92bd97929f909c939a91929f9c91d39e9290" indiaEmailCode="d2bbbcb4bd92b8bdb0bfb3bcb5bebdb0b3befcb1bdbf" />{"\n"}
 {"\n    "}
     <script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script dangerouslySetInnerHTML={{ __html: interaction }} />{"\n  "}
   <script dangerouslySetInnerHTML={{ __html: cloudflare }} /></body>{"\n"}

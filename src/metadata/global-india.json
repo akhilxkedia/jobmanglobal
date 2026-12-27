@@ -4,7 +4,7 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://jg.aryanservices.com/#organization",
+      "@id": "https://jobmanglobal.com/#organization",
       "name": "Jobman Global",
       "legalName": "JBMN ASSOCIATES PRIVATE LIMITED",
       "taxID": "U78100KA2024PTC188225",
@@ -13,9 +13,9 @@
         "Jobman",
         "Jobman Global Business Services"
       ],
-      "url": "https://jg.aryanservices.com/",
-      "logo": "https://jg.aryanservices.com/logo%20with%20tagline.png",
-      "image": "https://jg.aryanservices.com/logo%20with%20tagline.png",
+      "url": "https://jobmanglobal.com/",
+      "logo": "https://jobmanglobal.com/logo%20with%20tagline.png",
+      "image": "https://jobmanglobal.com/logo%20with%20tagline.png",
       "description": "Your India Business Partner. Jobman Global helps international businesses enter, establish and operate in India via EOR and legal entity setup, and supports domestic Indian companies with talent, payroll, finance and compliance.",
       "foundingDate": "2022",
       "knowsAbout": [
@@ -84,7 +84,7 @@
         },
         {
           "@type": "Place",
-          "name": "Jobman Global \u2014 Europe Desk Regional Point of Contact",
+          "name": "Jobman Global \u2014 Global Desk Regional Point of Contact",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Basel",
@@ -122,7 +122,7 @@
         {
           "@type": "ContactPoint",
           "telephone": "+41-79-792-5200",
-          "contactType": "Europe Desk Regional Advisory",
+          "contactType": "Global Desk Regional Advisory",
           "areaServed": [
             "CH",
             "DE",
@@ -147,7 +147,7 @@
         {
           "@type": "Person",
           "name": "Stephan Buchli",
-          "jobTitle": "Partner, Europe Desk"
+          "jobTitle": "Partner, Global Desk"
         }
       ],
       "sameAs": [
@@ -158,21 +158,21 @@
     },
     {
       "@type": "WebSite",
-      "@id": "https://jg.aryanservices.com/#website",
-      "url": "https://jg.aryanservices.com/",
+      "@id": "https://jobmanglobal.com/#website",
+      "url": "https://jobmanglobal.com/",
       "name": "Jobman Global",
       "legalName": "JBMN ASSOCIATES PRIVATE LIMITED",
       "taxID": "U78100KA2024PTC188225",
       "identifier": "U78100KA2024PTC188225",
       "publisher": {
-        "@id": "https://jg.aryanservices.com/#organization"
+        "@id": "https://jobmanglobal.com/#organization"
       }
     },
     {
       "@type": "Service",
       "name": "Europe-India Business Desk & Regional Advisory",
       "provider": {
-        "@id": "https://jg.aryanservices.com/#organization"
+        "@id": "https://jobmanglobal.com/#organization"
       },
       "serviceType": "Europe-India Business Desk & Regional Advisory",
       "description": "Regional point of contact in Basel, Switzerland offering strategic European engagement, timezone coordination, and direct bridge to on-ground India delivery.",
