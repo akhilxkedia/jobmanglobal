@@ -95,7 +95,7 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261209.css" />{"\n  "}
   {"\n  "}
-  <script defer src="jg-assist.js%3Fv=20261209.1"></script>{"\n"}
+  <script defer src="jg-assist.js%3Fv=20261227.1"></script>{"\n"}
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
@@ -199,7 +199,7 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
                     <h3 id="leader-stephan-buchli">Stephan Buchli</h3>{"\n                  "}
                   </div>{"\n                  "}
                   <p>Stephan is a seasoned Swiss business strategist and enterprise leader with over 20 years of experience driving international growth, corporate transformation, and operational scaling across European mid-market enterprises and technology scale-ups. His background bridges high-level boardroom strategy with pragmatic operational execution.</p>{"\n                  "}
-                  <p>Holding an MBA in Strategy and Communication and executive credentials from INSEAD, Stephan leads Jobman Global’s Europe Desk from Basel, Switzerland. He serves as the primary strategic counterpart for European CXOs — providing timezone-friendly advisory, market-entry evaluation, and direct governance alignment with Jobman's on-ground delivery teams in Bengaluru.</p>{"\n                  "}
+                  <p>Holding an MBA in Strategy and Communication and executive credentials from INSEAD, Stephan leads Jobman Global’s Global Desk from Basel, Switzerland. He serves as the primary strategic counterpart for European CXOs — providing timezone-friendly advisory, market-entry evaluation, and direct governance alignment with Jobman's on-ground delivery teams in Bengaluru.</p>{"\n                  "}
                   <ul className="advisory-tags">{"\n                    "}
                     <li>Strategy</li>{"\n                    "}
                     <li>Growth</li>{"\n                    "}

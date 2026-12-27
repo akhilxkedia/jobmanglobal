@@ -7,7 +7,7 @@ export default function GlobalIndiaPage({ css, structuredData, interaction, clou
   <head>{"\n  "}
   <title>Global Desk | Jobman Global — International Access &amp; Operating Bridge for India Operations</title>{"\n  "}
   <meta name="description" content="Global Desk connecting Europe, North America, Middle East, and APAC to dedicated India operations. Strategic Swiss and Bengaluru presence ensuring seamless time-zone overlap, statutory compliance, and 15-hour delivery." />{"\n  "}
-  <meta name="keywords" content="Europe Desk Basel, Europe India business desk, India business setup for European companies, Europe India business, Switzerland India business desk, Stephan Buchli, Swiss companies entering India, European companies India entry, Basel point of contact" />{"\n  "}
+  <meta name="keywords" content="Global Desk Basel, Europe India business desk, India business setup for European companies, Europe India business, Switzerland India business desk, Stephan Buchli, Swiss companies entering India, European companies India entry, Basel point of contact" />{"\n  "}
   <link rel="canonical" href="https://jobmanglobal.com/global-india" />{"\n  "}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{"\n"}
 {"\n  "}
@@ -87,7 +87,7 @@ export default function GlobalIndiaPage({ css, structuredData, interaction, clou
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261209.css" />{"\n  "}
   {"\n  "}
-  <script defer src="jg-assist.js%3Fv=20261209.1"></script>{"\n"}
+  <script defer src="jg-assist.js%3Fv=20261227.1"></script>{"\n"}
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
@@ -197,7 +197,7 @@ export default function GlobalIndiaPage({ css, structuredData, interaction, clou
           <div className="dual-hub-grid">{"\n            "}
             <article className="dual-hub-card spot">{"\n              "}
               <span className="dual-hub-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg></span>{"\n              "}
-              <h3>Basel Europe Desk</h3>{"\n              "}
+              <h3>Basel Global Desk</h3>{"\n              "}
               <p className="dual-hub-sub">Switzerland (CET / GMT Aligned)</p>{"\n              "}
               <p>Direct stakeholder alignment, European time-zone accessibility, initial scoping, and transparent governance reporting for DACH, EU, and UK leadership.</p>{"\n            "}
             </article>{"\n            "}

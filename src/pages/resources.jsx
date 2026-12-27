@@ -87,7 +87,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
   <link rel="stylesheet" href="jg-assist.css%3Fv=20261209.css" />{"\n  "}
   {"\n  "}
-  <script defer src="jg-assist.js%3Fv=20261209.1"></script>{"\n"}
+  <script defer src="jg-assist.js%3Fv=20261227.1"></script>{"\n"}
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
@@ -754,8 +754,8 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
               <p>Jobman Global provides end-to-end support — from strategic advisory and location selection through entity registration, compliance setup, hiring, and ongoing operational management, depending on the engagement model chosen.</p>{"\n            "}
             </details>{"\n            "}
             <details>{"\n              "}
-              <summary>What is Jobman Global's Europe Desk?</summary>{"\n              "}
-              <p>The Europe Desk is a dedicated point of contact for European companies exploring India, providing region-specific guidance on market entry, partnership structuring, and ongoing advisory support from within Europe.</p>{"\n            "}
+              <summary>What is Jobman Global's Global Desk?</summary>{"\n              "}
+              <p>The Global Desk is a dedicated point of contact for European companies exploring India, providing region-specific guidance on market entry, partnership structuring, and ongoing advisory support from within Europe.</p>{"\n            "}
             </details>{"\n            "}
             <details>{"\n              "}
               <summary>How does Jobman Global support companies before they've made a firm decision to enter India?</summary>{"\n              "}

@@ -84,7 +84,7 @@
         },
         {
           "@type": "Place",
-          "name": "Jobman Global \u2014 Europe Desk Regional Point of Contact",
+          "name": "Jobman Global \u2014 Global Desk Regional Point of Contact",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Basel",
@@ -122,7 +122,7 @@
         {
           "@type": "ContactPoint",
           "telephone": "+41-79-792-5200",
-          "contactType": "Europe Desk Regional Advisory",
+          "contactType": "Global Desk Regional Advisory",
           "areaServed": [
             "CH",
             "DE",
@@ -147,7 +147,7 @@
         {
           "@type": "Person",
           "name": "Stephan Buchli",
-          "jobTitle": "Partner, Europe Desk"
+          "jobTitle": "Partner, Global Desk"
         }
       ],
       "sameAs": [
