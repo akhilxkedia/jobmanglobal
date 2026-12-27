@@ -426,9 +426,14 @@ document.querySelectorAll(".accordion-grid, .faq-list").forEach((group) => {
     root.querySelector("#eu-live-india-clock").textContent = `${String(indiaNow.getHours()).padStart(2,"0")}:${String(indiaNow.getMinutes()).padStart(2,"0")}`;
 
     if (yourHand && indiaHand) {
+      // Hands start at the inner ring so they never cross the centre readout.
+      const [yourX0, yourY0] = polar(96, yourHours);
       const [yourX, yourY] = polar(R_YOU - 8, yourHours);
+      yourHand.setAttribute("x1", yourX0); yourHand.setAttribute("y1", yourY0);
       yourHand.setAttribute("x2", yourX); yourHand.setAttribute("y2", yourY);
+      const [indiaX0, indiaY0] = polar(96, indiaHours);
       const [indiaX, indiaY] = polar(R_IND - 8, indiaHours);
+      indiaHand.setAttribute("x1", indiaX0); indiaHand.setAttribute("y1", indiaY0);
       indiaHand.setAttribute("x2", indiaX); indiaHand.setAttribute("y2", indiaY);
     }
   };

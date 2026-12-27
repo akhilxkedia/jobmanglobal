@@ -8,13 +8,13 @@ export default function FinanceAccountingPage({ css, structuredData, interaction
   <title>Finance &amp; Accounting Services in India | Jobman Global</title>{"\n  "}
   <meta name="description" content="Know your numbers. Run your business with confidence. Bookkeeping, MIS reporting, GST/TDS statutory coordination, payroll accounting, and audit preparation." />{"\n  "}
   <meta name="keywords" content="GST compliance India, Payroll outsourcing India, Accounting services India, bookkeeping India, GST filing India, TDS compliance, payroll accounting, outsourced CFO India, audit preparation India" />{"\n  "}
-  <link rel="canonical" href="finance-accounting.html" />{"\n  "}
+  <link rel="canonical" href="/finance-accounting" />{"\n  "}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{"\n"}
 {"\n  "}
   {/* OpenGraph / Facebook / LinkedIn */}{"\n  "}
   <meta property="og:site_name" content="Jobman Global" />{"\n  "}
   <meta property="og:type" content="article" />{"\n  "}
-  <meta property="og:url" content="https://jg.aryanservices.com/finance-accounting.html" />{"\n  "}
+  <meta property="og:url" content="https://jg.aryanservices.com/finance-accounting" />{"\n  "}
   <meta property="og:title" content={"Finance & Accounting Services in India | Jobman Global"} />{"\n  "}
   <meta property="og:description" content="Know your numbers. Run your business with confidence. Bookkeeping, MIS reporting, GST/TDS statutory coordination, payroll accounting, and audit preparation." />{"\n  "}
   <meta property="og:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n  "}
@@ -91,7 +91,7 @@ export default function FinanceAccountingPage({ css, structuredData, interaction
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
-    <a className="skip-link" href="finance-accounting.html#top">Skip to content</a>{"\n"}
+    <a className="skip-link" href="#top">Skip to content</a>{"\n"}
 {"\n    "}
     <SiteHeader />{"\n"}
 {"\n    "}
@@ -159,7 +159,7 @@ export default function FinanceAccountingPage({ css, structuredData, interaction
 {"\n          "}
           <div className="cxo-cta">{"\n            "}
             <p>Strengthen accounting, reporting, payroll and statutory compliance.</p>{"\n            "}
-            <a className="cxo-cta-btn" href="contact.html#contact"><span className="cxo-label">Discuss Your Finance Requirements</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
+            <a className="cxo-cta-btn" href="/contact"><span className="cxo-label">Discuss Your Finance Requirements</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}

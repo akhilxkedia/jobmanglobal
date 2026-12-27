@@ -20,13 +20,13 @@ export default function StaffingEorPage({ css, structuredData, interaction, clou
   <title>Employer of Record (EOR) &amp; Staffing in India | Jobman Global</title>{"\n  "}
   <meta name="description" content="Build your team in India without unnecessary complexity. EOR employment administration for international companies and flexible contract staffing for Indian businesses." />{"\n  "}
   <meta name="keywords" content="HR outsourcing services India, Payroll outsourcing India, EOR services in India, Employer of Record India, EOR India, PEO India, hire in India without entity, contract staffing India, third party payroll India, employee compliance India" />{"\n  "}
-  <link rel="canonical" href="staffing-eor.html" />{"\n  "}
+  <link rel="canonical" href="/staffing-eor" />{"\n  "}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{"\n"}
 {"\n  "}
   {/* OpenGraph / Facebook / LinkedIn */}{"\n  "}
   <meta property="og:site_name" content="Jobman Global" />{"\n  "}
   <meta property="og:type" content="article" />{"\n  "}
-  <meta property="og:url" content="https://jg.aryanservices.com/staffing-eor.html" />{"\n  "}
+  <meta property="og:url" content="https://jg.aryanservices.com/staffing-eor" />{"\n  "}
   <meta property="og:title" content={"Employer of Record (EOR) & Staffing in India | Jobman Global"} />{"\n  "}
   <meta property="og:description" content="Build your team in India without unnecessary complexity. EOR employment administration for international companies and flexible contract staffing for Indian businesses." />{"\n  "}
   <meta property="og:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n  "}
@@ -103,7 +103,7 @@ export default function StaffingEorPage({ css, structuredData, interaction, clou
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
-    <a className="skip-link" href="staffing-eor.html#top">Skip to content</a>{"\n"}
+    <a className="skip-link" href="#top">Skip to content</a>{"\n"}
 {"\n    "}
     <SiteHeader />{"\n"}
 {"\n    "}
@@ -243,7 +243,7 @@ export default function StaffingEorPage({ css, structuredData, interaction, clou
               <p>Combine EOR staff and AOR contractors under one unified monthly invoice. Provision laptops, local IT connectivity, and dedicated co-working desks as your India presence expands.</p>{"\n            "}
             </article>{"\n          "}
           </div>{"\n          "}
-          <div style={{ textAlign: "center", marginTop: "28px" }}><a href="resources.html#provider-table" style={{ fontWeight: "700", fontSize: "15px", color: "#d84315", display: "inline-flex", alignItems: "center", gap: "6px", textDecoration: "none" }}>Want to know what activities are covered in EOR →</a></div>{"\n          "}
+          <div style={{ textAlign: "center", marginTop: "28px" }}><a href="/resources#provider-table" style={{ fontWeight: "700", fontSize: "15px", color: "#d84315", display: "inline-flex", alignItems: "center", gap: "6px", textDecoration: "none" }}>Want to know what activities are covered in EOR →</a></div>{"\n          "}
           <StatutoryClarity heading="Statutory Clarity: EOR vs. Agent of Record (AOR)">
             <p style={{ margin: "0" }}>It is vital to distinguish employees from independent contractors to avoid severe statutory misclassification penalties under Indian law:</p>
             <p style={{ margin: "8px 0 0" }}><strong>EOR (For Statutory Employees):</strong>{" Full legal employment under Indian labour law. Includes statutory benefits, PF, ESI, gratuity, paid leave, and income tax deduction at source (Section 192). Best for full-time core contributors."}</p>
@@ -353,12 +353,12 @@ export default function StaffingEorPage({ css, structuredData, interaction, clou
             <li><strong>Hybrid ownership</strong>{" — you retain partial or full operational control, even as we manage the legal employment layer on your behalf."}</li>{"\n            "}
             <li><strong>Flexible contracts</strong>{" — permanent, temporary, or contract-to-hire, for both employees and associates."}</li>{"\n            "}
             <li><strong>Seamless transition</strong>{" — a direct, disruption-free handover to your own legal entity, whenever you're ready to incorporate."}</li>{"\n            "}
-            <li><a href="gcc.html#gcc-setup-overview"><strong>Beyond EOR</strong>{" — need dedicated, exclusive infrastructure? Explore our GCC delivery models — ODC, BOT, and Captive setup — built for teams ready to scale further. "}<span className="card-link">Explore GCC models →</span></a></li>{"\n          "}
+            <li><a href="/gcc"><strong>Beyond EOR</strong>{" — need dedicated, exclusive infrastructure? Explore our GCC delivery models — ODC, BOT, and Captive setup — built for teams ready to scale further. "}<span className="card-link">Explore GCC models →</span></a></li>{"\n          "}
           </ul>{"\n"}
 {"\n          "}
           <div className="cxo-cta">{"\n            "}
             <p>Operate in India without immediately establishing your own legal entity.</p>{"\n            "}
-            <a className="cxo-cta-btn" href="contact.html#contact"><span className="cxo-label">Explore EOR for Your India Team</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
+            <a className="cxo-cta-btn" href="/contact"><span className="cxo-label">Explore EOR for Your India Team</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}

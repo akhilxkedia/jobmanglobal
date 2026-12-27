@@ -4,17 +4,17 @@ The site uses React components to generate 11 standalone HTML pages. The build p
 
 ## Run locally
 
-Use Node.js 20 or newer and Python 3.
+Use Node.js 20 or newer.
 
 ```sh
 npm ci
 npm run build
-python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+npm run serve
 ```
 
 Open [http://localhost:8000](http://localhost:8000). After editing source files, rerun `npm run build` and refresh the browser.
 
-For deployment, run `npm ci` and `npm run build`, then publish `dist/` as the static site root. The build produces `index.html` and each existing `.html` route. Request-time rendering and SPA rewrite rules are unnecessary.
+For deployment, run `npm ci` and `npm run build`, then publish `dist/` as the static site root. The build produces one `.html` file per page, but the site uses clean URLs (`/company`, not `/company.html`). `public/.htaccess` (copied into `dist/`) tells the Apache/Hostinger server to serve `/company` from `company.html` and to 301-redirect any old `.html` address to its clean URL. `npm run serve` applies the same rules locally. Internal links must use clean paths such as `/contact#contact`, and `/` for the home page.
 
 ## Source layout
 

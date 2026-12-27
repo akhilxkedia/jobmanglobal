@@ -8,13 +8,13 @@ export default function WorkplaceSolutionsPage({ css, structuredData, interactio
   <title>Workplace &amp; Operational Solutions in India | Jobman Global</title>{"\n  "}
   <meta name="description" content="Everything around your business, taken care of. Office identification, IT connectivity, corporate insurance, expat relocation, and administrative vendor management." />{"\n  "}
   <meta name="keywords" content="Workplace solutions India, office lease India, IT setup India, expat relocation India, corporate insurance India, vendor management India" />{"\n  "}
-  <link rel="canonical" href="workplace-solutions.html" />{"\n  "}
+  <link rel="canonical" href="/workplace-solutions" />{"\n  "}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{"\n"}
 {"\n  "}
   {/* OpenGraph / Facebook / LinkedIn */}{"\n  "}
   <meta property="og:site_name" content="Jobman Global" />{"\n  "}
   <meta property="og:type" content="article" />{"\n  "}
-  <meta property="og:url" content="https://jg.aryanservices.com/workplace-solutions.html" />{"\n  "}
+  <meta property="og:url" content="https://jg.aryanservices.com/workplace-solutions" />{"\n  "}
   <meta property="og:title" content={"Workplace & Operational Solutions in India | Jobman Global"} />{"\n  "}
   <meta property="og:description" content="Everything around your business, taken care of. Office identification, IT connectivity, corporate insurance, expat relocation, and administrative vendor management." />{"\n  "}
   <meta property="og:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n  "}
@@ -91,7 +91,7 @@ export default function WorkplaceSolutionsPage({ css, structuredData, interactio
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
-    <a className="skip-link" href="workplace-solutions.html#top">Skip to content</a>{"\n"}
+    <a className="skip-link" href="#top">Skip to content</a>{"\n"}
 {"\n    "}
     <SiteHeader />{"\n"}
 {"\n    "}
@@ -157,7 +157,7 @@ export default function WorkplaceSolutionsPage({ css, structuredData, interactio
 {"\n          "}
           <div className="cxo-cta">{"\n            "}
             <p>Explore office, infrastructure and operational support suited to your team.</p>{"\n            "}
-            <a className="cxo-cta-btn" href="contact.html#contact"><span className="cxo-label">Plan Your India Workplace</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
+            <a className="cxo-cta-btn" href="/contact"><span className="cxo-label">Plan Your India Workplace</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}

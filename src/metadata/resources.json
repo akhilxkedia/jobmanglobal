@@ -236,7 +236,7 @@
     },
     {
       "@type": "ItemList",
-      "@id": "https://jg.aryanservices.com/resources.html#industry-insights",
+      "@id": "https://jg.aryanservices.com/resources#industry-insights",
       "name": "India Business Entry & Expansion Industry Research Reports",
       "description": "Curated industry benchmark publications, macroeconomic surveys, and regulatory guides from NASSCOM, EY, Invest India, Deloitte, AISHE, RBI, and Zinnov.",
       "itemListElement": [
@@ -280,7 +280,7 @@
     },
     {
       "@type": "DefinedTermSet",
-      "@id": "https://jg.aryanservices.com/resources.html#india-glossary",
+      "@id": "https://jg.aryanservices.com/resources#india-glossary",
       "name": "Plain-English India Business Glossary",
       "description": "Comprehensive definitions of India business setup, employment laws, and expansion terminology including EOR, PEO, AOR, GCC, BOT, MCA, and FEMA.",
       "hasDefinedTerm": [

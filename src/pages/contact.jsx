@@ -9,13 +9,13 @@ export default function ContactPage({ css, structuredData, interaction, cloudfla
   <title>Contact Us | Jobman Global — Your India Business Partner</title>{"\n  "}
   <meta name="description" content="Tell us what you want to build in India. Start a conversation with Jobman Global for market entry, EOR, legal entity setup, talent, and operational support." />{"\n  "}
   <meta name="keywords" content="Contact Jobman Global, talk to India expert, India business scoping call, hire in India contact" />{"\n  "}
-  <link rel="canonical" href="contact.html" />{"\n  "}
+  <link rel="canonical" href="/contact" />{"\n  "}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{"\n"}
 {"\n  "}
   {/* OpenGraph / Facebook / LinkedIn */}{"\n  "}
   <meta property="og:site_name" content="Jobman Global" />{"\n  "}
   <meta property="og:type" content="website" />{"\n  "}
-  <meta property="og:url" content="https://jg.aryanservices.com/contact.html" />{"\n  "}
+  <meta property="og:url" content="https://jg.aryanservices.com/contact" />{"\n  "}
   <meta property="og:title" content="Contact Us | Jobman Global — Your India Business Partner" />{"\n  "}
   <meta property="og:description" content="Tell us what you want to build in India. Start a conversation with Jobman Global for market entry, EOR, legal entity setup, talent, and operational support." />{"\n  "}
   <meta property="og:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n  "}
@@ -92,7 +92,7 @@ export default function ContactPage({ css, structuredData, interaction, cloudfla
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
-    <a className="skip-link" href="contact.html#top">Skip to content</a>{"\n"}
+    <a className="skip-link" href="#top">Skip to content</a>{"\n"}
 {"\n    "}
     <SiteHeader />{"\n"}
 {"\n    "}
@@ -211,7 +211,7 @@ export default function ContactPage({ css, structuredData, interaction, cloudfla
         <div className="wrap">{"\n          "}
           <div className="cxo-cta">
             <p>Planning to enter India or streamline domestic operations? Discuss your team size and get indicative commercials.</p>
-            <a className="cxo-cta-btn" href="contact.html#contact"><span>Book a 15-Min Scoping Call</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
+            <a className="cxo-cta-btn" href="/contact"><span>Book a 15-Min Scoping Call</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n    "}

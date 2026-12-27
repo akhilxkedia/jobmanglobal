@@ -8,13 +8,13 @@ export default function GlobalIndiaPage({ css, structuredData, interaction, clou
   <title>Global Desk | Jobman Global — International Access &amp; Operating Bridge for India Operations</title>{"\n  "}
   <meta name="description" content="Global Desk connecting Europe, North America, Middle East, and APAC to dedicated India operations. Strategic Swiss and Bengaluru presence ensuring seamless time-zone overlap, statutory compliance, and 15-hour delivery." />{"\n  "}
   <meta name="keywords" content="Europe Desk Basel, Europe India business desk, India business setup for European companies, Europe India business, Switzerland India business desk, Stephan Buchli, Swiss companies entering India, European companies India entry, Basel point of contact" />{"\n  "}
-  <link rel="canonical" href="global-india.html" />{"\n  "}
+  <link rel="canonical" href="/global-india" />{"\n  "}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{"\n"}
 {"\n  "}
   {/* OpenGraph / Facebook / LinkedIn */}{"\n  "}
   <meta property="og:site_name" content="Jobman Global" />{"\n  "}
   <meta property="og:type" content="article" />{"\n  "}
-  <meta property="og:url" content="https://jg.aryanservices.com/global-india.html" />{"\n  "}
+  <meta property="og:url" content="https://jg.aryanservices.com/global-india" />{"\n  "}
   <meta property="og:title" content={"Global Desk | Jobman Global — International Access & Operating Bridge for India Operations"} />{"\n  "}
   <meta property="og:description" content="Global Desk connecting Europe, North America, Middle East, and APAC to dedicated India operations. Strategic Swiss and Bengaluru presence ensuring seamless time-zone overlap, statutory compliance, and 15-hour delivery." />{"\n  "}
   <meta property="og:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n  "}
@@ -91,7 +91,7 @@ export default function GlobalIndiaPage({ css, structuredData, interaction, clou
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
-    <a className="skip-link" href="global-india.html#top">Skip to content</a>{"\n"}
+    <a className="skip-link" href="#top">Skip to content</a>{"\n"}
 {"\n    "}
     <SiteHeader />{"\n"}
 {"\n    "}
@@ -267,7 +267,7 @@ export default function GlobalIndiaPage({ css, structuredData, interaction, clou
           <h2 data-split="">Test one role for a quarter.</h2>{"\n          "}
           <div className="cxo-cta">
             <p>Position cross-border structuring (FEMA, transfer pricing, IP protection) as a bespoke briefing.</p>
-            <a className="cxo-cta-btn" href="contact.html#contact"><span>Schedule a Cross-Border Entry Briefing (Zurich/CET, EST, SGT, or IST)</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
+            <a className="cxo-cta-btn" href="/contact"><span>Schedule a Cross-Border Entry Briefing (Zurich/CET, EST, SGT, or IST)</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n    "}

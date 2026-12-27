@@ -16,13 +16,13 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
   <title>About Us | Jobman Global — Your India Business Partner</title>{"\n  "}
   <meta name="description" content="Built to make business in India simpler. Learn about Jobman Global’s integrated, India-led service model, leadership, and advisory network." />{"\n  "}
   <meta name="keywords" content="About Jobman Global, Akhil Kedia, Stephan Buchli, India business advisory, Jobman leadership, corporate governance India" />{"\n  "}
-  <link rel="canonical" href="company.html" />{"\n  "}
+  <link rel="canonical" href="/company" />{"\n  "}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{"\n"}
 {"\n  "}
   {/* OpenGraph / Facebook / LinkedIn */}{"\n  "}
   <meta property="og:site_name" content="Jobman Global" />{"\n  "}
   <meta property="og:type" content="article" />{"\n  "}
-  <meta property="og:url" content="https://jg.aryanservices.com/company.html" />{"\n  "}
+  <meta property="og:url" content="https://jg.aryanservices.com/company" />{"\n  "}
   <meta property="og:title" content="About Us | Jobman Global — Your India Business Partner" />{"\n  "}
   <meta property="og:description" content="Built to make business in India simpler. Learn about Jobman Global’s integrated, India-led service model, leadership, and advisory network." />{"\n  "}
   <meta property="og:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n  "}
@@ -99,7 +99,7 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
-    <a className="skip-link" href="company.html#company">Skip to company content</a>{"\n"}
+    <a className="skip-link" href="#company">Skip to company content</a>{"\n"}
 {"\n    "}
     <SiteHeader />{"\n"}
 {"\n    "}
@@ -310,7 +310,7 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
           </div>{"\n          "}
           <div className="cxo-cta">{"\n            "}
             <p>Frustrated with your current India service provider? Ask us about our <span style={{ whiteSpace: "nowrap" }}>Zero-Disruption</span> Migration Protocol →</p>{"\n            "}
-            <a className="cxo-cta-btn" href="contact.html#contact"><span className="cxo-label">Speak With Our Leadership Team</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
+            <a className="cxo-cta-btn" href="/contact"><span className="cxo-label">Speak With Our Leadership Team</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}

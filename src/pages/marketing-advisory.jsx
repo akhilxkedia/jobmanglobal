@@ -8,13 +8,13 @@ export default function MarketingAdvisoryPage({ css, structuredData, interaction
   <title>Market Entry &amp; Advisory in India | Jobman Global</title>{"\n  "}
   <meta name="description" content="Your India presence, built on the right foundation. Entity structure assessment, incorporation, GST, FEMA/RBI reporting, and compliance governance." />{"\n  "}
   <meta name="keywords" content="foreign subsidiary registration India, India business setup, Company registration in India for foreign companies, India market entry consulting, India market entry advisory, set up company in India, Indian subsidiary incorporation, FEMA compliance, RBI reporting India, POSH compliance, ROC filings" />{"\n  "}
-  <link rel="canonical" href="marketing-advisory.html" />{"\n  "}
+  <link rel="canonical" href="/marketing-advisory" />{"\n  "}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{"\n"}
 {"\n  "}
   {/* OpenGraph / Facebook / LinkedIn */}{"\n  "}
   <meta property="og:site_name" content="Jobman Global" />{"\n  "}
   <meta property="og:type" content="article" />{"\n  "}
-  <meta property="og:url" content="https://jg.aryanservices.com/marketing-advisory.html" />{"\n  "}
+  <meta property="og:url" content="https://jg.aryanservices.com/marketing-advisory" />{"\n  "}
   <meta property="og:title" content={"Market Entry & Advisory in India | Jobman Global"} />{"\n  "}
   <meta property="og:description" content="Your India presence, built on the right foundation. Entity structure assessment, incorporation, GST, FEMA/RBI reporting, and compliance governance." />{"\n  "}
   <meta property="og:image" content="https://jg.aryanservices.com/logo%20with%20tagline.png" />{"\n  "}
@@ -91,7 +91,7 @@ export default function MarketingAdvisoryPage({ css, structuredData, interaction
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
-    <a className="skip-link" href="marketing-advisory.html#top">Skip to content</a>{"\n"}
+    <a className="skip-link" href="#top">Skip to content</a>{"\n"}
 {"\n    "}
     <SiteHeader />{"\n"}
 {"\n    "}
@@ -258,7 +258,7 @@ export default function MarketingAdvisoryPage({ css, structuredData, interaction
 {"\n          "}
           <div className="cxo-cta">{"\n            "}
             <p>Evaluate your entry model, location, costs and compliance requirements.</p>{"\n            "}
-            <a className="cxo-cta-btn" href="contact.html#contact"><span className="cxo-label">Plan Your India Entry</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
+            <a className="cxo-cta-btn" href="/contact"><span className="cxo-label">Plan Your India Entry</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}
