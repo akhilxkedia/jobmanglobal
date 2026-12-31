@@ -2,10 +2,10 @@
 <html lang="en">
   <head><script>// Inlined at the very top of <head> by scripts/build.mjs.
 // Applies the saved theme BEFORE first paint, so there is no flash of the
-// wrong theme. Choice: "light" | "dark" | "system" (default).
+// wrong theme. Choice: "light" | "dark" (default) | "system".
 (function () {
-  var root = document.documentElement, choice = 'system';
-  try { choice = localStorage.getItem('jg-theme') || 'system'; } catch (e) {}
+  var root = document.documentElement, choice = 'dark';
+  try { choice = localStorage.getItem('jg-theme') || 'dark'; } catch (e) {}
   var dark = choice === 'dark' ||
     (choice === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
   root.setAttribute('data-theme', dark ? 'dark' : 'light');
@@ -2142,6 +2142,67 @@ section.services + section.why { padding-top: 0; }
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+/* Journey cards with photos (three audiences) */
+.journey-grid:has(.journey-card) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 4px; }
+.journey-grid article.journey-card {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-card);
+  border-radius: 14px;
+}
+.journey-grid article.journey-card:hover {
+  border-color: rgba(30, 116, 178, .35);
+  box-shadow: 0 18px 40px rgba(5, 45, 76, .12);
+}
+.journey-media {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--sand);
+}
+.journey-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .9s var(--out);
+}
+.journey-media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--vermilion), var(--flame));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .6s var(--out);
+}
+.journey-card:hover .journey-media img { transform: scale(1.05); }
+.journey-card:hover .journey-media::after { transform: scaleX(1); }
+.journey-body { display: flex; flex: 1; flex-direction: column; padding: 22px 22px 24px; }
+.journey-grid .journey-card h3 { margin: 0 0 8px; font-size: 21px; }
+.journey-grid .journey-card .journey-link {
+  padding-top: 18px;
+  color: var(--vermilion-text);
+  text-decoration: none;
+  transition: color .25s var(--ease), letter-spacing .35s var(--out);
+}
+.journey-grid .journey-card .journey-link:hover { color: var(--vermilion); letter-spacing: .01em; }
+@media (max-width: 980px) {
+  .journey-grid:has(.journey-card) { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .journey-grid article.journey-card { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .journey-media { aspect-ratio: auto; min-height: 100%; }
+}
+@media (max-width: 560px) {
+  .journey-grid article.journey-card { display: flex; }
+  .journey-media { aspect-ratio: 3 / 2; min-height: 0; }
+  .journey-body { padding: 18px 18px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-media img, .journey-media::after { transition: none; }
+  .journey-card:hover .journey-media img { transform: none; }
+}
 .journey-note {
   display: grid;
   grid-template-columns: 4px minmax(0, 1fr);
@@ -3492,6 +3553,300 @@ section.implementation-roadmap {
   .implementation-roadmap-steps li { gap: 14px; }
 }
 
+/* ============================================================
+   GLOBAL BUSINESS DESK (home)
+   ============================================================ */
+.home-gbd { background: var(--bone); }
+.home-gbd-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 4.5vw, 72px);
+  align-items: center;
+}
+.home-gbd-copy h2 { margin: 14px 0 0; text-wrap: balance; }
+.home-gbd-copy .lede { margin-top: 16px; max-width: 52ch; }
+.home-gbd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  padding: 13px 20px;
+  border: 1.5px solid var(--text-ink, var(--ink));
+  border-radius: 8px;
+  color: var(--text-ink, var(--ink));
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 600;
+  transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease), transform .35s var(--out);
+}
+.home-gbd-btn span { transition: transform .3s var(--out); }
+.home-gbd-btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; transform: translateY(-2px); }
+.home-gbd-btn:hover span { transform: translateX(4px); }
+.home-gbd-visual {
+  margin: 0;
+  padding: clamp(12px, 1.6vw, 20px);
+  border: 1px solid var(--line-card);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(5, 45, 76, .05), 0 18px 44px rgba(5, 45, 76, .10);
+}
+.home-gbd-visual img { display: block; width: 100%; height: auto; border-radius: 8px; }
+@media (max-width: 980px) {
+  .home-gbd-layout { grid-template-columns: minmax(0, 1fr); }
+  .home-gbd-copy .lede { max-width: none; }
+}
+
+/* ============================================================
+   ENGAGEMENT MODELS + DELIVERY MODES (home)
+   ============================================================ */
+.eng-group + .eng-group { margin-top: clamp(28px, 3.4vw, 44px); }
+.eng-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  color: var(--text-ink);
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+.eng-step span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--vermilion);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.eng-step::after { content: ""; flex: 1; height: 1px; background: var(--line-card); }
+
+.eng-models { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.eng-model {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px 22px;
+  overflow: hidden;
+  border: 1px solid var(--line-card);
+  border-radius: 14px;
+  background: var(--surface-card);
+  box-shadow: 0 1px 2px rgba(5, 45, 76, .04), 0 10px 28px rgba(5, 45, 76, .06);
+  transition: transform .45s var(--out), box-shadow .45s var(--out), border-color .35s var(--ease);
+}
+.eng-model::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--vermilion), var(--flame));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .55s var(--out);
+}
+.eng-model:hover { transform: translateY(-5px); border-color: rgba(30, 116, 178, .35); box-shadow: 0 18px 40px rgba(5, 45, 76, .12); }
+.eng-model:hover::before { transform: scaleX(1); }
+.eng-model h3 { margin: 16px 0 8px; color: var(--text-ink); font-size: 20px; font-weight: 700; line-height: 1.25; }
+.eng-model p { margin: 0; color: var(--on-bone-body); font-family: var(--body); font-size: 15px; line-height: 1.6; }
+.eng-model .eng-best {
+  margin-top: auto;
+  padding: 12px 14px;
+  border-left: 3px solid var(--vermilion);
+  border-radius: 0 8px 8px 0;
+  background: rgba(30, 116, 178, .06);
+  color: var(--on-bone-body);
+  font-size: 14px;
+}
+.eng-model > p:not(.eng-best) { margin-bottom: 18px; }
+.eng-best strong { color: var(--text-ink); font-weight: 700; }
+
+.eng-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: #fef3c7;
+  box-shadow: inset 0 0 0 1px #fcd34d;
+  color: #a16207;
+  transition: background .35s var(--ease), color .35s var(--ease), box-shadow .35s var(--ease), transform .45s var(--out);
+}
+.eng-icon svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.eng-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.eng-mode {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px dashed rgba(30, 116, 178, .35);
+  border-radius: 14px;
+  background: transparent;
+  transition: border-color .35s var(--ease), background .35s var(--ease);
+}
+.eng-mode:hover { border-style: solid; border-color: rgba(30, 116, 178, .45); background: var(--surface-card); }
+.eng-mode h3 { margin: 2px 0 6px; color: var(--text-ink); font-size: 18px; font-weight: 700; }
+.eng-mode p { margin: 0; color: var(--on-bone-body); font-family: var(--body); font-size: 14.5px; line-height: 1.55; }
+
+@media (max-width: 980px) {
+  .eng-models, .eng-modes { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eng-model, .eng-model::before, .eng-icon { transition: none; }
+  .eng-model:hover { transform: none; }
+}
+
+/* "Why choose" section: run the Jobman model animation (fragmented → one window) when in view */
+#engagement.in-view .struggle-stage-label, #engagement.in-view .struggle-lines .flow, #engagement.in-view .struggle-lines .direct, #engagement.in-view .struggle-lines .routed, #engagement.in-view .struggle-node, #engagement.in-view .struggle-split-ring, #engagement.in-view .struggle-status { animation-play-state: running; }
+
+/* ── Global Business Desk diagram (built in HTML so it follows the theme) ── */
+.gbd {
+  --gbd-line: #5b7896;
+  --gbd-accent: #c8411a;
+  --gbd-chip: #e8eef5;
+  --gbd-tile: #eef3f8;
+  --gbd-text: var(--text-ink);
+  --gbd-muted: var(--on-bone-soft);
+  --gbd-frame: var(--text-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: clamp(18px, 2.4vw, 30px);
+  text-align: center;
+}
+.gbd-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 0 14px;
+  color: var(--gbd-text);
+  font-family: var(--body);
+  font-size: clamp(12px, 1.15vw, 15px);
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.gbd-title::before,
+.gbd-title::after { content: ""; width: clamp(24px, 4vw, 52px); height: 2px; background: var(--gbd-accent); border-radius: 2px; }
+.gbd-title-lg { font-size: clamp(14px, 1.35vw, 18px); font-weight: 700; letter-spacing: .1em; }
+.gbd-corridors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.gbd-corridors span {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 8px 6px;
+  border-radius: 8px;
+  background: var(--gbd-chip);
+  color: var(--gbd-text);
+  font-size: clamp(12px, 1.05vw, 14.5px);
+  font-weight: 700;
+  line-height: 1.2;
+  transition: transform .3s var(--out), background .3s var(--ease), box-shadow .3s var(--ease);
+}
+.gbd-corridors span:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(5, 45, 76, .12); }
+/* bracket joining the four corridors, then a stem into the desk */
+.gbd-join {
+  position: relative;
+  height: 42px;
+  background:
+    linear-gradient(var(--gbd-line), var(--gbd-line)) calc(37.5% - 1px) 0 / 1.5px 20px no-repeat,
+    linear-gradient(var(--gbd-line), var(--gbd-line)) calc(62.5% + 1px) 0 / 1.5px 20px no-repeat;
+}
+.gbd-join::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12.5%;
+  right: 12.5%;
+  height: 20px;
+  border: 1.5px solid var(--gbd-line);
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+}
+.gbd-join::after,
+.gbd-stem::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 1.5px;
+  margin-left: -.75px;
+  background: var(--gbd-line);
+}
+.gbd-join::after { top: 20px; }
+.gbd-stem { position: relative; height: 28px; }
+.gbd-stem::before { top: 0; }
+/* a small glowing dot travels down each stem */
+.gbd-join i,
+.gbd-stem i {
+  position: absolute;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: var(--gbd-accent);
+  box-shadow: 0 0 8px var(--gbd-accent);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gbd-join i { animation: gbdDrop 2.8s ease-in infinite; --from: 18px; --to: 38px; }
+  .gbd-stem i { animation: gbdDrop 2.8s ease-in infinite 1.1s; --from: 0px; --to: 24px; }
+}
+@keyframes gbdDrop {
+  0% { top: var(--from); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { top: var(--to); opacity: 0; }
+}
+.gbd-desk {
+  padding: 16px clamp(12px, 1.6vw, 18px) clamp(12px, 1.6vw, 18px);
+  border: 1.5px solid var(--gbd-frame);
+  border-radius: 12px;
+}
+.gbd-offices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.gbd-office {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--gbd-tile);
+  text-align: left;
+  transition: transform .3s var(--out), box-shadow .3s var(--ease);
+}
+.gbd-office:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(5, 45, 76, .12); }
+.gbd-office img { flex: none; width: clamp(64px, 7vw, 96px); height: auto; border-radius: 8px; }
+.gbd-office div { display: grid; gap: 3px; padding-left: 12px; border-left: 2px solid var(--gbd-accent); }
+.gbd-office strong { color: var(--gbd-text); font-size: clamp(14px, 1.25vw, 17px); font-weight: 700; line-height: 1.2; }
+.gbd-office span { color: var(--gbd-muted); font-size: clamp(12px, 1vw, 14px); line-height: 1.35; }
+.gbd-hub {
+  display: grid;
+  gap: 4px;
+  align-self: center;
+  width: min(100%, 420px);
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 14px 30px rgba(5, 45, 76, .22);
+}
+.gbd-hub strong { font-size: clamp(16px, 1.7vw, 22px); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.gbd-hub span { font-size: clamp(12.5px, 1.1vw, 15px); opacity: .9; }
+@media (max-width: 560px) {
+  .gbd-corridors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gbd-join { display: none; }
+  .gbd-corridors { margin-bottom: 14px; }
+  .gbd-offices { grid-template-columns: minmax(0, 1fr); }
+}
+
 
 .cxo-cta {
   display: flex;
@@ -3717,6 +4072,196 @@ footer .footer-coord-body .footer-coord-name {
   color: inherit;
   letter-spacing: .02em;
 }
+
+/* Header: keep menu items and the CTA on one line on desktop */
+@media (min-width: 1061px) {
+  .main-nav > * { white-space: nowrap; flex-shrink: 0; }
+}
+@media (min-width: 1061px) and (max-width: 1240px) {
+  .main-nav { gap: 11px; font-size: 13px; }
+  .main-nav a.nav-cta-btn { padding-inline: 12px; }
+}
+/* Header: use the mobile (hamburger) menu up to 1060px, not just 900px,
+   so the full menu never squeezes the logo. Mirrors the 900px nav rules
+   in each page stylesheet, theme-dark.css and settings.css. */
+@media (min-width: 901px) and (max-width: 1060px) {
+  .nav-toggle { display: grid; }
+  .brand, .nav-toggle { position: relative; z-index: 46; }
+  .site-header:has(.main-nav.is-open) { background: var(--bone); border-bottom-color: transparent; }
+
+  .main-nav {
+    position: fixed;
+    z-index: 45;
+    inset: 0 0 auto;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 59px 14px 17px;
+    background: var(--bone);
+    box-shadow: 0 30px 60px rgba(5, 45, 76, .14);
+    font-size: 18px;
+  }
+  .main-nav.is-open { display: flex; }
+  .main-nav a { padding: 14px 0; border-bottom: 1px solid var(--hair-soft); color: var(--on-bone); }
+  .main-nav a::after { display: none; }
+  .main-nav a:last-child {
+    margin-top: 14px;
+    padding: 14px 14px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--bone);
+    text-align: center;
+  }
+  .nav-services { width: 100%; }
+  .services-toggle {
+    justify-content: space-between;
+    width: 100%;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--hair-soft);
+    color: var(--on-bone);
+    font-size: 18px;
+  }
+  .services-mega {
+    position: static;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-height: 0;
+    padding: 0;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: none;
+    transform: none;
+    transition: max-height .45s var(--out), padding .35s var(--ease);
+  }
+  .nav-services.is-open .services-mega {
+    max-height: 62vh;
+    padding: 14px 0 14px;
+    pointer-events: auto;
+    transform: none;
+  }
+  .mega-group { padding: 14px 0; }
+  .mega-group + .mega-group { border-top: 1px solid var(--hair-soft); border-left: 0; }
+  .main-nav .services-mega a,
+  .main-nav .services-mega a:last-child { padding: 11px 6px; border-bottom: 0; }
+  .site-settings { order: 1; margin-left: auto; z-index: 46; }
+  .site-header > .nav-toggle { order: 2; }
+  .settings-toggle { width: 46px; height: 46px; border-radius: 2px; }
+  .settings-panel { position: fixed; top: 72px; right: 14px; left: 14px; width: auto; }
+  html[data-theme="dark"]:not(#_) .main-nav { background: #04192c; box-shadow: 0 30px 60px rgba(0, 0, 0, .5); }
+  html[data-theme="dark"]:not(#_) .site-header:has(.main-nav.is-open) { background: #04192c; }
+  html[data-theme="dark"]:not(#_) .main-nav a:last-child:not(.nav-cta-btn) {
+    border-color: rgba(142, 197, 239, .45);
+    background: #0a3456;
+    color: #eaf0f6;
+  }
+}
+
+/* ============================================================
+   PRE-FOOTER CTA BANNER — single line, no icon, glowing gold
+   border that travels around the edge. Same on every page.
+   ============================================================ */
+@property --cxo-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+html:not(#_) main .cxo-cta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 16px 16px 16px 28px;
+  border: 0;
+  border-radius: 999px;
+  overflow: visible;
+  isolation: isolate;
+  background:
+    radial-gradient(420px 120px at 0% 50%, rgba(245, 180, 0, .10), transparent 70%),
+    linear-gradient(120deg, #0a4474 0%, var(--ink) 55%, var(--ink-deep) 100%);
+  box-shadow: 0 16px 40px rgba(5, 45, 76, .22), inset 0 0 0 1px rgba(245, 180, 0, .22);
+  text-align: start;
+}
+/* travelling gold edge (::before) and its soft glow (::after) */
+html:not(#_) main .cxo-cta::before,
+html:not(#_) main .cxo-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--cxo-a), transparent 0deg 220deg, rgba(245, 180, 0, .35) 260deg, #f5b400 310deg, #ffe08a 330deg, #f5b400 345deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  box-shadow: none;
+  pointer-events: none;
+}
+html:not(#_) main .cxo-cta::after {
+  inset: -3px;
+  padding: 5px;
+  filter: blur(8px);
+  opacity: .85;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(#_) main .cxo-cta::before,
+  html:not(#_) main .cxo-cta::after { animation: cxoTravel 4.5s linear infinite; }
+  html:not(#_) main .cxo-cta { animation: cxoGlow 3s ease-in-out infinite; }
+}
+@keyframes cxoTravel { to { --cxo-a: 360deg; } }
+@keyframes cxoGlow {
+  0%, 100% { box-shadow: 0 16px 40px rgba(5, 45, 76, .22), inset 0 0 0 1px rgba(245, 180, 0, .22), 0 0 0 0 rgba(245, 180, 0, 0); }
+  50%      { box-shadow: 0 16px 40px rgba(5, 45, 76, .22), inset 0 0 0 1px rgba(245, 180, 0, .3), 0 0 26px 2px rgba(245, 180, 0, .22); }
+}
+html:not(#_) main .cxo-cta p {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  color: #ffffff;
+  font: 600 15.5px/1.4 var(--display);
+  letter-spacing: -.005em;
+  white-space: nowrap;
+}
+html:not(#_) main .cxo-cta .cxo-cta-btn {
+  flex: none;
+  max-width: 330px;
+  min-height: 48px;
+  padding: 8px 24px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  line-height: 1.3;
+  text-align: center;
+  white-space: normal;
+}
+@media (max-width: 1279px) {
+  html:not(#_) main .cxo-cta { border-radius: 22px; }
+  html:not(#_) main .cxo-cta p { white-space: normal; }
+}
+@media (max-width: 760px) {
+  html:not(#_) main .cxo-cta { flex-direction: column; align-items: stretch; gap: 14px; padding: 20px; border-radius: 18px; text-align: center; }
+  html:not(#_) main .cxo-cta .cxo-cta-btn { width: 100%; white-space: normal; }
+}
+
+/* ---- Footer desks: phone and email on their own lines, each with an icon ---- */
+.footer-coord-contact { display: grid; gap: 8px; white-space: normal; }
+.footer-coord-line { display: inline-flex; align-items: center; gap: 10px; min-width: 0; min-height: 26px; }
+.footer-coord-line a { overflow-wrap: anywhere; }
+.footer-coord-ic { flex: none; width: 22px; height: 17px; color: var(--flame, #5a9fd4); }
+html[data-theme="dark"]:not(#_) .footer-coord-ic { color: #8ec5ef; }
 
 /* ============================================================
    HEADER SETTINGS MENU (theme: Light / Dark / System)
@@ -4334,7 +4879,6 @@ html[data-theme="dark"]:not(#_) main .leader-card [class*="tags"] li {
   color: #8ec5ef;
 }
 
-html[data-theme="dark"]:not(#_) main .cxo-cta { border-color: rgba(142, 197, 239, .22); }
 html[data-theme="dark"]:not(#_) main .cxo-cta :is(p, h2, h3, strong) { color: #ffffff; }
 html[data-theme="dark"]:not(#_) .site-footer { background: #031526; border-top-color: rgba(142, 197, 239, .14); }
 
@@ -4423,14 +4967,124 @@ html[data-theme="dark"]:not(#_) main .provider-table .vendors-replaced {
   border-top-color: rgba(148, 197, 255, .18) !important;
 }
 
-/* Office cards: keep white glyphs and light contact text in dark mode */
-html[data-theme="dark"]:not(#_) main .contact-info-item .contact-info-icon,
-html[data-theme="dark"]:not(#_) main .contact-info-item .contact-info-icon svg { color: #ffffff !important; stroke: #ffffff; }
+/* Office cards: light contact text in dark mode (icon look comes from icons.css) */
 html[data-theme="dark"]:not(#_) main .contact-info-item .contact-info-meta a { color: #f1f6fb !important; }
 
 /* About: framed leader photos — no light panel behind the frame */
 html[data-theme="dark"]:not(#_) main .leader-card .leader-photo.leader-photo-crop { background: transparent; }
 html[data-theme="dark"]:not(#_) main .leader-card .leader-photo.leader-photo-crop img { border-color: rgba(142, 197, 239, .22); box-shadow: 0 12px 28px rgba(0, 0, 0, .35); }
+
+/* Home: Global Business Desk diagram — navy glass card in dark mode */
+html[data-theme="dark"]:not(#_) main .home-gbd-visual {
+  border-color: rgba(142, 197, 239, .22);
+  background: linear-gradient(180deg, rgba(142, 197, 239, .08), rgba(142, 197, 239, .02)), #082c4a;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 18px 44px rgba(0, 0, 0, .35);
+}
+html[data-theme="dark"]:not(#_) main .gbd {
+  --gbd-line: rgba(142, 197, 239, .55);
+  --gbd-accent: #f5b400;
+  --gbd-chip: rgba(142, 197, 239, .12);
+  --gbd-tile: rgba(142, 197, 239, .08);
+  --gbd-text: #eaf0f6;
+  --gbd-muted: #c9d6e2;
+  --gbd-frame: rgba(142, 197, 239, .5);
+}
+html[data-theme="dark"]:not(#_) main .gbd-hub { background: linear-gradient(135deg, #1e74b2, #0a5289); box-shadow: 0 14px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(142, 197, 239, .35); }
+html[data-theme="dark"]:not(#_) main .gbd-corridors span:hover,
+html[data-theme="dark"]:not(#_) main .gbd-office:hover { box-shadow: 0 10px 22px rgba(0, 0, 0, .35); }
+html[data-theme="dark"]:not(#_) main .home-gbd-btn { border-color: #8ec5ef; color: #eaf0f6; }
+html[data-theme="dark"]:not(#_) main .home-gbd-btn:hover { background: #8ec5ef; border-color: #8ec5ef; color: #04192c; }
+
+/* Home: engagement models + delivery modes */
+html[data-theme="dark"]:not(#_) main .eng-step { color: #eaf0f6; }
+html[data-theme="dark"]:not(#_) main :is(.eng-model, .eng-model h3, .eng-mode h3, .eng-best strong) { color: #eaf0f6; }
+html[data-theme="dark"]:not(#_) main .eng-model { box-shadow: 0 14px 34px rgba(0, 0, 0, .3); }
+html[data-theme="dark"]:not(#_) main .eng-model .eng-best { background: rgba(142, 197, 239, .08); border-left-color: #8ec5ef; }
+html[data-theme="dark"]:not(#_) main .eng-mode { border-color: rgba(142, 197, 239, .3); }
+html[data-theme="dark"]:not(#_) main .eng-mode:hover { border-color: rgba(142, 197, 239, .5); }
+
+/* Our Story infographic (company) */
+html[data-theme="dark"]:not(#_) main .story-graphic { --story-ring: #04192c; }
+html[data-theme="dark"]:not(#_) main .story-tile { background: #082c4a; border-color: rgba(142, 197, 239, .2); box-shadow: 0 12px 28px rgba(0, 0, 0, .3); }
+html[data-theme="dark"]:not(#_) main .story-tile:hover { border-color: rgba(142, 197, 239, .55); }
+html[data-theme="dark"]:not(#_) main .story-tile strong { color: #eaf0f6; }
+html[data-theme="dark"]:not(#_) main .story-tile span { color: #8ec5ef; }
+html[data-theme="dark"]:not(#_) main .story-tile em { color: #c9d6e2; }
+html[data-theme="dark"]:not(#_) main .story-hub { box-shadow: 0 0 0 1px rgba(142, 197, 239, .3), 0 14px 30px rgba(0, 0, 0, .4); }
+html[data-theme="dark"]:not(#_) main .story-hub::after { border-color: rgba(142, 197, 239, .5); }
+
+/* About: community commitment */
+html[data-theme="dark"]:not(#_) main .community .lede.community-belief { color: #eaf0f6; }
+html[data-theme="dark"]:not(#_) main .community-body { color: #c9d6e2; }
+html[data-theme="dark"]:not(#_) main .community-body strong { color: #eaf0f6; }
+html[data-theme="dark"]:not(#_) main .community-trust-link { border-color: #8ec5ef; color: #8ec5ef; }
+html[data-theme="dark"]:not(#_):not(#_) main .community-trust-link:hover,
+html[data-theme="dark"]:not(#_):not(#_) main .community-trust-link:focus-visible { background: #8ec5ef; color: #04192c; }
+
+/* Resources: Growth Corridors cards (match Global Desk corridor cards) */
+html[data-theme="dark"]:not(#_) main .gc-card {
+  border-color: rgba(142, 197, 239, .16);
+  background: linear-gradient(180deg, rgba(142, 197, 239, .09) 0%, rgba(142, 197, 239, .02) 100%), rgba(4, 25, 44, .35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 14px 34px rgba(0, 0, 0, .18);
+}
+html[data-theme="dark"]:not(#_) main .gc-card:hover { border-color: rgba(142, 197, 239, .32); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 24px 48px rgba(0, 0, 0, .32), 0 0 36px rgba(90, 159, 212, .14); }
+html[data-theme="dark"]:not(#_) main .gc-card::before { background: radial-gradient(320px circle at var(--mx) var(--my), rgba(90, 159, 212, .22), transparent 60%); }
+html[data-theme="dark"]:not(#_) main .gc-card::after { background: radial-gradient(240px circle at var(--mx) var(--my), rgba(142, 197, 239, .95), transparent 65%); }
+html[data-theme="dark"]:not(#_) main .gc-card .gc-head h3 { color: #ffffff; }
+html[data-theme="dark"]:not(#_) main .gc-card .eu-corridor-icon::before { border-color: rgba(142, 197, 239, .4); }
+html[data-theme="dark"]:not(#_) main .gc-card .eu-corridor-icon::after { background: #8ec5ef; box-shadow: 0 0 10px rgba(142, 197, 239, .9); }
+html[data-theme="dark"]:not(#_) main .gc-route-start { border-color: #8ec5ef; }
+html[data-theme="dark"]:not(#_) main .gc-route-line { border-top-color: rgba(142, 197, 239, .45); }
+html[data-theme="dark"]:not(#_) main .gc-route-dot { background: #ffffff; box-shadow: 0 0 10px 2px rgba(142, 197, 239, .9); }
+
+html[data-theme="dark"]:not(#_):not(#_) main .cxo-cta p { color: #ffffff; }
+
+/* ── Shared icon badge ─────────────────────────────────────────────
+   One look for every card icon on the site (first built for the
+   homepage "Flexible engagement models" section).
+   Light: pale-yellow circle, gold ring, amber glyph.
+   Dark:  navy circle, gold ring, gold glyph.
+   Hover on the card (both themes): fills deep yellow, navy glyph.
+   Loaded last on every page so it wins over page and theme rules.
+   The small heading glyphs in the Resources ecosystem cards are left out. */
+html:not(#_):not(#_) main :is(.eng-icon, .service-icon, .staffing-icon, .market-entry-icon, .talent-why-icon, .em-icon, .eu-bridge-icon, .eu-corridor-icon, .eu-desk-icon, .dual-hub-icon, .contact-info-icon):not(.ecosystem-card *) {
+  display: grid;
+  place-items: center;
+  flex: none;
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 50%;
+  border: 0;
+  background: #fef3c7;
+  box-shadow: inset 0 0 0 1.5px #fcd34d;
+  color: #a16207;
+  transform: none;
+  transition: background .35s var(--ease, ease), color .35s var(--ease, ease), box-shadow .35s var(--ease, ease), transform .45s var(--out, ease);
+}
+html:not(#_):not(#_) main :is(.eng-icon, .service-icon, .staffing-icon, .market-entry-icon, .talent-why-icon, .em-icon, .eu-bridge-icon, .eu-corridor-icon, .eu-desk-icon, .dual-hub-icon, .contact-info-icon):not(.ecosystem-card *) svg {
+  color: inherit;
+  stroke: currentColor;
+}
+html:not(#_):not(#_) main :is(article, li, [class*="-card"], [class*="-item"]):hover :is(.eng-icon, .service-icon, .staffing-icon, .market-entry-icon, .talent-why-icon, .em-icon, .eu-bridge-icon, .eu-corridor-icon, .eu-desk-icon, .dual-hub-icon, .contact-info-icon):not(.ecosystem-card *) {
+  background: #f5b400;
+  box-shadow: 0 6px 18px rgba(245, 180, 0, .35);
+  color: #052d4c;
+  transform: scale(1.06);
+}
+html[data-theme="dark"]:not(#_):not(#_) main :is(.eng-icon, .service-icon, .staffing-icon, .market-entry-icon, .talent-why-icon, .em-icon, .eu-bridge-icon, .eu-corridor-icon, .eu-desk-icon, .dual-hub-icon, .contact-info-icon):not(.ecosystem-card *) {
+  background: #04192c;
+  box-shadow: inset 0 0 0 2px #f5b400;
+  color: #f5b400;
+}
+html[data-theme="dark"]:not(#_):not(#_) main :is(article, li, [class*="-card"], [class*="-item"]):hover :is(.eng-icon, .service-icon, .staffing-icon, .market-entry-icon, .talent-why-icon, .em-icon, .eu-bridge-icon, .eu-corridor-icon, .eu-desk-icon, .dual-hub-icon, .contact-info-icon):not(.ecosystem-card *) {
+  background: #f5b400;
+  box-shadow: 0 6px 18px rgba(245, 180, 0, .3);
+  color: #052d4c;
+  transform: scale(1.06);
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(#_):not(#_) main :is(.eng-icon, .service-icon, .staffing-icon, .market-entry-icon, .talent-why-icon, .em-icon, .eu-bridge-icon, .eu-corridor-icon, .eu-desk-icon, .dual-hub-icon, .contact-info-icon):not(.ecosystem-card *) { transition: none; transform: none !important; }
+}
 </style>
     <link rel="stylesheet" href="footer.css%3Fv=20261206.css"/>
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation"/>
@@ -4478,7 +5132,7 @@ html[data-theme="dark"]:not(#_) main .leader-card .leader-photo.leader-photo-cro
         <a href="/global-india">Global Desk</a>
         <a href="/resources">Resources</a>
         <a href="/contact">Contact</a>
-        <a class="nav-cta-btn" href="/contact">Book a 15-Min Scoping Call</a>
+        <a class="nav-cta-btn" href="/contact">Request a Scoping Call - 45 mins</a>
       </nav>
       <div class="site-settings">
         <button class="settings-toggle" type="button" aria-label="Settings" aria-haspopup="true" aria-expanded="false" aria-controls="site-settings-panel">
@@ -4513,7 +5167,7 @@ html[data-theme="dark"]:not(#_) main .leader-card .leader-photo.leader-photo-cro
             <p class="eyebrow">India-first delivery. Global reach.</p>
             <h1 data-split="">One Partner to Enter, Operate and Grow in India</h1>
             <p class="hero-copy">Jobman Global helps international companies establish and manage operations in India, while supporting Indian startups and established businesses with integrated people, finance, compliance and workplace solutions.</p>
-            <div class="hero-actions"><a class="cta-btn" href="/contact"><span>Book a 15-Min Scoping Call</span> <span class="cxo-arrow" aria-hidden="true">→</span></a><a class="cta-link" href="#services"><span>Explore our services</span> <span aria-hidden="true">→</span></a></div></div>
+            <div class="hero-actions"><a class="cta-btn" href="/contact"><span>Request an Introductory Call</span> <span class="cxo-arrow" aria-hidden="true">→</span></a><a class="cta-link" href="#services"><span>Explore our services</span> <span aria-hidden="true">→</span></a></div></div>
           <div class="aflow">
             <svg viewBox="0 0 900 520" focusable="false" aria-hidden="true">
               <circle class="ring" cx="510" cy="260" r="86"></circle>
@@ -4600,11 +5254,12 @@ html[data-theme="dark"]:not(#_) main .leader-card .leader-photo.leader-photo-cro
           <div class="section-heading">
             <p class="eyebrow">Where are you in your India journey?</p>
             <div>
-              <h2 data-split="">Enter India or Scale Within It. One Unified Engine.</h2>
+              <h2 data-split="">Different Business Journeys. One Trusted Operating Partner.</h2>
+              <p class="lede">Whether you are entering a new market, building your first team or improving an established operation, start at the stage that fits your business.</p>
             </div>
           </div>
 
-          <div class="journey-grid"><article class="spot"><h3>Foreign Companies Entering or Scaling in India</h3><p>Choose the right route into India: make your first hires through an Employer of Record (EOR), establish an Indian entity, or build a Global Capability Centre (GCC). Jobman Global helps you put that model into action, with support on foreign investment and FEMA compliance, transfer pricing, and cross-border tax and reporting requirements, as applicable to your setup.</p><a class="journey-link" href="/resources#entry-modes">Explore Entry Route →</a></article><article class="spot"><h3>Indian Startups &amp; Enterprises</h3><p>Put the right support in place as your business grows. Setting up HR and payroll for the first time, expanding your workforce across states, or bringing finance and compliance under one provider? Jobman Global can take on a single function or coordinate several, so your team spends less time managing vendors and more time running the business.</p><a class="journey-link" href="/resources#jobman-ecosystem">Check the ecosystem →</a></article></div>
+          <div class="journey-grid"><article class="spot journey-card"><figure class="journey-media"><img src="journey/international-businesses.jpg" alt="An international client team in a meeting room with a world map on screen" width="855" height="570" loading="lazy" decoding="async"/></figure><div class="journey-body"><h3>International businesses</h3><p>Test the market through EOR, establish your own legal entity or build a capability centre.</p><a class="journey-link" href="/resources#entry-modes">Explore India entry →</a></div></article><article class="spot journey-card"><figure class="journey-media"><img src="journey/indian-startups.jpg" alt="An Indian startup team planning together around a whiteboard" width="900" height="600" loading="lazy" decoding="async"/></figure><div class="journey-body"><h3>Indian startups</h3><p>Build the right team, financial discipline and operational foundations without overextending internal capacity.</p><a class="journey-link" href="/resources#jobman-ecosystem">Explore startup support →</a></div></article><article class="spot journey-card"><figure class="journey-media"><img src="journey/established-enterprises.jpg" alt="Leaders of an established Indian enterprise reviewing plans in a boardroom" width="900" height="600" loading="lazy" decoding="async"/></figure><div class="journey-body"><h3>Established enterprises</h3><p>Strengthen or scale talent, finance, governance and business operations through a coordinated partner.</p><a class="journey-link" href="#services">Explore enterprise solutions →</a></div></article></div>
           </div>
       </section>
 
@@ -4754,14 +5409,14 @@ html[data-theme="dark"]:not(#_) main .leader-card .leader-photo.leader-photo-cro
       <section class="engagement section-animate section-compact" id="engagement">
         <div class="wrap">
           <div class="engagement-intro"><div class="section-heading">
-            <p class="eyebrow">Why Companies Choose Jobman Global</p>
+            <p class="eyebrow">Why You Should Choose Jobman Global</p>
             <div>
-              <h2 data-split="">CURIOSITY BRIDGE</h2>
-              <p class="lede">Choosing between EOR and a wholly owned subsidiary—or migrating away from fragmented providers—depends on your 3-year roadmap.</p>
+              <h2 data-split="">Because managing India operations should not require managing multiple service providers</h2>
+              <p class="lede">Jobman Global brings market entry, people, compliance, finance and operational support under one accountable relationship—helping clients move faster, reduce coordination gaps and build a more dependable operating model.</p>
             </div>
-          </div><div class="struggle-flow struggle-flow-resolved" role="img" aria-label="HR, accounting, compliance, legal, IT and other vendors connect to the client through Jobman Global.">
-              <div class="struggle-stage-label initial">Fragmented reality · every vendor reaches the client</div>
-              <div class="struggle-stage-label resolved">The Jobman model · single accountable delivery framework</div>
+          </div><div class="struggle-flow" role="img" aria-label="Vendor relationships transform from fragmented direct client connections into one accountable path through Jobman Global.">
+              <div class="struggle-stage-label initial">Fragmented model · every vendor reaches the client</div>
+              <div class="struggle-stage-label resolved">The Jobman model · one accountable window</div>
               <div class="struggle-canvas">
                 <span class="struggle-vendor v1">HR function</span><span class="struggle-vendor v2">Accounting</span><span class="struggle-vendor v3">Compliance</span><span class="struggle-vendor v4">Legal</span><span class="struggle-vendor v5">IT</span><span class="struggle-vendor v6">Other vendors</span>
                 <svg class="struggle-lines" viewBox="0 0 650 400" preserveAspectRatio="none" aria-hidden="true">
@@ -4770,28 +5425,24 @@ html[data-theme="dark"]:not(#_) main .leader-card .leader-photo.leader-photo-cro
                 </svg>
                 <div class="struggle-split-ring" aria-hidden="true"></div><div class="struggle-node jobman">Jobman<br/>Global</div><div class="struggle-node client">Client</div>
               </div>
-              <div class="struggle-status">Unified People, Legal, Tax &amp; Operational Delivery</div>
-            </div></div><div class="engagement-cta"><a class="cta-btn" href="/resources#provider-comparison"><span>Check how many vendors you are dealing with</span> <span class="cxo-arrow" aria-hidden="true">→</span></a></div></div></section><div class="wrap"><hr class="engagement-divider roadmap-divider"/></div><section class="implementation-roadmap section-animate" id="implementation-roadmap" aria-labelledby="implementation-roadmap-heading"><div class="wrap implementation-roadmap-layout"><div class="implementation-roadmap-intro"><p class="eyebrow">Implementation Roadmap</p><h2 id="implementation-roadmap-heading">A clear path from requirement to reliable delivery.</h2><p class="lede">The scope may be specialised or multi-functional. The operating rhythm stays simple.</p></div><ol class="implementation-roadmap-steps" role="list"><li><span aria-hidden="true">01</span><div><h3>Assess</h3><p>Understand your objectives, operating model, location and compliance requirements.</p></div></li><li><span aria-hidden="true">02</span><div><h3>Plan</h3><p>Define the right services, responsibilities, timelines and commercial structure.</p></div></li><li><span aria-hidden="true">03</span><div><h3>Execute</h3><p>Implement the solution, track delivery and adapt it as your business evolves.</p></div></li></ol></div></section><div class="wrap"><hr class="engagement-divider roadmap-divider"/></div><section class="engagement section-animate section-compact">
+              <div class="struggle-status">Many functions · one partner · one window</div>
+            </div></div><div class="engagement-cta"><a class="cta-btn" href="/resources#provider-comparison"><span>Check how many vendors you are dealing with</span> <span class="cxo-arrow" aria-hidden="true">→</span></a></div></div></section><div class="wrap"><hr class="engagement-divider roadmap-divider"/></div><section class="engagement eng section-animate section-compact" id="engagement-models">
         <div class="wrap">
           <div class="section-heading">
             <p class="eyebrow">Flexible engagement models</p>
             <div>
-              <h2 data-split="">Built around how you work</h2>
-              <p class="lede">Every engagement adapts to your pace and priorities — whether project-based, dedicated, hybrid, on-site, or remote.</p>
+              <h2 data-split="">Engage us in the way that works for you.</h2>
+              <p class="lede">Select your engagement model, then choose the delivery mode that fits the assignment.</p>
             </div>
           </div>
 
-          <div class="engagement-grid">
-            <article class="spot model-card"><span class="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg></span><h3>Project-Based Engagement</h3><p>Fixed scope, timeline, and deliverables. Ideal when you need a defined outcome without committing to an ongoing relationship — a way to move forward even while your longer-term plans are still taking shape.</p><p class="model-best-for"><strong>Best for:</strong> one-off needs, pilots, or testing a function before scaling it.</p></article>
-            <article class="spot model-card"><span class="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"></circle><circle cx="17" cy="9" r="2.4"></circle><path d="M3 21v-1.5C3 16.5 5.7 15 9 15s6 1.5 6 4.5V21"></path><path d="M15.2 15.3c2.4.2 4.3 1.6 4.3 4.2V21"></path></svg></span><h3>Dedicated Team</h3><p>Full-time resources assigned exclusively to your account. They learn your business, follow your SOPs, and report to you directly — functioning as an extension of your own team, not a shared vendor resource.</p><p class="model-best-for"><strong>Best for:</strong> sustained workloads that need continuity and deep familiarity with your operations.</p></article>
-            <article class="spot model-card"><span class="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 7h12"></path><path d="M6 7l-3 6a3 3 0 0 0 6 0l-3-6zM18 7l-3 6a3 3 0 0 0 6 0l-3-6z"></path></svg></span><h3>Hybrid Model</h3><p>Strategic oversight stays with you; execution is handled by our team. Combine multiple services under one shared delivery structure, keeping decision-making in-house while we carry the operational load.</p><p class="model-best-for"><strong>Best for:</strong> companies that want control over direction without building out full execution capacity.</p></article>
-            <article class="spot model-card"><span class="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="17"></rect><rect x="13" y="10" width="8" height="11"></rect><path d="M6 8h2M6 12h2M6 16h2M16 14h2M16 18h2"></path></svg></span><h3>On-Site Support</h3><p>Our professionals work from your premises as an embedded part of your team — fully integrated with your culture, systems, and day-to-day processes, not just your org chart.</p><p class="model-best-for"><strong>Best for:</strong> functions that depend on physical presence or close, in-person collaboration.</p></article>
-            <article class="spot model-card"><span class="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 3.8 5.7 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.7-3.8-9S9.5 5.5 12 3z"></path></svg></span><h3>Remote Delivery</h3><p>Delivered through our in-house experts and a vetted network of specialist partners, coordinated within one structured ecosystem — full capability, without requiring anyone to be in the room.</p><p class="model-best-for"><strong>Best for:</strong> functions where output matters more than location, and you want access to specialist expertise without vendor overhead.</p></article>
-          </div>
+          <div class="eng-group"><p class="eng-step"><span aria-hidden="true">01</span>Flexible engagement models</p><div class="eng-models"><article class="eng-model"><span class="eng-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4"></path><path d="M5 4h11l-2 4 2 4H5"></path></svg></span><h3>Project-Based Engagement</h3><p>Defined scope, timelines and deliverables without an ongoing commitment.</p><p class="eng-best"><strong>Best for:</strong> One-off assignments, pilots and specific business needs.</p></article><article class="eng-model"><span class="eng-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></span><h3>Managed Operations</h3><p>You retain strategic control while we manage execution across one or multiple functions.</p><p class="eng-best"><strong>Best for:</strong> Businesses seeking operational flexibility without expanding internal teams.</p></article><article class="eng-model"><span class="eng-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><circle cx="17" cy="9" r="2.4"></circle><path d="M3 21v-1.5C3 16.5 5.7 15 9 15s6 1.5 6 4.5V21"></path><path d="M15.2 15.3c2.4.2 4.3 1.6 4.3 4.2V21"></path></svg></span><h3>Dedicated Team</h3><p>Exclusive resources aligned with your processes, working as an extension of your team.</p><p class="eng-best"><strong>Best for:</strong> Recurring workloads requiring continuity and operational familiarity.</p></article></div></div><div class="eng-group"><p class="eng-step"><span aria-hidden="true">02</span>Delivery Modes</p><div class="eng-modes"><article class="eng-mode"><span class="eng-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"></rect><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"></path></svg></span><div><h3>On-Site</h3><p>Our professionals work from your premises, integrating with your teams, systems and processes.</p></div></article><article class="eng-mode"><span class="eng-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span><div><h3>Remote</h3><p>Our in-house experts and specialist partners deliver through a coordinated, remote operating model.</p></div></article><article class="eng-mode"><span class="eng-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3"></path><path d="M20 16H7l3 3"></path></svg></span><div><h3>Hybrid</h3><p>A strategic blend of on-site and remote to suit the assignment</p></div></article></div></div>
         </div>
       </section>
 
-      <section class="resources section-animate" id="resources">
+      <section class="home-gbd section-animate section-compact" id="global-business-desk"><div class="wrap home-gbd-layout"><div class="home-gbd-copy"><p class="eyebrow">Global Business Desk</p><h2 data-split="">Global access. India-based execution.</h2><p class="lede">From Europe, North America, Asia-Pacific, the Middle East and other markets, we connect your leadership with India delivery. Our Basel liaison offers additional access for European clients.</p><a class="home-gbd-btn" href="/global-india">Explore the Global Business Desk <span aria-hidden="true">→</span></a></div><figure class="home-gbd-visual gbd" role="img" aria-label="Global business corridors (Europe, Americas, Asia-Pacific, Middle East and Africa) connect to the Global Business Desk (Basel desk for European liaison, Bengaluru desk for India advisory and coordination), which feeds the India execution hub of in-house teams and associate partners"><p class="gbd-title"><span>Global Business Corridors</span></p><div class="gbd-corridors"><span>Europe</span><span>Americas</span><span>Asia-Pacific</span><span>Middle East &amp; Africa</span></div><div class="gbd-join" aria-hidden="true"><i></i></div><div class="gbd-desk"><p class="gbd-title gbd-title-lg"><span>Global Business Desk</span></p><div class="gbd-offices"><div class="gbd-office"><img src="home/gbd-basel.jpg" alt="" width="172" height="128" loading="lazy" decoding="async"/><div><strong>Basel Desk</strong><span>European liaison</span></div></div><div class="gbd-office"><img src="home/gbd-bengaluru.jpg" alt="" width="176" height="118" loading="lazy" decoding="async"/><div><strong>Bengaluru Desk</strong><span>India advisory &amp; coordination</span></div></div></div></div><div class="gbd-stem" aria-hidden="true"><i></i></div><div class="gbd-hub"><strong>India Execution Hub</strong><span>In-house teams &amp; associate partners</span></div></figure></div></section>
+
+<section class="resources section-animate" id="resources">
         <div class="wrap">
           <div class="section-heading">
             <p class="eyebrow">Before You Decide</p>
@@ -4939,7 +5590,7 @@ html[data-theme="dark"]:not(#_) main .leader-card .leader-photo.leader-photo-cro
             </div>
             <div class="footer-coord-body">
               <div class="footer-coord-contact">
-                <a class="footer-coord-wa" href="https://wa.me/919741426441" target="_blank" rel="noopener noreferrer" aria-label="Chat with Indian Desk on WhatsApp" title="Chat on WhatsApp" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin:0 6px 0 0;border-radius:50%;background:#25d366;color:#fff;vertical-align:middle"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" style="width:13px;height:13px;display:block"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4c.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3z"></path></svg></a><a href="tel:+919741426441">+91 97414 26441</a> • <a href="https://jobmanglobal.com/cdn-cgi/l/email-protection#a3cacdc5cce3c9ccc1cec2cdc4cfccc1c2cf8dc0ccce"><span class="__cf_email__" data-cfemail="157c7b737a557f7a7778747b72797a7774793b767a78">[email protected]</span></a>
+                <span class="footer-coord-line"><a class="footer-coord-wa" href="https://wa.me/919741426441" target="_blank" rel="noopener noreferrer" aria-label="Chat with Indian Desk on WhatsApp" title="Chat on WhatsApp" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin:0;border-radius:50%;background:#25d366;color:#fff;vertical-align:middle"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" style="width:13px;height:13px;display:block"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4c.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3z"></path></svg></a><a href="tel:+919741426441">+91 97414 26441</a></span><span class="footer-coord-line"><svg class="footer-coord-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg><a href="https://jobmanglobal.com/cdn-cgi/l/email-protection#a3cacdc5cce3c9ccc1cec2cdc4cfccc1c2cf8dc0ccce"><span class="__cf_email__" data-cfemail="157c7b737a557f7a7778747b72797a7774793b767a78">[email protected]</span></a></span>
               </div>
             </div>
           </div>
@@ -4954,7 +5605,7 @@ html[data-theme="dark"]:not(#_) main .leader-card .leader-photo.leader-photo-cro
             </div>
             <div class="footer-coord-body">
               <div class="footer-coord-contact">
-                <a href="tel:+41797925200">+41 79 792 52 00</a> • <a href="mailto:info.europe@jobmanglobal.com">info.europe@jobmanglobal.com</a>
+                <span class="footer-coord-line"><svg class="footer-coord-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg><a href="tel:+41797925200">+41 79 792 52 00</a></span><span class="footer-coord-line"><svg class="footer-coord-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg><a href="mailto:info.europe@jobmanglobal.com">info.europe@jobmanglobal.com</a></span>
               </div>
             </div>
           </div>
@@ -5089,7 +5740,7 @@ const REVEAL = [
   ".pain-stack span", ".struggle-flow",
   ".service-grid article", ".market-entry-card", ".market-entry-checks li", ".market-entry-actions", ".staffing-stats", ".staffing-card", ".eor-diagram", ".eor-step", ".staffing-table-shell", ".staffing-fit-panel", ".finance-card", ".finance-value-grid article", ".workplace-card", ".workplace-value-grid article", ".gcc-narrative", ".gcc-card", ".gcc-comparison", ".gcc-phase", ".gcc-hub", ".gcc-partnership-layout ul", ".gcc-engagement", ".accordion-grid details",
   ".operating-card", ".operating-bridge", ".operating-table-cta", ".operating-advice", ".operating-checks li", ".operating-seamless",
-  ".engagement-grid article", ".company-grid article",
+  ".engagement-grid article", ".eng-model", ".eng-mode", ".company-grid article",
   ".why-grid span", ".timeline li",
   ".gcc-visual", ".promise-stack", ".gcc p",
   ".question-grid span", ".get-started-action > *", ".faq details",
@@ -5259,7 +5910,7 @@ document.querySelectorAll(".accordion-grid, .faq-list").forEach((group) => {
   var media = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
 
   function stored() {
-    try { return localStorage.getItem('jg-theme') || 'system'; } catch (e) { return 'system'; }
+    try { return localStorage.getItem('jg-theme') || 'dark'; } catch (e) { return 'dark'; }
   }
 
   function apply(choice, animate) {
