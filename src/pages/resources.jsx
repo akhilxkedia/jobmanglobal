@@ -372,13 +372,13 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
 {"\n                "}
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "24px", marginTop: "32px" }}>{"\n                  "}
                   {/* Corridor 1: EMEA */}{"\n                  "}
-                  <div style={{ background: "var(--surface-card)", border: "1px solid var(--line-card)", borderRadius: "10px", padding: "28px 24px", boxShadow: "0 8px 24px rgba(5,45,76,0.06)", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>{"\n                    "}
+                  <article className="gc-card" style={{ "--i": "0" }}>{"\n                    "}
                     <div>{"\n                      "}
                       <div className="corridor-tag-row" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>{"\n                        "}
                         <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: "4px", background: "#eff6ff", color: "#1d4ed8", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700", letterSpacing: "0.08em", textTransform: "uppercase" }}>EMEA Corridor</span>{"\n                        "}
                         <span style={{ fontSize: "12px", color: "var(--text-subtle)", fontFamily: "var(--mono)", fontWeight: "600" }}>Basel Anchor</span>{"\n                      "}
                       </div>{"\n                      "}
-                      <h3 style={{ color: "var(--text-ink)", fontSize: "19px", margin: "0 0 10px", fontWeight: "700" }}>Europe &amp; Middle East</h3>{"\n                      "}
+                      <div className="gc-head"><span className="eu-corridor-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z" /></svg></span><h3>Europe &amp; Middle East</h3></div>{"\n                      "}
                       <p style={{ fontSize: "14px", lineHeight: "1.65", color: "var(--on-bone-soft)", margin: "0 0 14px" }}>{"Anchored by Stephan Buchli in Basel, Switzerland, leveraging the landmark "}<strong>India–EFTA TEPA</strong>{" and UAE CEPA for zero-duty industrial access and seamless Swiss-Indian collaboration."}</p>{"\n                "}
                 {"\n                      "}
                       {/* Verified Data Chips */}{"\n                      "}
@@ -394,17 +394,17 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
                         <li>TEPA investment &amp; services compliance</li>{"\n                      "}
                       </ul>{"\n                    "}
                     </div>{"\n                    "}
-                    <a href="/global-india#coordinated-bridge" style={{ color: "var(--accent-text)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>How Europe–India Works →</a>{"\n                  "}
-                  </div>{"\n"}
+                    <a href="/global-india#coordinated-bridge" style={{ color: "var(--accent-text)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>How Europe–India Works →</a><span className="gc-route" aria-hidden="true"><i className="gc-route-start" /><i className="gc-route-line" /><i className="gc-route-dot" /><i className="gc-route-pin" /></span>{"\n                  "}
+                  </article>{"\n"}
 {"\n                  "}
                   {/* Corridor 2: North America */}{"\n                  "}
-                  <div style={{ background: "var(--surface-card)", border: "1px solid var(--line-card)", borderRadius: "10px", padding: "28px 24px", boxShadow: "0 8px 24px rgba(5,45,76,0.06)", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>{"\n                    "}
+                  <article className="gc-card" style={{ "--i": "1" }}>{"\n                    "}
                     <div>{"\n                      "}
                       <div className="corridor-tag-row" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>{"\n                        "}
                         <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: "4px", background: "#fef2f2", color: "#b91c1c", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700", letterSpacing: "0.08em", textTransform: "uppercase" }}>North America</span>{"\n                        "}
                         <span style={{ fontSize: "12px", color: "var(--text-subtle)", fontFamily: "var(--mono)", fontWeight: "600" }}>$239.6B Bilateral</span>{"\n                      "}
                       </div>{"\n                      "}
-                      <h3 style={{ color: "var(--text-ink)", fontSize: "19px", margin: "0 0 10px", fontWeight: "700" }}>US &amp; Canada Tech Scale</h3>{"\n                      "}
+                      <div className="gc-head"><span className="eu-corridor-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11" /><path d="M9 20v-6h6v6" /></svg></span><h3>US &amp; Canada Tech Scale</h3></div>{"\n                      "}
                       <p style={{ fontSize: "14px", lineHeight: "1.65", color: "var(--on-bone-soft)", margin: "0 0 14px" }}>Supporting fast-scaling US tech firms, healthcare innovators, and enterprise SaaS companies with rapid 5–10 day EOR team deployments and captive engineering centers.</p>{"\n                "}
                 {"\n                      "}
                       {/* Verified Data Chips */}{"\n                      "}
@@ -420,17 +420,17 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
                         <li>Turnkey captive engineering GCCs</li>{"\n                      "}
                       </ul>{"\n                    "}
                     </div>{"\n                    "}
-                    <a href="/staffing-eor" style={{ color: "var(--accent-text)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>Explore EOR Deployment →</a>{"\n                  "}
-                  </div>{"\n"}
+                    <a href="/staffing-eor" style={{ color: "var(--accent-text)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>Explore EOR Deployment →</a><span className="gc-route" aria-hidden="true"><i className="gc-route-start" /><i className="gc-route-line" /><i className="gc-route-dot" /><i className="gc-route-pin" /></span>{"\n                  "}
+                  </article>{"\n"}
 {"\n                  "}
                   {/* Corridor 3: APAC */}{"\n                  "}
-                  <div style={{ background: "var(--surface-card)", border: "1px solid var(--line-card)", borderRadius: "10px", padding: "28px 24px", boxShadow: "0 8px 24px rgba(5,45,76,0.06)", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>{"\n                    "}
+                  <article className="gc-card" style={{ "--i": "2" }}>{"\n                    "}
                     <div>{"\n                      "}
                       <div className="corridor-tag-row" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>{"\n                        "}
                         <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: "4px", background: "#ecfdf5", color: "#047857", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700", letterSpacing: "0.08em", textTransform: "uppercase" }}>APAC Corridor</span>{"\n                        "}
                         <span style={{ fontSize: "12px", color: "var(--text-subtle)", fontFamily: "var(--mono)", fontWeight: "600" }}>ECTA &amp; ASEAN</span>{"\n                      "}
                       </div>{"\n                      "}
-                      <h3 style={{ color: "var(--text-ink)", fontSize: "19px", margin: "0 0 10px", fontWeight: "700" }}>Australia, Singapore &amp; Asia</h3>{"\n                      "}
+                      <div className="gc-head"><span className="eu-corridor-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8" /><path d="M15 7h6v6" /></svg></span><h3>Australia, Singapore &amp; Asia</h3></div>{"\n                      "}
                       <p style={{ fontSize: "14px", lineHeight: "1.65", color: "var(--on-bone-soft)", margin: "0 0 14px" }}>{"Strengthened by the "}<strong>India–Australia ECTA</strong>{" and ASEAN bilateral agreements. We assist regional APAC HQs in Singapore, Sydney, and Tokyo with dual-shore talent architecture."}</p>{"\n                "}
                 {"\n                      "}
                       {/* Verified Data Chips */}{"\n                      "}
@@ -446,17 +446,17 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
                         <li>Singapore holding company &amp; FDI structuring</li>{"\n                      "}
                       </ul>{"\n                    "}
                     </div>{"\n                    "}
-                    <a href="/marketing-advisory" style={{ color: "var(--accent-text)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>Explore Entity Advisory →</a>{"\n                  "}
-                  </div>{"\n"}
+                    <a href="/marketing-advisory" style={{ color: "var(--accent-text)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>Explore Entity Advisory →</a><span className="gc-route" aria-hidden="true"><i className="gc-route-start" /><i className="gc-route-line" /><i className="gc-route-dot" /><i className="gc-route-pin" /></span>{"\n                  "}
+                  </article>{"\n"}
 {"\n                  "}
                   {/* Corridor 4: Growth Markets */}{"\n                  "}
-                  <div style={{ background: "var(--surface-card)", border: "1px solid var(--line-card)", borderRadius: "10px", padding: "28px 24px", boxShadow: "0 8px 24px rgba(5,45,76,0.06)", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>{"\n                    "}
+                  <article className="gc-card" style={{ "--i": "3" }}>{"\n                    "}
                     <div>{"\n                      "}
                       <div className="corridor-tag-row" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>{"\n                        "}
                         <span style={{ display: "inline-block", padding: "4px 10px", borderRadius: "4px", background: "#faf5ff", color: "#7e22ce", fontFamily: "var(--mono)", fontSize: "11px", fontWeight: "700", letterSpacing: "0.08em", textTransform: "uppercase" }}>Growth Markets</span>{"\n                        "}
                         <span style={{ fontSize: "12px", color: "var(--text-subtle)", fontFamily: "var(--mono)", fontWeight: "600" }}>DTAA Treaties</span>{"\n                      "}
                       </div>{"\n                      "}
-                      <h3 style={{ color: "var(--text-ink)", fontSize: "19px", margin: "0 0 10px", fontWeight: "700" }}>Global South &amp; Emerging Hubs</h3>{"\n                      "}
+                      <div className="gc-head"><span className="eu-corridor-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z" /><circle cx="12" cy="11" r="2.2" /></svg></span><h3>Global South &amp; Emerging Hubs</h3></div>{"\n                      "}
                       <p style={{ fontSize: "14px", lineHeight: "1.65", color: "var(--on-bone-soft)", margin: "0 0 14px" }}>Cross-border structuring for enterprises entering India's massive domestic consumer market from Latin America, Africa, and Central Asia via optimized Double Taxation Avoidance Agreements (DTAA).</p>{"\n                "}
                 {"\n                      "}
                       {/* Verified Data Chips */}{"\n                      "}
@@ -472,8 +472,8 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
                         <li>Consumer market testing via EOR models</li>{"\n                      "}
                       </ul>{"\n                    "}
                     </div>{"\n                    "}
-                    <a href="/contact" style={{ color: "var(--accent-text)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>Discuss Corridor Scoping →</a>{"\n                  "}
-                  </div>{"\n                "}
+                    <a href="/contact" style={{ color: "var(--accent-text)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>Discuss Corridor Scoping →</a><span className="gc-route" aria-hidden="true"><i className="gc-route-start" /><i className="gc-route-line" /><i className="gc-route-dot" /><i className="gc-route-pin" /></span>{"\n                  "}
+                  </article>{"\n                "}
                 </div>{"\n              "}
               </div>{"\n            "}
             </section>{"\n"}

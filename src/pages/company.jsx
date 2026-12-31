@@ -121,18 +121,14 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
               </a>{"\n            "}
             </div>{"\n          "}
           </div>{"\n          "}
-          <div className="company-hero-visual" aria-hidden="true">{"\n            "}
-            <div className="co-emblem">{"\n              "}
-              <span className="co-emblem-ring outer"></span>{"\n              "}
-              <span className="co-emblem-ring dashed"></span>{"\n              "}
-              <span className="co-emblem-ring inner"></span>{"\n              "}
-              <span className="co-emblem-dot d1"></span><span className="co-emblem-dot d2"></span><span className="co-emblem-dot d3"></span>{"\n              "}
-              <span className="co-emblem-core"><img src="jobman-mark.png" alt="" width="198" height="198" /></span>{"\n            "}
-            </div>{"\n            "}
-            <div className="co-badge">{"\n              "}
-              <strong>Est. 2022</strong>{"\n              "}
-              <small>Incorporated 2024</small>{"\n            "}
-            </div>{"\n          "}
+          <div className="company-hero-visual">{"\n            "}
+            <figure className="story-graphic hero-glance" aria-label="Jobman Global at a glance">{"\n                "}
+                <div className="story-tile"><strong>2022</strong><span>Founded</span></div>
+                <div className="story-tile"><strong>2024</strong><span>Incorporated</span></div>
+                <div className="story-tile"><strong>Bengaluru</strong><span>India Headquarters</span><em>Nationwide execution &amp; delivery</em></div>
+                <div className="story-tile"><strong>Basel (Switzerland)</strong><span>Global Client Desk</span><em>International liaison &amp; coordination</em></div>
+                <div className="story-hub"><img src="jobman-mark.png" alt="Jobman Global" width="198" height="198" decoding="async" /></div>{"\n              "}
+              </figure>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}
@@ -142,10 +138,10 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
           <div className="section-heading">{"\n            "}
             <p className="eyebrow">Our Story</p>{"\n            "}
             <div>{"\n              "}
-              <h2 data-split="">Built on a simple insight</h2>{"\n              "}
+              <h2 data-split="">The insight behind Jobman Global</h2>{"\n              "}
               <p className="lede">Jobman Global — founded in 2022 and incorporated in 2024 under the Indian Companies Act 2013 — was built on a direct operational reality: companies expanding or operating in India lose time, capital, and momentum when managing fragmented vendors across recruitment, payroll, legal structuring, and office facilities.</p>{"\n              "}
-              <p className="lede">When each provider operates in isolation, statutory gaps open up and accountability dissolves. The result is confusion, delays and zero accountability. We set out to change that. We replace disconnected vendor handoffs with a unified operating partner accountable for outcomes across the entire corporate lifecycle.</p>{"\n              "}
-              <p className="lede">When clients say, “I wish someone could take care of this too” — we aim to be the partner who already does.</p>{"\n            "}
+              <p className="lede">When each provider operates in isolation, statutory gaps open up and accountability dissolves. The result is confusion, delays and zero accountability. We set out to change that. We replace disconnected vendor handoffs with a unified operating ecosystem that bridge the gaps and holds accountability for the outcomes across the entire corporate lifecycle.</p>{"\n              "}
+              <p className="lede">At Jobman Global, we aim to be more than a service provider—we strive to be the trusted team you wish you had for every operational challenge. When clients say, “I wish someone could take care of this too,” we aim to be the partner who already does.</p>{"\n            "}
             </div>{"\n          "}
           </div>{"\n        "}
         </div>{"\n      "}
@@ -302,10 +298,11 @@ export default function CompanyPage({ css, structuredData, interaction, cloudfla
       <section className="community section-animate" id="community">{"\n        "}
         <div className="wrap">{"\n          "}
           <div className="section-heading">{"\n            "}
-            <p className="eyebrow">Our Commitment to the Community</p>{"\n            "}
-            <div>{"\n              "}
-              <p className="lede">At Jobman Global, we pledge to make community support an ongoing part of our work. We believe that financial hardship should not stand in the way of a child’s education or an adult’s chance to earn a livelihood. Our focus is on supporting initiatives that make education and practical skills training more accessible to people who face those barriers.</p>{"\n              "}
-              <p className="lede">Our founder, <strong>Akhil Kedia</strong>, also serves in an unpaid capacity as <strong>Director – Growth and Relations</strong> at <a className="community-link" href="https://ckctrust.org/" target="_blank" rel="noopener noreferrer"><strong>Chaitanya Kuteer Charitable Trust</strong></a> in Kannamangala, Bengaluru. The trust supports underprivileged children’s education and provides tuitions and vocational training, helping them develop skills they can use to earn a living and grow in life.</p>{"\n            "}
+            <div className="community-copy">{"\n              "}
+              <h2 data-split="">Our commitment to the community</h2>{"\n              "}
+              <p className="lede community-belief">We believe financial hardship should not stand in the way of a child’s education or an adult’s opportunity to earn a livelihood.</p>{"\n              "}
+              <p className="community-body">Jobman Global aims to support initiatives that improve access to education and practical skills training. Our founder, Akhil Kedia, also serves in an unpaid capacity as Director – Growth and Relations at <strong>Chaitanya Kuteer Charitable Trust</strong> in Kannamangala, Bengaluru. The Trust is a separate charitable organisation.</p>{"\n              "}
+              <a className="community-trust-link" href="https://ckctrust.org/" target="_blank" rel="noopener noreferrer">Learn about the trust <span aria-hidden="true">↗</span></a>{"\n            "}
             </div>{"\n          "}
           </div>{"\n          "}
           <div className="cxo-cta">{"\n            "}

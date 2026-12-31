@@ -36,7 +36,7 @@ export default function SiteHeader() {
         <a href="/global-india">Global Desk</a>{"\n        "}
         <a href="/resources">Resources</a>{"\n        "}
         <a href="/contact">Contact</a>{"\n        "}
-        <a className="nav-cta-btn" href="/contact">Book a 15-Min Scoping Call</a>{"\n      "}
+        <a className="nav-cta-btn" href="/contact">Request a Scoping Call - 45 mins</a>{"\n      "}
       </nav>{"\n      "}
       <div className="site-settings">{"\n        "}
         <button className="settings-toggle" type="button" aria-label="Settings" aria-haspopup="true" aria-expanded="false" aria-controls="site-settings-panel">{"\n          "}

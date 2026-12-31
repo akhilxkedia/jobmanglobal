@@ -2989,3 +2989,121 @@ main .gcc-phase-name {
 main .section-heading > div > .lede:last-child,
 main .section-heading > div > h2:last-child { margin-bottom: 0; }
 main .section-heading > div > h2 { margin-bottom: 12px; }
+
+/* ============================================================
+   WHAT WE EVALUATE — lively cards
+   Each card carries its own accent (--acc). Accent bar grows,
+   number badge fills, glow + watermark number on hover.
+   ============================================================ */
+.gcc-eval-card:nth-child(1) { --acc: #1e74b2; --acc-rgb: 30, 116, 178; }
+.gcc-eval-card:nth-child(2) { --acc: #0f9d8a; --acc-rgb: 15, 157, 138; }
+.gcc-eval-card:nth-child(3) { --acc: #e0a300; --acc-rgb: 224, 163, 0; }
+.gcc-eval-card:nth-child(4) { --acc: #7c5cd6; --acc-rgb: 124, 92, 214; }
+
+html:not(#_):not(#_) main .gcc-eval-card {
+  overflow: hidden;
+  isolation: isolate;
+  padding: 24px 22px 26px;
+  border-radius: 16px;
+  transition: transform .45s var(--out), box-shadow .45s var(--ease), border-color .35s var(--ease), background .35s var(--ease);
+}
+/* accent bar along the top: short at rest, full on hover */
+html:not(#_):not(#_) main .gcc-eval-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--acc), rgba(var(--acc-rgb), .35));
+  transform: scaleX(.22);
+  transform-origin: left;
+  transition: transform .6s var(--out);
+  z-index: 1;
+}
+/* soft corner glow + watermark number */
+html:not(#_):not(#_) main .gcc-eval-card::after {
+  content: attr(data-n);
+  position: absolute;
+  right: -6px;
+  bottom: -28px;
+  z-index: -1;
+  font-family: var(--display);
+  font-size: 128px;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(var(--acc-rgb), .08);
+  transition: transform .6s var(--out), color .4s var(--ease);
+}
+html:not(#_):not(#_) main .gcc-eval-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(var(--acc-rgb), .55);
+  box-shadow: 0 22px 44px rgba(var(--acc-rgb), .2);
+}
+html:not(#_):not(#_) main .gcc-eval-card:hover::before { transform: scaleX(1); }
+html:not(#_):not(#_) main .gcc-eval-card:hover::after { transform: translate(-8px, -10px) scale(1.06); color: rgba(var(--acc-rgb), .16); }
+
+html:not(#_):not(#_) main .gcc-eval-num {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(var(--acc-rgb), .12);
+  box-shadow: inset 0 0 0 1.5px rgba(var(--acc-rgb), .55);
+  color: var(--acc);
+  transition: background .35s var(--ease), color .35s var(--ease), transform .5s var(--out), box-shadow .35s var(--ease);
+}
+html:not(#_):not(#_) main .gcc-eval-card:hover .gcc-eval-num {
+  background: var(--acc);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(var(--acc-rgb), .4);
+  transform: rotate(-10deg) scale(1.08);
+}
+html:not(#_):not(#_) main .gcc-eval-card h3 { transition: color .35s var(--ease); }
+.gcc-eval-grid .gcc-eval-card { grid-template-columns: 42px minmax(0, 1fr); }
+
+/* resting pulse on the number badges so the row feels alive */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(#_):not(#_) main .gcc-eval-num { animation: gcc-eval-pulse 3.2s ease-in-out infinite; animation-delay: calc(var(--k, 0) * .8s); }
+  html:not(#_):not(#_) main .gcc-eval-card:hover .gcc-eval-num { animation: none; }
+}
+.gcc-eval-card:nth-child(2) { --k: 1; }
+.gcc-eval-card:nth-child(3) { --k: 2; }
+.gcc-eval-card:nth-child(4) { --k: 3; }
+@keyframes gcc-eval-pulse {
+  0%, 100% { box-shadow: inset 0 0 0 1.5px rgba(var(--acc-rgb), .55), 0 0 0 0 rgba(var(--acc-rgb), .35); }
+  50%      { box-shadow: inset 0 0 0 1.5px rgba(var(--acc-rgb), .55), 0 0 0 8px rgba(var(--acc-rgb), 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(#_):not(#_) main .gcc-eval-card,
+  html:not(#_):not(#_) main .gcc-eval-card::before,
+  html:not(#_):not(#_) main .gcc-eval-card::after,
+  html:not(#_):not(#_) main .gcc-eval-num { transition: none; }
+  html:not(#_):not(#_) main .gcc-eval-card:hover { transform: none; }
+}
+
+/* Light theme */
+html[data-theme="light"]:not(#_):not(#_) main .gcc-eval-card {
+  background: linear-gradient(180deg, rgba(var(--acc-rgb), .06), #ffffff 55%);
+  border: 1px solid var(--line-card);
+  box-shadow: 0 10px 26px rgba(5, 45, 76, .06);
+}
+html[data-theme="light"]:not(#_):not(#_) main .gcc-eval-card:hover { box-shadow: 0 22px 44px rgba(var(--acc-rgb), .18); border-color: rgba(var(--acc-rgb), .55); }
+html[data-theme="light"]:not(#_):not(#_) main .gcc-eval-card h3 { color: var(--text-ink); }
+html[data-theme="light"]:not(#_):not(#_) main .gcc-eval-card:hover h3 { color: var(--acc); }
+html[data-theme="light"]:not(#_):not(#_) main .gcc-eval-card:nth-child(3):hover h3 { color: #a16207; }
+html[data-theme="light"]:not(#_):not(#_) main .gcc-eval-card p { color: var(--on-bone-body); }
+
+/* Dark theme */
+html[data-theme="dark"]:not(#_):not(#_) main .gcc-eval-card {
+  background: linear-gradient(180deg, rgba(var(--acc-rgb), .16), rgba(8, 44, 74, .85) 60%);
+  border: 1px solid rgba(var(--acc-rgb), .28);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .25);
+}
+html[data-theme="dark"]:not(#_):not(#_) main .gcc-eval-card:hover { box-shadow: 0 24px 48px rgba(0, 0, 0, .35), 0 0 0 1px rgba(var(--acc-rgb), .5); }
+html[data-theme="dark"]:not(#_):not(#_) main .gcc-eval-card::after { color: rgba(var(--acc-rgb), .12); }
+html[data-theme="dark"]:not(#_):not(#_) main .gcc-eval-card:hover::after { color: rgba(var(--acc-rgb), .22); }
+html[data-theme="dark"]:not(#_):not(#_) main .gcc-eval-num { background: rgba(var(--acc-rgb), .18); color: #fff; }
+html[data-theme="dark"]:not(#_):not(#_) main .gcc-eval-card h3 { color: #eaf0f6; }
+html[data-theme="dark"]:not(#_):not(#_) main .gcc-eval-card p { color: #c9d6e2; }
+html:not(#_):not(#_) main .gcc-eval-card:nth-child(3):hover .gcc-eval-num { color: #052d4c; }

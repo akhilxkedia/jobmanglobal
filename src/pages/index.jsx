@@ -4,8 +4,8 @@ import SiteFooter from "../components/SiteFooter.js";
 function JobmanDeliveryDiagram({ resolved = false }) {
   return (
     <div className={resolved ? "struggle-flow struggle-flow-resolved" : "struggle-flow"} role="img" aria-label={resolved ? "HR, accounting, compliance, legal, IT and other vendors connect to the client through Jobman Global." : "Vendor relationships transform from fragmented direct client connections into one accountable path through Jobman Global."}>{"\n              "}
-      <div className="struggle-stage-label initial">Fragmented reality · every vendor reaches the client</div>{"\n              "}
-      <div className="struggle-stage-label resolved">The Jobman model · single accountable delivery framework</div>{"\n              "}
+      <div className="struggle-stage-label initial">Fragmented model · every vendor reaches the client</div>{"\n              "}
+      <div className="struggle-stage-label resolved">The Jobman model · one accountable window</div>{"\n              "}
       <div className="struggle-canvas">{"\n                "}
         <span className="struggle-vendor v1">HR function</span><span className="struggle-vendor v2">Accounting</span><span className="struggle-vendor v3">Compliance</span><span className="struggle-vendor v4">Legal</span><span className="struggle-vendor v5">IT</span><span className="struggle-vendor v6">Other vendors</span>{"\n                "}
         <svg className="struggle-lines" viewBox="0 0 650 400" preserveAspectRatio="none" aria-hidden="true">{"\n                  "}
@@ -14,7 +14,7 @@ function JobmanDeliveryDiagram({ resolved = false }) {
         </svg>{"\n                "}
         <div className="struggle-split-ring" aria-hidden="true"></div><div className="struggle-node jobman">Jobman<br />Global</div><div className="struggle-node client">Client</div>{"\n              "}
       </div>{"\n              "}
-      <div className="struggle-status">Unified People, Legal, Tax &amp; Operational Delivery</div>{"\n            "}
+      <div className="struggle-status">Many functions · one partner · one window</div>{"\n            "}
     </div>
   );
 }
@@ -122,7 +122,7 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
             <h1 data-split="">One Partner to Enter, Operate and Grow in India</h1>{"\n            "}
             <p className="hero-copy">Jobman Global helps international companies establish and manage operations in India, while supporting Indian startups and established businesses with integrated people, finance, compliance and workplace solutions.</p>{"\n            "}
             <div className="hero-actions">
-              <a className="cta-btn" href="/contact"><span>Book a 15-Min Scoping Call</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
+              <a className="cta-btn" href="/contact"><span>Request an Introductory Call</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
               <a className="cta-link" href="#services"><span>Explore our services</span>{" "}<span aria-hidden="true">→</span></a>
             </div>
           </div>{"\n          "}
@@ -213,20 +213,35 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
           <div className="section-heading">{"\n            "}
             <p className="eyebrow">Where are you in your India journey?</p>{"\n            "}
             <div>{"\n              "}
-              <h2 data-split="">Enter India or Scale Within It. One Unified Engine.</h2>{"\n            "}
+              <h2 data-split="">Different Business Journeys. One Trusted Operating Partner.</h2>{"\n              "}
+              <p className="lede">Whether you are entering a new market, building your first team or improving an established operation, start at the stage that fits your business.</p>{"\n            "}
             </div>{"\n          "}
           </div>{"\n"}
 {"\n          "}
           <div className="journey-grid">
-            <article className="spot">
-              <h3>Foreign Companies Entering or Scaling in India</h3>
-              <p>Choose the right route into India: make your first hires through an Employer of Record (EOR), establish an Indian entity, or build a Global Capability Centre (GCC). Jobman Global helps you put that model into action, with support on foreign investment and FEMA compliance, transfer pricing, and cross-border tax and reporting requirements, as applicable to your setup.</p>
-              <a className="journey-link" href="/resources#entry-modes">Explore Entry Route →</a>
+            <article className="spot journey-card">
+              <figure className="journey-media"><img src="journey/international-businesses.jpg" alt="An international client team in a meeting room with a world map on screen" width="855" height="570" loading="lazy" decoding="async" /></figure>
+              <div className="journey-body">
+                <h3>International businesses</h3>
+                <p>Test the market through EOR, establish your own legal entity or build a capability centre.</p>
+                <a className="journey-link" href="/resources#entry-modes">Explore India entry →</a>
+              </div>
             </article>
-            <article className="spot">
-              <h3>Indian Startups &amp; Enterprises</h3>
-              <p>Put the right support in place as your business grows. Setting up HR and payroll for the first time, expanding your workforce across states, or bringing finance and compliance under one provider? Jobman Global can take on a single function or coordinate several, so your team spends less time managing vendors and more time running the business.</p>
-              <a className="journey-link" href="/resources#jobman-ecosystem">Check the ecosystem →</a>
+            <article className="spot journey-card">
+              <figure className="journey-media"><img src="journey/indian-startups.jpg" alt="An Indian startup team planning together around a whiteboard" width="900" height="600" loading="lazy" decoding="async" /></figure>
+              <div className="journey-body">
+                <h3>Indian startups</h3>
+                <p>Build the right team, financial discipline and operational foundations without overextending internal capacity.</p>
+                <a className="journey-link" href="/resources#jobman-ecosystem">Explore startup support →</a>
+              </div>
+            </article>
+            <article className="spot journey-card">
+              <figure className="journey-media"><img src="journey/established-enterprises.jpg" alt="Leaders of an established Indian enterprise reviewing plans in a boardroom" width="900" height="600" loading="lazy" decoding="async" /></figure>
+              <div className="journey-body">
+                <h3>Established enterprises</h3>
+                <p>Strengthen or scale talent, finance, governance and business operations through a coordinated partner.</p>
+                <a className="journey-link" href="#services">Explore enterprise solutions →</a>
+              </div>
             </article>
           </div>{"\n          "}
         </div>{"\n      "}
@@ -379,13 +394,13 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
         <div className="wrap">{"\n          "}
           <div className="engagement-intro">
             <div className="section-heading">{"\n            "}
-              <p className="eyebrow">Why Companies Choose Jobman Global</p>{"\n            "}
+              <p className="eyebrow">Why You Should Choose Jobman Global</p>{"\n            "}
               <div>{"\n              "}
-                <h2 data-split="">CURIOSITY BRIDGE</h2>{"\n              "}
-                <p className="lede">Choosing between EOR and a wholly owned subsidiary—or migrating away from fragmented providers—depends on your 3-year roadmap.</p>{"\n            "}
+                <h2 data-split="">Because managing India operations should not require managing multiple service providers</h2>{"\n              "}
+                <p className="lede">Jobman Global brings market entry, people, compliance, finance and operational support under one accountable relationship—helping clients move faster, reduce coordination gaps and build a more dependable operating model.</p>{"\n            "}
               </div>{"\n          "}
             </div>
-            <JobmanDeliveryDiagram resolved />
+            <JobmanDeliveryDiagram />
           </div>
           <div className="engagement-cta">
             <a className="cta-btn" href="/resources#provider-comparison"><span>Check how many vendors you are dealing with</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
@@ -395,61 +410,84 @@ export default function IndexPage({ css, structuredData, interaction, cloudflare
       <div className="wrap">
         <hr className="engagement-divider roadmap-divider" />
       </div>
-      <section className="implementation-roadmap section-animate" id="implementation-roadmap" aria-labelledby="implementation-roadmap-heading">
-        <div className="wrap implementation-roadmap-layout">
-          <div className="implementation-roadmap-intro">
-            <p className="eyebrow">Implementation Roadmap</p>
-            <h2 id="implementation-roadmap-heading">A clear path from requirement to reliable delivery.</h2>
-            <p className="lede">The scope may be specialised or multi-functional. The operating rhythm stays simple.</p>
-          </div>
-          <ol className="implementation-roadmap-steps" role="list">
-            <li>
-              <span aria-hidden="true">01</span>
-              <div>
-                <h3>Assess</h3>
-                <p>Understand your objectives, operating model, location and compliance requirements.</p>
-              </div>
-            </li>
-            <li>
-              <span aria-hidden="true">02</span>
-              <div>
-                <h3>Plan</h3>
-                <p>Define the right services, responsibilities, timelines and commercial structure.</p>
-              </div>
-            </li>
-            <li>
-              <span aria-hidden="true">03</span>
-              <div>
-                <h3>Execute</h3>
-                <p>Implement the solution, track delivery and adapt it as your business evolves.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </section>
-      <div className="wrap">
-        <hr className="engagement-divider roadmap-divider" />
-      </div>
-      <section className="engagement section-animate section-compact">{"\n        "}
+      <section className="engagement eng section-animate section-compact" id="engagement-models">{"\n        "}
         <div className="wrap">{"\n          "}
           <div className="section-heading">{"\n            "}
             <p className="eyebrow">Flexible engagement models</p>{"\n            "}
             <div>{"\n              "}
-              <h2 data-split="">Built around how you work</h2>{"\n              "}
-              <p className="lede">Every engagement adapts to your pace and priorities — whether project-based, dedicated, hybrid, on-site, or remote.</p>{"\n            "}
+              <h2 data-split="">Engage us in the way that works for you.</h2>{"\n              "}
+              <p className="lede">Select your engagement model, then choose the delivery mode that fits the assignment.</p>{"\n            "}
             </div>{"\n          "}
           </div>{"\n"}
 {"\n          "}
-          <div className="engagement-grid">{"\n            "}
-            <article className="spot model-card"><span className="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg></span><h3>Project-Based Engagement</h3><p>Fixed scope, timeline, and deliverables. Ideal when you need a defined outcome without committing to an ongoing relationship — a way to move forward even while your longer-term plans are still taking shape.</p><p className="model-best-for"><strong>Best for:</strong>{" one-off needs, pilots, or testing a function before scaling it."}</p></article>{"\n            "}
-            <article className="spot model-card"><span className="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="7" r="3" /><circle cx="17" cy="9" r="2.4" /><path d="M3 21v-1.5C3 16.5 5.7 15 9 15s6 1.5 6 4.5V21" /><path d="M15.2 15.3c2.4.2 4.3 1.6 4.3 4.2V21" /></svg></span><h3>Dedicated Team</h3><p>Full-time resources assigned exclusively to your account. They learn your business, follow your SOPs, and report to you directly — functioning as an extension of your own team, not a shared vendor resource.</p><p className="model-best-for"><strong>Best for:</strong>{" sustained workloads that need continuity and deep familiarity with your operations."}</p></article>{"\n            "}
-            <article className="spot model-card"><span className="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v18M6 7h12" /><path d="M6 7l-3 6a3 3 0 0 0 6 0l-3-6zM18 7l-3 6a3 3 0 0 0 6 0l-3-6z" /></svg></span><h3>Hybrid Model</h3><p>Strategic oversight stays with you; execution is handled by our team. Combine multiple services under one shared delivery structure, keeping decision-making in-house while we carry the operational load.</p><p className="model-best-for"><strong>Best for:</strong>{" companies that want control over direction without building out full execution capacity."}</p></article>{"\n            "}
-            <article className="spot model-card"><span className="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="8" height="17" /><rect x="13" y="10" width="8" height="11" /><path d="M6 8h2M6 12h2M6 16h2M16 14h2M16 18h2" /></svg></span><h3>On-Site Support</h3><p>Our professionals work from your premises as an embedded part of your team — fully integrated with your culture, systems, and day-to-day processes, not just your org chart.</p><p className="model-best-for"><strong>Best for:</strong>{" functions that depend on physical presence or close, in-person collaboration."}</p></article>{"\n            "}
-            <article className="spot model-card"><span className="engagement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.5 3.8 5.7 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.7-3.8-9S9.5 5.5 12 3z" /></svg></span><h3>Remote Delivery</h3><p>Delivered through our in-house experts and a vetted network of specialist partners, coordinated within one structured ecosystem — full capability, without requiring anyone to be in the room.</p><p className="model-best-for"><strong>Best for:</strong>{" functions where output matters more than location, and you want access to specialist expertise without vendor overhead."}</p></article>{"\n          "}
+          <div className="eng-group">
+            <p className="eng-step"><span aria-hidden="true">01</span>Flexible engagement models</p>
+            <div className="eng-models">
+              <article className="eng-model">
+                <span className="eng-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4" /><path d="M5 4h11l-2 4 2 4H5" /></svg></span>
+                <h3>Project-Based Engagement</h3>
+                <p>Defined scope, timelines and deliverables without an ongoing commitment.</p>
+                <p className="eng-best"><strong>Best for:</strong> One-off assignments, pilots and specific business needs.</p>
+              </article>
+              <article className="eng-model">
+                <span className="eng-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1" /></svg></span>
+                <h3>Managed Operations</h3>
+                <p>You retain strategic control while we manage execution across one or multiple functions.</p>
+                <p className="eng-best"><strong>Best for:</strong> Businesses seeking operational flexibility without expanding internal teams.</p>
+              </article>
+              <article className="eng-model">
+                <span className="eng-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3" /><circle cx="17" cy="9" r="2.4" /><path d="M3 21v-1.5C3 16.5 5.7 15 9 15s6 1.5 6 4.5V21" /><path d="M15.2 15.3c2.4.2 4.3 1.6 4.3 4.2V21" /></svg></span>
+                <h3>Dedicated Team</h3>
+                <p>Exclusive resources aligned with your processes, working as an extension of your team.</p>
+                <p className="eng-best"><strong>Best for:</strong> Recurring workloads requiring continuity and operational familiarity.</p>
+              </article>
+            </div>
+          </div>
+          <div className="eng-group">
+            <p className="eng-step"><span aria-hidden="true">02</span>Delivery Modes</p>
+            <div className="eng-modes">
+              <article className="eng-mode">
+                <span className="eng-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1" /><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4" /></svg></span>
+                <div><h3>On-Site</h3><p>Our professionals work from your premises, integrating with your teams, systems and processes.</p></div>
+              </article>
+              <article className="eng-mode">
+                <span className="eng-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg></span>
+                <div><h3>Remote</h3><p>Our in-house experts and specialist partners deliver through a coordinated, remote operating model.</p></div>
+              </article>
+              <article className="eng-mode">
+                <span className="eng-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3" /><path d="M20 16H7l3 3" /></svg></span>
+                <div><h3>Hybrid</h3><p>A strategic blend of on-site and remote to suit the assignment</p></div>
+              </article>
+            </div>
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n"}
 {"\n      "}
+      <section className="home-gbd section-animate section-compact" id="global-business-desk">
+        <div className="wrap home-gbd-layout">
+          <div className="home-gbd-copy">
+            <p className="eyebrow">Global Business Desk</p>
+            <h2 data-split="">Global access. India-based execution.</h2>
+            <p className="lede">From Europe, North America, Asia-Pacific, the Middle East and other markets, we connect your leadership with India delivery. Our Basel liaison offers additional access for European clients.</p>
+            <a className="home-gbd-btn" href="/global-india">Explore the Global Business Desk <span aria-hidden="true">→</span></a>
+          </div>
+          <figure className="home-gbd-visual gbd" role="img" aria-label="Global business corridors (Europe, Americas, Asia-Pacific, Middle East and Africa) connect to the Global Business Desk (Basel desk for European liaison, Bengaluru desk for India advisory and coordination), which feeds the India execution hub of in-house teams and associate partners">
+            <p className="gbd-title"><span>Global Business Corridors</span></p>
+            <div className="gbd-corridors"><span>Europe</span><span>Americas</span><span>Asia-Pacific</span><span>Middle East &amp; Africa</span></div>
+            <div className="gbd-join" aria-hidden="true"><i /></div>
+            <div className="gbd-desk">
+              <p className="gbd-title gbd-title-lg"><span>Global Business Desk</span></p>
+              <div className="gbd-offices">
+                <div className="gbd-office"><img src="home/gbd-basel.jpg" alt="" width="172" height="128" loading="lazy" decoding="async" /><div><strong>Basel Desk</strong><span>European liaison</span></div></div>
+                <div className="gbd-office"><img src="home/gbd-bengaluru.jpg" alt="" width="176" height="118" loading="lazy" decoding="async" /><div><strong>Bengaluru Desk</strong><span>India advisory &amp; coordination</span></div></div>
+              </div>
+            </div>
+            <div className="gbd-stem" aria-hidden="true"><i /></div>
+            <div className="gbd-hub"><strong>India Execution Hub</strong><span>In-house teams &amp; associate partners</span></div>
+          </figure>
+        </div>
+      </section>{"\n"}
+{"\n"}
       <section className="resources section-animate" id="resources">{"\n        "}
         <div className="wrap">{"\n          "}
           <div className="section-heading">{"\n            "}
