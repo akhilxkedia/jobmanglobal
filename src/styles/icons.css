@@ -1,0 +1,46 @@
+/* ── Shared icon badge ─────────────────────────────────────────────
+   One look for every card icon on the site (first built for the
+   homepage "Flexible engagement models" section).
+   Light: pale-yellow circle, gold ring, amber glyph.
+   Dark:  navy circle, gold ring, gold glyph.
+   Hover on the card (both themes): fills deep yellow, navy glyph.
+   Loaded last on every page so it wins over page and theme rules.
+   The small heading glyphs in the Resources ecosystem cards are left out. */
+html:not(#_):not(#_) main :is(.eng-icon, .service-icon, .staffing-icon, .market-entry-icon, .talent-why-icon, .em-icon, .eu-bridge-icon, .eu-corridor-icon, .eu-desk-icon, .dual-hub-icon, .contact-info-icon):not(.ecosystem-card *) {
+  display: grid;
+  place-items: center;
+  flex: none;
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 50%;
+  border: 0;
+  background: #fef3c7;
+  box-shadow: inset 0 0 0 1.5px #fcd34d;
+  color: #a16207;
+  transform: none;
+  transition: background .35s var(--ease, ease), color .35s var(--ease, ease), box-shadow .35s var(--ease, ease), transform .45s var(--out, ease);
+}
+html:not(#_):not(#_) main :is(.eng-icon, .service-icon, .staffing-icon, .market-entry-icon, .talent-why-icon, .em-icon, .eu-bridge-icon, .eu-corridor-icon, .eu-desk-icon, .dual-hub-icon, .contact-info-icon):not(.ecosystem-card *) svg {
+  color: inherit;
+  stroke: currentColor;
+}
+html:not(#_):not(#_) main :is(article, li, [class*="-card"], [class*="-item"]):hover :is(.eng-icon, .service-icon, .staffing-icon, .market-entry-icon, .talent-why-icon, .em-icon, .eu-bridge-icon, .eu-corridor-icon, .eu-desk-icon, .dual-hub-icon, .contact-info-icon):not(.ecosystem-card *) {
+  background: #f5b400;
+  box-shadow: 0 6px 18px rgba(245, 180, 0, .35);
+  color: #052d4c;
+  transform: scale(1.06);
+}
+html[data-theme="dark"]:not(#_):not(#_) main :is(.eng-icon, .service-icon, .staffing-icon, .market-entry-icon, .talent-why-icon, .em-icon, .eu-bridge-icon, .eu-corridor-icon, .eu-desk-icon, .dual-hub-icon, .contact-info-icon):not(.ecosystem-card *) {
+  background: #04192c;
+  box-shadow: inset 0 0 0 2px #f5b400;
+  color: #f5b400;
+}
+html[data-theme="dark"]:not(#_):not(#_) main :is(article, li, [class*="-card"], [class*="-item"]):hover :is(.eng-icon, .service-icon, .staffing-icon, .market-entry-icon, .talent-why-icon, .em-icon, .eu-bridge-icon, .eu-corridor-icon, .eu-desk-icon, .dual-hub-icon, .contact-info-icon):not(.ecosystem-card *) {
+  background: #f5b400;
+  box-shadow: 0 6px 18px rgba(245, 180, 0, .3);
+  color: #052d4c;
+  transform: scale(1.06);
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(#_):not(#_) main :is(.eng-icon, .service-icon, .staffing-icon, .market-entry-icon, .talent-why-icon, .em-icon, .eu-bridge-icon, .eu-corridor-icon, .eu-desk-icon, .dual-hub-icon, .contact-info-icon):not(.ecosystem-card *) { transition: none; transform: none !important; }
+}

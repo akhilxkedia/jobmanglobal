@@ -9,7 +9,7 @@
   var media = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
 
   function stored() {
-    try { return localStorage.getItem('jg-theme') || 'system'; } catch (e) { return 'system'; }
+    try { return localStorage.getItem('jg-theme') || 'dark'; } catch (e) { return 'dark'; }
   }
 
   function apply(choice, animate) {

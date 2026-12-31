@@ -169,23 +169,6 @@ export default function GlobalIndiaPage({ css, structuredData, interaction, clou
         </div>{"\n      "}
       </section>{"\n"}
 {"\n"}
-      <section className="eu-section eu-corridors section-animate lit" id="regional-corridors">{"\n        "}
-        <div className="wrap">{"\n          "}
-          <div className="section-heading">{"\n            "}
-            <p className="eyebrow">Regional corridors</p>{"\n            "}
-            <div>{"\n              "}
-              <h2 data-split="">Different starting Points. One Destination: India</h2>{"\n            "}
-            </div>{"\n          "}
-          </div>{"\n          "}
-          <div className="eu-corridor-grid">{"\n"}
-            <article className="eu-corridor-card" style={{ "--i": "0" }}><span className="eu-corridor-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z" /></svg></span><h3>Europe</h3><p>Dedicated Basel access, regional context and direct connection with India delivery.</p><span className="eu-corridor-route" aria-hidden="true"><i className="eu-route-start" /><i className="eu-route-line" /><i className="eu-route-dot" /><i className="eu-route-pin" /></span></article>{"\n"}
-            <article className="eu-corridor-card" style={{ "--i": "1" }}><span className="eu-corridor-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11" /><path d="M9 20v-6h6v6" /></svg></span><h3>North America</h3><p>India team setup, operating support and structured handover across time zones.</p><span className="eu-corridor-route" aria-hidden="true"><i className="eu-route-start" /><i className="eu-route-line" /><i className="eu-route-dot" /><i className="eu-route-pin" /></span></article>{"\n"}
-            <article className="eu-corridor-card" style={{ "--i": "2" }}><span className="eu-corridor-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8" /><path d="M15 7h6v6" /></svg></span><h3>Asia-Pacific</h3><p>Regional expansion support with close working-day alignment.</p><span className="eu-corridor-route" aria-hidden="true"><i className="eu-route-start" /><i className="eu-route-line" /><i className="eu-route-dot" /><i className="eu-route-pin" /></span></article>{"\n"}
-            <article className="eu-corridor-card" style={{ "--i": "3" }}><span className="eu-corridor-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z" /><circle cx="12" cy="11" r="2.2" /></svg></span><h3>Middle East &amp; other markets</h3><p>Practical entry and operating support tailored to ownership and business activity.</p><span className="eu-corridor-route" aria-hidden="true"><i className="eu-route-start" /><i className="eu-route-line" /><i className="eu-route-dot" /><i className="eu-route-pin" /></span></article>{"\n"}
-          </div>{"\n        "}
-        </div>{"\n      "}
-      </section>{"\n"}
-{"\n"}
       <section className="eu-section section-animate dual-hub" id="dual-hub">{"\n        "}
         <div className="wrap">{"\n          "}
           <div className="section-heading">{"\n            "}
@@ -263,11 +246,9 @@ export default function GlobalIndiaPage({ css, structuredData, interaction, clou
     {"\n      "}
                   <section className="eu-cta section-animate">{"\n        "}
         <div className="wrap">{"\n          "}
-          <p className="eyebrow">Pilot-First · One Role · 90 Days</p>{"\n          "}
-          <h2 data-split="">Test one role for a quarter.</h2>{"\n          "}
           <div className="cxo-cta">
             <p>Position cross-border structuring (FEMA, transfer pricing, IP protection) as a bespoke briefing.</p>
-            <a className="cxo-cta-btn" href="/contact"><span>Schedule a Cross-Border Entry Briefing (Zurich/CET, EST, SGT, or IST)</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
+            <a className="cxo-cta-btn" href="/contact"><span>Schedule a Cross-Border Briefing</span>{" "}<span className="cxo-arrow" aria-hidden="true">→</span></a>
           </div>{"\n        "}
         </div>{"\n      "}
       </section>{"\n    "}

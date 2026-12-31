@@ -269,7 +269,6 @@ html[data-theme="dark"]:not(#_) main .leader-card [class*="tags"] li {
   color: #8ec5ef;
 }
 
-html[data-theme="dark"]:not(#_) main .cxo-cta { border-color: rgba(142, 197, 239, .22); }
 html[data-theme="dark"]:not(#_) main .cxo-cta :is(p, h2, h3, strong) { color: #ffffff; }
 html[data-theme="dark"]:not(#_) .site-footer { background: #031526; border-top-color: rgba(142, 197, 239, .14); }
 
@@ -358,11 +357,74 @@ html[data-theme="dark"]:not(#_) main .provider-table .vendors-replaced {
   border-top-color: rgba(148, 197, 255, .18) !important;
 }
 
-/* Office cards: keep white glyphs and light contact text in dark mode */
-html[data-theme="dark"]:not(#_) main .contact-info-item .contact-info-icon,
-html[data-theme="dark"]:not(#_) main .contact-info-item .contact-info-icon svg { color: #ffffff !important; stroke: #ffffff; }
+/* Office cards: light contact text in dark mode (icon look comes from icons.css) */
 html[data-theme="dark"]:not(#_) main .contact-info-item .contact-info-meta a { color: #f1f6fb !important; }
 
 /* About: framed leader photos — no light panel behind the frame */
 html[data-theme="dark"]:not(#_) main .leader-card .leader-photo.leader-photo-crop { background: transparent; }
 html[data-theme="dark"]:not(#_) main .leader-card .leader-photo.leader-photo-crop img { border-color: rgba(142, 197, 239, .22); box-shadow: 0 12px 28px rgba(0, 0, 0, .35); }
+
+/* Home: Global Business Desk diagram — navy glass card in dark mode */
+html[data-theme="dark"]:not(#_) main .home-gbd-visual {
+  border-color: rgba(142, 197, 239, .22);
+  background: linear-gradient(180deg, rgba(142, 197, 239, .08), rgba(142, 197, 239, .02)), #082c4a;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 18px 44px rgba(0, 0, 0, .35);
+}
+html[data-theme="dark"]:not(#_) main .gbd {
+  --gbd-line: rgba(142, 197, 239, .55);
+  --gbd-accent: #f5b400;
+  --gbd-chip: rgba(142, 197, 239, .12);
+  --gbd-tile: rgba(142, 197, 239, .08);
+  --gbd-text: #eaf0f6;
+  --gbd-muted: #c9d6e2;
+  --gbd-frame: rgba(142, 197, 239, .5);
+}
+html[data-theme="dark"]:not(#_) main .gbd-hub { background: linear-gradient(135deg, #1e74b2, #0a5289); box-shadow: 0 14px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(142, 197, 239, .35); }
+html[data-theme="dark"]:not(#_) main .gbd-corridors span:hover,
+html[data-theme="dark"]:not(#_) main .gbd-office:hover { box-shadow: 0 10px 22px rgba(0, 0, 0, .35); }
+html[data-theme="dark"]:not(#_) main .home-gbd-btn { border-color: #8ec5ef; color: #eaf0f6; }
+html[data-theme="dark"]:not(#_) main .home-gbd-btn:hover { background: #8ec5ef; border-color: #8ec5ef; color: #04192c; }
+
+/* Home: engagement models + delivery modes */
+html[data-theme="dark"]:not(#_) main .eng-step { color: #eaf0f6; }
+html[data-theme="dark"]:not(#_) main :is(.eng-model, .eng-model h3, .eng-mode h3, .eng-best strong) { color: #eaf0f6; }
+html[data-theme="dark"]:not(#_) main .eng-model { box-shadow: 0 14px 34px rgba(0, 0, 0, .3); }
+html[data-theme="dark"]:not(#_) main .eng-model .eng-best { background: rgba(142, 197, 239, .08); border-left-color: #8ec5ef; }
+html[data-theme="dark"]:not(#_) main .eng-mode { border-color: rgba(142, 197, 239, .3); }
+html[data-theme="dark"]:not(#_) main .eng-mode:hover { border-color: rgba(142, 197, 239, .5); }
+
+/* Our Story infographic (company) */
+html[data-theme="dark"]:not(#_) main .story-graphic { --story-ring: #04192c; }
+html[data-theme="dark"]:not(#_) main .story-tile { background: #082c4a; border-color: rgba(142, 197, 239, .2); box-shadow: 0 12px 28px rgba(0, 0, 0, .3); }
+html[data-theme="dark"]:not(#_) main .story-tile:hover { border-color: rgba(142, 197, 239, .55); }
+html[data-theme="dark"]:not(#_) main .story-tile strong { color: #eaf0f6; }
+html[data-theme="dark"]:not(#_) main .story-tile span { color: #8ec5ef; }
+html[data-theme="dark"]:not(#_) main .story-tile em { color: #c9d6e2; }
+html[data-theme="dark"]:not(#_) main .story-hub { box-shadow: 0 0 0 1px rgba(142, 197, 239, .3), 0 14px 30px rgba(0, 0, 0, .4); }
+html[data-theme="dark"]:not(#_) main .story-hub::after { border-color: rgba(142, 197, 239, .5); }
+
+/* About: community commitment */
+html[data-theme="dark"]:not(#_) main .community .lede.community-belief { color: #eaf0f6; }
+html[data-theme="dark"]:not(#_) main .community-body { color: #c9d6e2; }
+html[data-theme="dark"]:not(#_) main .community-body strong { color: #eaf0f6; }
+html[data-theme="dark"]:not(#_) main .community-trust-link { border-color: #8ec5ef; color: #8ec5ef; }
+html[data-theme="dark"]:not(#_):not(#_) main .community-trust-link:hover,
+html[data-theme="dark"]:not(#_):not(#_) main .community-trust-link:focus-visible { background: #8ec5ef; color: #04192c; }
+
+/* Resources: Growth Corridors cards (match Global Desk corridor cards) */
+html[data-theme="dark"]:not(#_) main .gc-card {
+  border-color: rgba(142, 197, 239, .16);
+  background: linear-gradient(180deg, rgba(142, 197, 239, .09) 0%, rgba(142, 197, 239, .02) 100%), rgba(4, 25, 44, .35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 14px 34px rgba(0, 0, 0, .18);
+}
+html[data-theme="dark"]:not(#_) main .gc-card:hover { border-color: rgba(142, 197, 239, .32); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 24px 48px rgba(0, 0, 0, .32), 0 0 36px rgba(90, 159, 212, .14); }
+html[data-theme="dark"]:not(#_) main .gc-card::before { background: radial-gradient(320px circle at var(--mx) var(--my), rgba(90, 159, 212, .22), transparent 60%); }
+html[data-theme="dark"]:not(#_) main .gc-card::after { background: radial-gradient(240px circle at var(--mx) var(--my), rgba(142, 197, 239, .95), transparent 65%); }
+html[data-theme="dark"]:not(#_) main .gc-card .gc-head h3 { color: #ffffff; }
+html[data-theme="dark"]:not(#_) main .gc-card .eu-corridor-icon::before { border-color: rgba(142, 197, 239, .4); }
+html[data-theme="dark"]:not(#_) main .gc-card .eu-corridor-icon::after { background: #8ec5ef; box-shadow: 0 0 10px rgba(142, 197, 239, .9); }
+html[data-theme="dark"]:not(#_) main .gc-route-start { border-color: #8ec5ef; }
+html[data-theme="dark"]:not(#_) main .gc-route-line { border-top-color: rgba(142, 197, 239, .45); }
+html[data-theme="dark"]:not(#_) main .gc-route-dot { background: #ffffff; box-shadow: 0 0 10px 2px rgba(142, 197, 239, .9); }
+
+html[data-theme="dark"]:not(#_):not(#_) main .cxo-cta p { color: #ffffff; }

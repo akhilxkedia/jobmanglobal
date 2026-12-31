@@ -114,7 +114,7 @@ const REVEAL = [
   ".pain-stack span", ".struggle-flow",
   ".service-grid article", ".market-entry-card", ".market-entry-checks li", ".market-entry-actions", ".staffing-stats", ".staffing-card", ".eor-diagram", ".eor-step", ".staffing-table-shell", ".staffing-fit-panel", ".finance-card", ".finance-value-grid article", ".workplace-card", ".workplace-value-grid article", ".gcc-narrative", ".gcc-card", ".gcc-comparison", ".gcc-phase", ".gcc-hub", ".gcc-partnership-layout ul", ".gcc-engagement", ".accordion-grid details",
   ".operating-card", ".operating-bridge", ".operating-table-cta", ".operating-advice", ".operating-checks li", ".operating-seamless",
-  ".engagement-grid article", ".company-grid article",
+  ".engagement-grid article", ".eng-model", ".eng-mode", ".company-grid article",
   ".why-grid span", ".timeline li",
   ".gcc-visual", ".promise-stack", ".gcc p",
   ".question-grid span", ".get-started-action > *", ".faq details",
