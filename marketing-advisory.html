@@ -352,10 +352,10 @@
   --sky:            #8ec5ef;
 
   /* ---- Action colour: reserved for primary calls to action ONLY ----
-     #c8411a on white text = 4.9:1 (WCAG AA for normal text). */
-  --action:        #c8411a;
-  --action-hover:  #a8350f;
-  --action-text:   #ffffff;
+     Brand gold with navy text: #052d4c on #f5b400 = 7.7:1 (WCAG AAA). */
+  --action:        #f5b400;
+  --action-hover:  #e0a200;
+  --action-text:   #052d4c;
 
   /* ---- Text ---- */
   --on-bone:        #232b33;
@@ -3152,6 +3152,48 @@ html:not(#_) main .cxo-cta .cxo-cta-btn {
 .footer-coord-ic { flex: none; width: 22px; height: 17px; color: var(--flame, #5a9fd4); }
 html[data-theme="dark"]:not(#_) .footer-coord-ic { color: #8ec5ef; }
 
+/* ---- Floating WhatsApp button (sits above the Una chat launcher) ---- */
+.wa-float {
+  position: fixed;
+  right: 24px;
+  bottom: 120px;
+  z-index: 9998;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(5, 45, 76, .32), 0 0 0 0 rgba(37, 211, 102, .45);
+  animation: waPulse 2.8s ease-out infinite;
+  transition: transform .2s ease, background .2s ease;
+}
+.wa-float svg { width: 30px; height: 30px; fill: currentColor; }
+.wa-float:hover,
+.wa-float:focus-visible { background: #1ebe5b; transform: translateY(-2px) scale(1.05); }
+.wa-float:focus-visible { outline: 2px solid #f5b400; outline-offset: 3px; }
+@keyframes waPulse {
+  0%   { box-shadow: 0 10px 26px rgba(5, 45, 76, .32), 0 0 0 0 rgba(37, 211, 102, .45); }
+  70%  { box-shadow: 0 10px 26px rgba(5, 45, 76, .32), 0 0 0 14px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 10px 26px rgba(5, 45, 76, .32), 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+/* Hide while the chat panel is open so the two never overlap */
+body:has(.jg-assist-root.open) .wa-float { display: none; }
+@media (max-width: 480px) {
+  .wa-float { right: 16px; bottom: 102px; width: 50px; height: 50px; }
+  .wa-float svg { width: 28px; height: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-float { animation: none; transition: none; }
+}
+
+/* Header CTA: no navy slide-in layer on hover (it hid the navy text on gold).
+   Hover is just the gold shade change from --action-hover. */
+.main-nav a.nav-cta-btn::after { display: none !important; }
+.main-nav a.nav-cta-btn:hover,
+.main-nav a.nav-cta-btn:focus-visible { color: var(--action-text) !important; border-color: transparent; }
+
 /* ============================================================
    HEADER SETTINGS MENU (theme: Light / Dark / System)
    Shared by every page; injected by scripts/build.mjs.
@@ -3514,7 +3556,7 @@ html[data-theme="light"]:not(#_) main .contact-info-item .contact-info-meta a::a
      card           #082c4a   raised / hover #0a3456
      heading        #eaf0f6   body #c9d6e2   muted #93a7ba
      accent         #8ec5ef   sky — replaces navy/blue text accents
-     action         #c8411a   orange CTA — unchanged
+     action         #f5b400   gold CTA, navy text; hover lightens to #ffc62e
    ============================================================ */
 
 /* ---- 1. Tokens ---- */
@@ -3545,6 +3587,7 @@ html[data-theme="dark"] {
   --info-line: rgba(142, 197, 239, .3);
   --info-text: #8ec5ef;
   --accent-text: #8ec5ef;
+  --action-hover: #ffc62e;
 }
 html[data-theme="dark"]:not(#_) body { background: #04192c; color: #c9d6e2; }
 
@@ -3977,9 +4020,9 @@ html[data-theme="dark"]:not(#_):not(#_) main :is(article, li, [class*="-card"], 
 </style>
     <link rel="stylesheet" href="footer.css%3Fv=20261206.css"/>
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation"/>
-  <link rel="stylesheet" href="jg-assist.css%3Fv=20261209.css"/>
+  <link rel="stylesheet" href="jg-assist.css%3Fv=20270102.css"/>
   
-  <script defer="" src="jg-assist.js%3Fv=20261227.1"></script>
+  <script defer="" src="jg-assist.js%3Fv=20270102.1"></script>
 </head>
   <body>
     <div class="progress" aria-hidden="true"></div>
@@ -4255,7 +4298,7 @@ html[data-theme="dark"]:not(#_):not(#_) main :is(article, li, [class*="-card"], 
               <a href="/company">About Us</a>
               <a href="/company#leadership-team">Leadership</a>
               <a href="/global-india">Global Desk</a>
-              <a href="/contact#careers">Careers</a>
+              <a href="/careers">Careers</a>
               <a href="/contact">Contact</a>
             </nav>
           </section>
@@ -4333,6 +4376,7 @@ html[data-theme="dark"]:not(#_):not(#_) main :is(article, li, [class*="-card"], 
           </nav>
         </div>
       </div>
+    <a class="wa-float" href="https://wa.me/919741426441" target="_blank" rel="noopener noreferrer" aria-label="Message us on WhatsApp at +91 97414 26441" title="Message us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.69 8.24-8.23 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"></path></svg></a>
     </footer>
 
     <script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
