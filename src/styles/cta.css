@@ -412,3 +412,45 @@ html:not(#_) main .cxo-cta .cxo-cta-btn {
 .footer-coord-line a { overflow-wrap: anywhere; }
 .footer-coord-ic { flex: none; width: 22px; height: 17px; color: var(--flame, #5a9fd4); }
 html[data-theme="dark"]:not(#_) .footer-coord-ic { color: #8ec5ef; }
+
+/* ---- Floating WhatsApp button (sits above the Una chat launcher) ---- */
+.wa-float {
+  position: fixed;
+  right: 24px;
+  bottom: 120px;
+  z-index: 9998;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(5, 45, 76, .32), 0 0 0 0 rgba(37, 211, 102, .45);
+  animation: waPulse 2.8s ease-out infinite;
+  transition: transform .2s ease, background .2s ease;
+}
+.wa-float svg { width: 30px; height: 30px; fill: currentColor; }
+.wa-float:hover,
+.wa-float:focus-visible { background: #1ebe5b; transform: translateY(-2px) scale(1.05); }
+.wa-float:focus-visible { outline: 2px solid #f5b400; outline-offset: 3px; }
+@keyframes waPulse {
+  0%   { box-shadow: 0 10px 26px rgba(5, 45, 76, .32), 0 0 0 0 rgba(37, 211, 102, .45); }
+  70%  { box-shadow: 0 10px 26px rgba(5, 45, 76, .32), 0 0 0 14px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 10px 26px rgba(5, 45, 76, .32), 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+/* Hide while the chat panel is open so the two never overlap */
+body:has(.jg-assist-root.open) .wa-float { display: none; }
+@media (max-width: 480px) {
+  .wa-float { right: 16px; bottom: 102px; width: 50px; height: 50px; }
+  .wa-float svg { width: 28px; height: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-float { animation: none; transition: none; }
+}
+
+/* Header CTA: no navy slide-in layer on hover (it hid the navy text on gold).
+   Hover is just the gold shade change from --action-hover. */
+.main-nav a.nav-cta-btn::after { display: none !important; }
+.main-nav a.nav-cta-btn:hover,
+.main-nav a.nav-cta-btn:focus-visible { color: var(--action-text) !important; border-color: transparent; }

@@ -3009,7 +3009,7 @@ main:not(#_) .contact-legal-card p { margin: 0; color: var(--on-bone-soft); font
   min-height: 54px;
   border-radius: 10px;
   font-size: 16px;
-  box-shadow: 0 12px 26px rgba(200, 65, 26, .28);
+  box-shadow: 0 12px 26px rgba(245, 180, 0, .28);
   transition: transform .25s var(--ease), box-shadow .25s var(--ease), background-color .25s var(--ease);
 }
 .contact-form-action .button::after {
@@ -3020,7 +3020,7 @@ main:not(#_) .contact-legal-card p { margin: 0; color: var(--on-bone-soft); font
   transform: translateX(-120%);
   transition: transform .7s var(--ease);
 }
-.contact-form-action .button:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(200, 65, 26, .34); }
+.contact-form-action .button:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(245, 180, 0, .34); }
 .contact-form-action .button:hover::after { transform: translateX(120%); }
 .contact-form-action .button .arw { display: inline-block; transition: transform .25s var(--ease); }
 .contact-form-action .button:hover .arw { transform: translateX(4px); }

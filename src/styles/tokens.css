@@ -23,10 +23,10 @@
   --sky:            #8ec5ef;
 
   /* ---- Action colour: reserved for primary calls to action ONLY ----
-     #c8411a on white text = 4.9:1 (WCAG AA for normal text). */
-  --action:        #c8411a;
-  --action-hover:  #a8350f;
-  --action-text:   #ffffff;
+     Brand gold with navy text: #052d4c on #f5b400 = 7.7:1 (WCAG AAA). */
+  --action:        #f5b400;
+  --action-hover:  #e0a200;
+  --action-text:   #052d4c;
 
   /* ---- Text ---- */
   --on-bone:        #232b33;

@@ -85,9 +85,9 @@ export default function GlobalIndiaPage({ css, structuredData, interaction, clou
     <style dangerouslySetInnerHTML={{ __html: css }} />{"\n    "}
     <link rel="stylesheet" href="footer.css%3Fv=20261206.css" />{"\n    "}
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
-  <link rel="stylesheet" href="jg-assist.css%3Fv=20261209.css" />{"\n  "}
+  <link rel="stylesheet" href="jg-assist.css%3Fv=20270102.css" />{"\n  "}
   {"\n  "}
-  <script defer src="jg-assist.js%3Fv=20261227.1"></script>{"\n"}
+  <script defer src="jg-assist.js%3Fv=20270102.1"></script>{"\n"}
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
@@ -153,22 +153,6 @@ export default function GlobalIndiaPage({ css, structuredData, interaction, clou
         </div>{"\n      "}
       </section>{"\n"}
 {"\n      "}
-      <section className="eu-section eu-bridge section-animate" id="coordinated-bridge">{"\n        "}
-        <div className="wrap eu-bridge-grid">{"\n          "}
-          <div className="eu-bridge-copy">{"\n            "}
-            <p className="eyebrow">One coordinated bridge</p>{"\n            "}
-            <h2 data-split="">Global business context connected to local execution.</h2>{"\n            "}
-            <p>Whether you want to test India through EOR, build a local team or establish your own legal entity, the Global Business Desk connects your leadership with the relevant India specialists.</p>{"\n            "}
-            <p>Jobman is equally equipped to support clients across international markets. Our Basel liaison is an additional access advantage for European companies—not a limitation on our global reach.</p>{"\n          "}
-          </div>{"\n          "}
-          <div className="eu-bridge-card spot">{"\n            "}
-            <div className="eu-bridge-item"><span className="eu-bridge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z" /></svg></span><div><h3>International access</h3><p>Senior coordination for companies evaluating or operating in India.</p></div></div>{"\n            "}
-            <div className="eu-bridge-item"><span className="eu-bridge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z" /><circle cx="12" cy="11" r="2.2" /></svg></span><div><h3>India delivery</h3><p>On-ground execution led from Bengaluru with delivery capability across India.</p></div></div>{"\n            "}
-            <div className="eu-bridge-item"><span className="eu-bridge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.2 2" /></svg></span><div><h3>Time-zone continuity</h3><p>A working-day overlap that supports collaboration with Asia, Europe, the Middle East and the Americas.</p></div></div>{"\n          "}
-          </div>{"\n        "}
-        </div>{"\n      "}
-      </section>{"\n"}
-{"\n"}
       <section className="eu-section section-animate dual-hub" id="dual-hub">{"\n        "}
         <div className="wrap">{"\n          "}
           <div className="section-heading">{"\n            "}
