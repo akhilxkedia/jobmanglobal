@@ -85,9 +85,9 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
     <style dangerouslySetInnerHTML={{ __html: css }} />{"\n    "}
     <link rel="stylesheet" href="footer.css%3Fv=20261206.css" />{"\n    "}
     <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM Context Documentation" />{"\n  "}
-  <link rel="stylesheet" href="jg-assist.css%3Fv=20261209.css" />{"\n  "}
+  <link rel="stylesheet" href="jg-assist.css%3Fv=20270102.css" />{"\n  "}
   {"\n  "}
-  <script defer src="jg-assist.js%3Fv=20261227.1"></script>{"\n"}
+  <script defer src="jg-assist.js%3Fv=20270102.1"></script>{"\n"}
 </head>{"\n  "}
   <body>{"\n    "}
     <div className="progress" aria-hidden="true"></div>{"\n    "}
@@ -394,7 +394,7 @@ export default function ResourcesPage({ css, structuredData, interaction, cloudf
                         <li>TEPA investment &amp; services compliance</li>{"\n                      "}
                       </ul>{"\n                    "}
                     </div>{"\n                    "}
-                    <a href="/global-india#coordinated-bridge" style={{ color: "var(--accent-text)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>How Europe–India Works →</a><span className="gc-route" aria-hidden="true"><i className="gc-route-start" /><i className="gc-route-line" /><i className="gc-route-dot" /><i className="gc-route-pin" /></span>{"\n                  "}
+                    <a href="/global-india#dual-hub" style={{ color: "var(--accent-text)", fontWeight: "700", fontSize: "13.5px", display: "inline-flex", alignItems: "center", gap: "4px" }}>How Europe–India Works →</a><span className="gc-route" aria-hidden="true"><i className="gc-route-start" /><i className="gc-route-line" /><i className="gc-route-dot" /><i className="gc-route-pin" /></span>{"\n                  "}
                   </article>{"\n"}
 {"\n                  "}
                   {/* Corridor 2: North America */}{"\n                  "}

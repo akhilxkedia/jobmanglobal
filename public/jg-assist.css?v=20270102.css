@@ -2,7 +2,7 @@
 
 .jg-assist-root {
   position: fixed;
-  bottom: 24px;
+  bottom: 40px;
   right: 24px;
   z-index: 9999;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -36,7 +36,7 @@
   position: absolute;
   inset: -4px;
   border-radius: 999px;
-  border: 2px solid rgba(255, 87, 34, 0.45);
+  border: 2px solid rgba(245, 180, 0, 0.55);
   animation: jg-pulse 2.4s ease-out infinite;
   pointer-events: none;
 }
@@ -326,9 +326,9 @@
 }
 
 .jg-chip:hover {
-  background: #ff5722;
-  color: #ffffff;
-  border-color: #ff5722;
+  background: #f5b400;
+  color: #052d4c;
+  border-color: #f5b400;
 }
 
 /* Messages area */
@@ -399,9 +399,9 @@
 }
 
 .jg-assist-form:focus-within {
-  border-color: #ff5722;
+  border-color: #f5b400;
   background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.12);
+  box-shadow: 0 0 0 3px rgba(245, 180, 0, 0.18);
 }
 
 .jg-assist-form input {
@@ -420,9 +420,9 @@
 }
 
 .jg-assist-send-btn {
-  background: #ff5722;
+  background: #f5b400;
   border: none;
-  color: #ffffff;
+  color: #052d4c;
   width: 34px;
   height: 34px;
   min-width: 34px;
@@ -436,7 +436,7 @@
 }
 
 .jg-assist-send-btn:hover {
-  background: #e64a19;
+  background: #e0a200;
   transform: scale(1.05);
 }
 
@@ -487,11 +487,11 @@
   cursor: pointer;
   border: none;
 }
-.jg-btn-primary { background: #ff5722; color: #fff; }
+.jg-btn-primary { background: #f5b400; color: #052d4c; }
 .jg-btn-secondary { background: #e0e7ee; color: #073e66; }
 
 @media (max-width: 480px) {
-  .jg-assist-root { bottom: 16px; right: 16px; }
+  .jg-assist-root { bottom: 28px; right: 16px; }
   .jg-assist-panel {
     bottom: 0;
     right: 0;
@@ -596,9 +596,9 @@ form.jg-assist-input input:focus,
 form.jg-assist-input button,
 .jg-assist-form button,
 .jg-assist-send-btn {
-  background: #ff5722 !important;
+  background: #f5b400 !important;
   border: none !important;
-  color: #ffffff !important;
+  color: #052d4c !important;
   width: 38px !important;
   height: 38px !important;
   min-width: 38px !important;
@@ -615,7 +615,7 @@ form.jg-assist-input button,
 form.jg-assist-input button:hover,
 .jg-assist-form button:hover,
 .jg-assist-send-btn:hover {
-  background: #e64a19 !important;
+  background: #e0a200 !important;
   transform: scale(1.05) !important;
 }
 
